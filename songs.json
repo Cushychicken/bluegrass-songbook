@@ -207,26 +207,22 @@
     "key": "D",
     "time_signature": "4/4",
     "chord_source_url": "https://www.e-chords.com/chords/hank-williams/my-sweet-love-aint-around",
-    "notes": "Three verses, no separate chorus. Phrase-level chord chart based on E-Chords; alternate transcriptions differ. 4/4 provisional, not verified against original recording.",
+    "notes": "Three verses, no separate chorus. Instrumental measure chart supplied by user and converted from C to Nashville numbers. Verse measure chart not yet confirmed. 4/4 provisional.",
     "sections": [
       {
         "type": "verse",
         "lines": [
           {
-            "lyrics": "Listen to the rain a-fallin'",
-            "chords": "1"
+            "lyrics": "Listen to the rain a-fallin'"
           },
           {
-            "lyrics": "Can't you hear that lonesome sound",
-            "chords": "4   1⁷"
+            "lyrics": "Can't you hear that lonesome sound"
           },
           {
-            "lyrics": "Oh my poor old heart is breakin'",
-            "chords": "4   1"
+            "lyrics": "Oh my poor old heart is breakin'"
           },
           {
-            "lyrics": "'Cause my sweet love ain't round",
-            "chords": "5⁷   1"
+            "lyrics": "'Cause my sweet love ain't round"
           }
         ]
       },
@@ -234,20 +230,16 @@
         "type": "verse",
         "lines": [
           {
-            "lyrics": "Lord I think I'll start to ramble",
-            "chords": "1"
+            "lyrics": "Lord I think I'll start to ramble"
           },
           {
-            "lyrics": "Got to leave this weary town",
-            "chords": "4   1⁷"
+            "lyrics": "Got to leave this weary town"
           },
           {
-            "lyrics": "This old place is way too lonely",
-            "chords": "4   1"
+            "lyrics": "This old place is way too lonely"
           },
           {
-            "lyrics": "'Cause my sweet love ain't around",
-            "chords": "5⁷   1"
+            "lyrics": "'Cause my sweet love ain't around"
           }
         ]
       },
@@ -255,21 +247,48 @@
         "type": "verse",
         "lines": [
           {
-            "lyrics": "On that train tonight I'm leavin'",
-            "chords": "1"
+            "lyrics": "On that train tonight I'm leavin'"
           },
           {
-            "lyrics": "And don't ask me where I'm bound",
-            "chords": "4   1⁷"
+            "lyrics": "And don't ask me where I'm bound"
           },
           {
-            "lyrics": "I can't stay here any longer",
-            "chords": "4   1"
+            "lyrics": "I can't stay here any longer"
           },
           {
-            "lyrics": "'Cause my sweet love ain't around",
-            "chords": "5⁷   1"
+            "lyrics": "'Cause my sweet love ain't around"
           }
+        ]
+      }
+    ],
+    "chord_charts": [
+      {
+        "type": "instrumental",
+        "measures": [
+          [
+            "1",
+            "%",
+            "%",
+            "%"
+          ],
+          [
+            "1",
+            "%",
+            "5⁷",
+            "%"
+          ],
+          [
+            "4",
+            "%",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "5⁷",
+            "1",
+            "1"
+          ]
         ]
       }
     ]
