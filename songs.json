@@ -1,0 +1,104 @@
+[
+  {
+    "id": "amazing-grace",
+    "title": "Amazing Grace",
+    "artist": "John Newton (1779); traditional NEW BRITAIN tune",
+    "key": "G",
+    "notes": "Public-domain starter excerpt; illustrative chords.",
+    "sections": [
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "chords": "1   4   1",
+            "lyrics": "Amazing grace! how sweet the sound,"
+          },
+          {
+            "chords": "1   5",
+            "lyrics": "That saved a wretch like me!"
+          },
+          {
+            "chords": "1   4   1",
+            "lyrics": "I once was lost, but now am found,"
+          },
+          {
+            "chords": "1   5   1",
+            "lyrics": "Was blind, but now I see."
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "chords": "1   4   1",
+            "lyrics": "’Twas grace that taught my heart to fear,"
+          },
+          {
+            "chords": "1   5",
+            "lyrics": "And grace my fears relieved;"
+          },
+          {
+            "chords": "1   4   1",
+            "lyrics": "How precious did that grace appear"
+          },
+          {
+            "chords": "1   5   1",
+            "lyrics": "The hour I first believed!"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "will-the-circle-be-unbroken",
+    "title": "Will the Circle Be Unbroken?",
+    "artist": "Ada R. Habershon and Charles H. Gabriel (1907)",
+    "key": "G",
+    "notes": "Original public-domain hymn excerpt; illustrative chords.",
+    "sections": [
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "chords": "1",
+            "lyrics": "There are loved ones in the glory"
+          },
+          {
+            "chords": "4   1",
+            "lyrics": "Whose dear forms you often miss;"
+          },
+          {
+            "chords": "1",
+            "lyrics": "When you close your earthly story,"
+          },
+          {
+            "chords": "5   1",
+            "lyrics": "Will you join them in their bliss?"
+          }
+        ]
+      },
+      {
+        "type": "chorus",
+        "lines": [
+          {
+            "chords": "1",
+            "lyrics": "Will the circle be unbroken"
+          },
+          {
+            "chords": "4   1",
+            "lyrics": "By and by, by and by?"
+          },
+          {
+            "chords": "1",
+            "lyrics": "Is a better home awaiting"
+          },
+          {
+            "chords": "5   1",
+            "lyrics": "In the sky, in the sky?"
+          }
+        ]
+      }
+    ]
+  }
+]
