@@ -110,30 +110,93 @@
     "time_signature": "3/4",
     "source_url": "https://genius.com/Bill-monroe-i-live-in-the-past-lyrics",
     "chord_source_url": "https://www.classic-country-song-lyrics.com/iliveinthepastlyricschords.html",
-    "notes": "Waltz. Four verses, same chord progression; no separate chorus in the reference chart. Chord changes shown in order by phrase, not measured bars. Lyrics not included pending publication permission; see source link. Chords are a third-party interpretation.",
+    "notes": "Waltz. Four verses, no chorus. Chords repeat for each verse; phrase-level progression, not measured bars. Chord reference not independently verified.",
     "sections": [
       {
         "type": "verse",
-        "label": "Verse progression (repeat four times)",
         "lines": [
           {
-            "chords": "1   1⁷   4",
-            "lyrics": ""
+            "lyrics": "The day's are so lonely the night are so long",
+            "chords": "1   1⁷   4"
           },
           {
-            "chords": "1   5⁷",
-            "lyrics": ""
+            "lyrics": "Our home is a prison since you are gone",
+            "chords": "1   5⁷"
           },
           {
-            "chords": "1   1⁷   4",
-            "lyrics": ""
+            "lyrics": "And I'll always wonder why our love didn't last",
+            "chords": "1   1⁷   4"
           },
           {
-            "chords": "1   5⁷   1",
-            "lyrics": ""
+            "lyrics": "With no hope for tomorrow I'll live in the past",
+            "chords": "1   5⁷   1"
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "A door that won't knock a phone that don't ring",
+            "chords": "1   1⁷   4"
+          },
+          {
+            "lyrics": "The postman goes by and he don't leave a thing",
+            "chords": "1   5⁷"
+          },
+          {
+            "lyrics": "A pain in my heart and tears in my eyes",
+            "chords": "1   1⁷   4"
+          },
+          {
+            "lyrics": "My sweetheart has gone I'm left here to cry",
+            "chords": "1   5⁷   1"
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "I'm the biggest pretender you ever could see",
+            "chords": "1   1⁷   4"
+          },
+          {
+            "lyrics": "I pretend you still love me false love couldn't be",
+            "chords": "1   5⁷"
+          },
+          {
+            "lyrics": "And then I remember and I know that its true",
+            "chords": "1   1⁷   4"
+          },
+          {
+            "lyrics": "For your with another and I know I've lost you",
+            "chords": "1   5⁷   1"
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "I'll just go on dreaming sweet dreams of the past",
+            "chords": "1   1⁷   4"
+          },
+          {
+            "lyrics": "Of when you still love me and I thought it would last",
+            "chords": "1   5⁷"
+          },
+          {
+            "lyrics": "But life is so short and time moves so fast",
+            "chords": "1   1⁷   4"
+          },
+          {
+            "lyrics": "I'll never forget you as I live in the past",
+            "chords": "1   5⁷   1"
           }
         ]
       }
-    ]
+    ],
+    "lyrics_permission": "Lyrics supplied by user, who states permission for use."
   }
 ]
