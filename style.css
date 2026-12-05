@@ -2,3 +2,6 @@
 
 /* Independent lyrics and reusable chord charts. */
 .song-layout{display:grid;grid-template-columns:minmax(0,1fr) minmax(150px,26%);gap:24px;align-items:start}.lyrics-column{min-width:0}.chart-column{position:sticky;top:125px;max-height:calc(100vh - 145px);overflow:auto;min-width:0}.chart-heading{font-size:16px;margin:0 0 12px}.chart-section{padding:14px 12px}.chart-section .chords{font-size:calc(var(--lyric-size)*.72);margin:0 0 8px;overflow-wrap:anywhere;min-height:1.2em}.chart-section .chords:last-child{margin-bottom:0}@media(max-width:600px){.song-layout{grid-template-columns:minmax(0,1fr) minmax(95px,30%);gap:10px}.chart-column{position:static;max-height:none}.chart-section{padding:8px 6px}.chart-section .chords{font-size:calc(var(--lyric-size)*.6)}}@media print{.chart-column{position:static;max-height:none;overflow:visible}}
+
+/* Plain verse stanzas: whitespace separates verses; chorus and bridge retain their emphasis. */
+.lyrics-column .section.verse{border-left:0;border-radius:0;padding:0;margin:0 0 28px}.lyrics-column .section.verse:last-child{margin-bottom:0}
