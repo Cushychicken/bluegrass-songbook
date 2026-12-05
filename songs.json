@@ -198,5 +198,80 @@
       }
     ],
     "lyrics_permission": "Lyrics supplied by user, who states permission for use."
+  },
+  {
+    "id": "my-sweet-love-aint-around",
+    "title": "My Sweet Love Ain't Around",
+    "artist": "Hank Williams",
+    "songwriter": "Hank Williams",
+    "key": "D",
+    "time_signature": "4/4",
+    "chord_source_url": "https://www.e-chords.com/chords/hank-williams/my-sweet-love-aint-around",
+    "notes": "Three verses, no separate chorus. Phrase-level chord chart based on E-Chords; alternate transcriptions differ. 4/4 provisional, not verified against original recording.",
+    "sections": [
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "Listen to the rain a-fallin'",
+            "chords": "1"
+          },
+          {
+            "lyrics": "Can't you hear that lonesome sound",
+            "chords": "4   1⁷"
+          },
+          {
+            "lyrics": "Oh my poor old heart is breakin'",
+            "chords": "4   1"
+          },
+          {
+            "lyrics": "'Cause my sweet love ain't round",
+            "chords": "5⁷   1"
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "Lord I think I'll start to ramble",
+            "chords": "1"
+          },
+          {
+            "lyrics": "Got to leave this weary town",
+            "chords": "4   1⁷"
+          },
+          {
+            "lyrics": "This old place is way too lonely",
+            "chords": "4   1"
+          },
+          {
+            "lyrics": "'Cause my sweet love ain't around",
+            "chords": "5⁷   1"
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "On that train tonight I'm leavin'",
+            "chords": "1"
+          },
+          {
+            "lyrics": "And don't ask me where I'm bound",
+            "chords": "4   1⁷"
+          },
+          {
+            "lyrics": "I can't stay here any longer",
+            "chords": "4   1"
+          },
+          {
+            "lyrics": "'Cause my sweet love ain't around",
+            "chords": "5⁷   1"
+          }
+        ]
+      }
+    ]
   }
 ]
