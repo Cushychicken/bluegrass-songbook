@@ -100,5 +100,40 @@
         ]
       }
     ]
+  },
+  {
+    "id": "i-live-in-the-past",
+    "title": "I Live in the Past",
+    "artist": "Bill Monroe and the Blue Grass Boys",
+    "songwriter": "Virginia Stauffer",
+    "key": "C",
+    "time_signature": "3/4",
+    "source_url": "https://genius.com/Bill-monroe-i-live-in-the-past-lyrics",
+    "chord_source_url": "https://www.classic-country-song-lyrics.com/iliveinthepastlyricschords.html",
+    "notes": "Waltz. Four verses, same chord progression; no separate chorus in the reference chart. Chord changes shown in order by phrase, not measured bars. Lyrics not included pending publication permission; see source link. Chords are a third-party interpretation.",
+    "sections": [
+      {
+        "type": "verse",
+        "label": "Verse progression (repeat four times)",
+        "lines": [
+          {
+            "chords": "1   1⁷   4",
+            "lyrics": ""
+          },
+          {
+            "chords": "1   5⁷",
+            "lyrics": ""
+          },
+          {
+            "chords": "1   1⁷   4",
+            "lyrics": ""
+          },
+          {
+            "chords": "1   5⁷   1",
+            "lyrics": ""
+          }
+        ]
+      }
+    ]
   }
 ]
