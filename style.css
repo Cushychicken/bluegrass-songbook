@@ -5,3 +5,6 @@
 
 /* Plain verse stanzas: whitespace separates verses; chorus and bridge retain their emphasis. */
 .lyrics-column .section.verse{border-left:0;border-radius:0;padding:0;margin:0 0 28px}.lyrics-column .section.verse:last-child{margin-bottom:0}
+
+/* Nashville measure charts: each cell is one complete measure. */
+.song-layout{grid-template-columns:minmax(0,1fr) minmax(220px,34%)}.chart-section{border-left:0;padding:0;margin-bottom:24px}.measure-chart{display:grid;gap:6px}.measure-row{display:grid;grid-template-columns:repeat(var(--bars),minmax(0,1fr));border-right:1px solid currentColor;color:#202b24}.measure{border-left:1px solid currentColor;text-align:center;white-space:nowrap;font:700 clamp(15px,2.2vw,23px) ui-monospace,monospace;line-height:1.6;padding:0 2px}.chart-note{font-size:12px;color:#626e62;margin:0 0 8px}@media(max-width:600px){.song-layout{grid-template-columns:minmax(0,1fr) minmax(112px,36%);gap:10px}.measure{font-size:clamp(12px,3vw,16px)}}
