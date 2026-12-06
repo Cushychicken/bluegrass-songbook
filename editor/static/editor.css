@@ -39,7 +39,7 @@ h1, h2, h3, p { margin: 0; }
 .top h1 { font: 700 clamp(24px, 3vw, 32px)/1.2 Georgia, serif; }
 .top p { color: #e0e7dc; font-size: .9rem; }
 .top-actions, .actions { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem; }
-.top-actions .button, .top-actions form button { background: transparent; color: var(--paper); font-size: .9rem; }
+.top-actions .button, .top-actions form button, .top-actions #save { background: transparent; color: var(--paper); font-size: .9rem; }
 .workspace-grid {
     display: grid; grid-template-columns: minmax(230px, 295px) minmax(0, 1fr);
     max-width: 1420px; margin: 0 auto; min-height: 85vh;

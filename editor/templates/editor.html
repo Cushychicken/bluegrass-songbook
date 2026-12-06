@@ -13,7 +13,8 @@
     <div><h1>Bluegrass Songbook</h1><p id="publication-state">Loading saved songs…</p></div>
     <div class="top-actions">
       <a class="button" href="{{ site }}" target="_blank" rel="noopener">Public songbook ↗</a>
-      <button id="publish" class="primary" disabled>Publish</button>
+      <button id="save" hidden>Save now</button>
+      <button id="publish" class="primary" disabled>Publish catalog</button>
       <form method="post" action="{{ url_for('logout') }}">
         <input type="hidden" name="csrf" value="{{ csrf }}">
         <button type="submit">Sign out</button>
@@ -47,7 +48,6 @@
           <div><h2 id="editor-title">New song</h2><span id="draft-state"></span></div>
           <div class="actions">
             <button id="discard" hidden>Discard draft</button>
-            <button id="save">Save now</button>
             <button id="publish-song" class="primary">Publish song</button>
             <button id="delete-song" class="danger">Delete song</button>
           </div>

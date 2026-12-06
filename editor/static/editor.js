@@ -101,6 +101,10 @@ function dashboard() {
     }
     for (const id of ['publish', 'sync', 'new-song', 'restore-button']) $(id).disabled = busy || !catalog;
     if (song) heading();
+    else {
+        $('save').hidden = true;
+        $('publish').textContent = 'Publish catalog';
+    }
     library();
 }
 
@@ -156,7 +160,7 @@ function open(record) {
         heading();
         selectTab(tab);
         if (record !== 'new' && !same(base, saved())) {
-            notify('This draft is based on an earlier saved version. Keep its text for reference or discard it to edit the latest song.', true);
+            notify('The saved version changed. Use Save now to review and save this draft.', true);
         }
     }
     dashboard();
@@ -167,15 +171,18 @@ function heading() {
     const draft = drafts[current];
     const changed = songChanged(draft);
     const published = catalog.published_ids.includes(song.id);
+    const stale = changed && current !== 'new' && !same(base, saved());
     $('draft-state').textContent = storageFailed ? 'Local draft storage unavailable' :
+        stale ? 'Saved version changed · use Save now' :
         changed ? (readyToSave(song) ? 'Autosave pending' : 'Finish required fields and empty measures to autosave') :
         draft ? 'Unapplied chart entry on this device' :
         current === 'new' ? 'New song' : published ? 'Previously published · edits publish automatically' : 'Saved · ready to publish';
     $('discard').hidden = !draft;
     $('delete-song').hidden = current === 'new';
-    const stale = current !== 'new' && !same(base, saved());
-    $('save').disabled = busy || stale;
-    $('publish-song').disabled = busy || stale || !readyToSave(song);
+    $('save').hidden = false;
+    $('save').disabled = busy;
+    $('publish').textContent = needsSave(draft) ? 'Publish selected song' : 'Publish catalog';
+    $('publish-song').disabled = busy;
 }
 
 function persist() {
@@ -831,10 +838,18 @@ function scheduleSave(record) {
     autosaves.set(record, setTimeout(run, 5000));
 }
 
-function pendingChartInput(draft) {
-    const {chartIndex, measureIndex, entry, chartText} = draft.scratch;
+function pendingMeasure(draft) {
+    const {chartIndex, measureIndex, entry} = draft.scratch || {};
     const bar = draft.song.chord_charts?.[chartIndex]?.measures.flat()[measureIndex] || '';
-    return Boolean(chartText || entry !== bar);
+    return typeof entry === 'string' && entry !== bar;
+}
+
+function pendingChartInput(draft) {
+    return Boolean(draft.scratch?.chartText || pendingMeasure(draft));
+}
+
+function needsSave(draft) {
+    return Boolean(draft && (songChanged(draft) || pendingMeasure(draft)));
 }
 
 async function publishSaved(id) {
@@ -843,21 +858,54 @@ async function publishSaved(id) {
         'This song already matches GitHub.', false, catalog.result);
 }
 
-async function submitDraft(entry, existing, publish, draftBase) {
+function mergeDraft(draft, latest, automatic) {
+    if (!latest) throw Error('This song was deleted elsewhere. Your browser draft is still available.');
+    if (automatic || !draft.base) throw Error('The saved version changed. Use Save now to review your draft.');
+    const merged = {...latest};
+    const conflicts = [];
+    const labels = {sections: 'lyric sections', chord_charts: 'chord charts', key: 'performance key',
+        time_signature: 'time signature', source_url: 'lyrics source', chord_source_url: 'chord source'};
+    for (const field of new Set([...Object.keys(draft.base), ...Object.keys(draft.song)])) {
+        if (same(draft.base[field], draft.song[field])) continue;
+        if (!same(draft.base[field], latest[field]) && !same(draft.song[field], latest[field])) {
+            conflicts.push(labels[field] || field);
+        }
+        if (Object.hasOwn(draft.song, field)) merged[field] = draft.song[field];
+        else delete merged[field];
+    }
+    if (conflicts.length && !confirm(
+        'Both versions changed these fields: ' + conflicts.join(', ') +
+        '. Save your draft version of those fields? Cancel to keep the draft for review.'
+    )) return null;
+    return merged;
+}
+
+async function submitDraft(draft, record, publish, automatic) {
+    const existing = record !== 'new';
+    let checkedBase;
+    let entry;
     const send = async () => {
+        const latest = existing ? saved(record) : null;
+        const merged = existing && !same(draft.base, latest);
+        if (!entry || !same(checkedBase, latest)) {
+            entry = merged ? mergeDraft(draft, latest, automatic) : draft.song;
+            checkedBase = latest;
+        }
+        if (!entry) return null;
+        if (!readyToSave(entry)) throw Error('Fill the title, key, section types and empty measures before saving.');
         const id = existing ? entry.id : newID(entry.title.trim());
-        catalog = await api('song', 'PUT', {
+        if (merged && same(entry, latest)) return {id, merged};
+        const response = await api('song', 'PUT', {
             song: {...entry, id}, existing, version: catalog.version, auto_publish: publish
         });
-        return id;
+        catalog = response;
+        return {id, merged, response};
     };
     try {
         return await send();
     } catch (error) {
         if (error.status !== 409) throw error;
-        const latest = await api('catalog');
-        if (existing && !same(draftBase, latest.songs.find(item => item.id === entry.id))) throw error;
-        catalog = latest;
+        catalog = await api('catalog');
         return send();
     }
 }
@@ -870,23 +918,32 @@ async function saveDraft(record, {automatic = false, publish = true} = {}) {
         if (automatic) return;
         throw Error('Fill the title, key, section types and empty measures before saving.');
     }
-    const existing = record !== 'new';
-    if (existing && draft && !same(draft.base, saved(record))) {
-        throw Error('This draft is based on an earlier saved version. Reload before saving.');
+    if (!songChanged(draft)) {
+        if (publish) notify(draft?.scratch?.chartText ?
+            'Use Review conversion and add or replace the chart before saving pasted chart text.' :
+            'There are no song changes to save.');
+        return entry.id;
     }
-    if (!songChanged(draft)) return entry.id;
 
-    let id;
+    let savedDraft;
     try {
-        id = await submitDraft(entry, existing, publish, draft.base);
+        savedDraft = await submitDraft(draft, record, publish, automatic);
     } catch (error) {
-        if (automatic) throw Error('Autosave failed. Your browser draft is still available. ' + error.message);
+        if (automatic) throw Error('Autosave paused. Your browser draft is still available. ' + error.message);
         throw error;
     }
+    if (!savedDraft) return;
+    const {id, merged, response} = savedDraft;
     const next = 'song:' + id;
     const latest = drafts[record];
     delete drafts[record];
-    if (current === record) {
+    if (current === record && merged) {
+        const synced = saved(next);
+        const chartText = latest?.scratch?.chartText;
+        if (chartText) drafts[next] = {song: synced, base: synced, scratch: {chartText}};
+        stash();
+        open(next);
+    } else if (current === record) {
         current = next;
         song.id = id;
         base = saved(next);
@@ -899,25 +956,34 @@ async function saveDraft(record, {automatic = false, publish = true} = {}) {
     }
     if (next !== record && songChanged(drafts[next])) scheduleSave(next);
 
-    if (catalog.publish_error) {
-        notify('Song saved. Automatic publication failed. ' + catalog.publish_error, true);
-    } else if (catalog.result) {
-        notify(automatic ? 'Autosaved and published to GitHub.' : 'Saved and published to GitHub.', false, catalog.result);
+    if (response?.publish_error) {
+        notify('Song saved. Automatic publication failed. ' + response.publish_error, true);
+    } else if (response?.result) {
+        notify(automatic ? 'Autosaved and published to GitHub.' : 'Saved and published to GitHub.', false, response.result);
     } else {
         notify((automatic ? 'Song autosaved.' : 'Song saved.') + ' Publish the song when it is ready.');
     }
     return id;
 }
 
+function finishSelectedMeasure() {
+    if (finishEntry()) return true;
+    selectTab('charts');
+    requestAnimationFrame(() => $('measure').focus());
+    return false;
+}
+
 $('save').onclick = () => task(async () => {
-    if (!finishEntry()) return;
-    await saveDraft(current);
+    if (finishSelectedMeasure()) await saveDraft(current);
 });
-$('publish-song').onclick = () => task(async () => {
-    if (!finishEntry()) return;
+
+async function publishCurrent() {
+    if (!finishSelectedMeasure()) return;
     const id = await saveDraft(current, {publish: false});
     if (id) await publishSaved(id);
-});
+}
+
+$('publish-song').onclick = () => task(publishCurrent);
 $('delete-song').onclick = () => task(async () => {
     if (!confirm('Delete “' + song.title + '” from the saved catalog?')) return;
     catalog = await api('song', 'DELETE', {id: song.id, version: catalog.version});
@@ -927,7 +993,13 @@ $('delete-song').onclick = () => task(async () => {
     notify('Song deleted from the saved catalog.');
 });
 $('publish').onclick = () => task(async () => {
-    if (Object.keys(drafts).length) throw Error('Save or discard the local drafts before publishing.');
+    if (needsSave(drafts[current])) return publishCurrent();
+    const pending = Object.keys(drafts).find(record => needsSave(drafts[record]));
+    if (pending) {
+        open(pending);
+        notify('This song has unsaved edits. Use Save now or Publish selected song.', true);
+        return;
+    }
     catalog = await api('publish', 'POST', {version: catalog.version});
     notify(catalog.result.pushed ? 'Pushed to GitHub. Pages updates after its deployment completes.' :
         'The saved catalog already matches GitHub.', false, catalog.result);

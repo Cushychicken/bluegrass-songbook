@@ -238,6 +238,41 @@ def autosave_workflow(browser):
             assert published[0]["notes"] == "Automatically published edit"
             assert agent_song not in published
 
+            song_id = published[0]["id"]
+            page.get_by_role("button", name="Lyrics", exact=True).click()
+            page.get_by_role("button", name="Add chorus", exact=True).click()
+            page.locator(".lyric-card").last.get_by_label("Lyrics", exact=True).fill("Chorus from the local draft")
+            newer = dict(store.get(song_id), artist="Artist saved elsewhere")
+            store.save(newer, store.snapshot()["version"], True)
+            page.reload()
+            page.locator("#song-list").get_by_role("button", name="Autosave fixture", exact=False).click()
+            expect(page.get_by_text("Saved version changed · use Save now")).to_be_visible()
+            save = page.get_by_role("button", name="Save now", exact=True)
+            expect(save).to_be_enabled()
+            save.click()
+            expect(page.get_by_text("Saved and published to GitHub.", exact=False)).to_be_visible()
+            published = json.loads((remote / "songs.json").read_text())
+            assert published[0]["artist"] == "Artist saved elsewhere"
+            assert published[0]["sections"][0]["lines"] == [{"lyrics": "Chorus from the local draft"}]
+
+            page.get_by_role("button", name="Details", exact=True).click()
+            page.get_by_label("Notes", exact=True).fill("Local notes")
+            other_notes = dict(store.get(song_id), notes="Notes saved elsewhere")
+            store.save(other_notes, store.snapshot()["version"], True)
+            page.reload()
+            page.locator("#song-list").get_by_role("button", name="Autosave fixture", exact=False).click()
+            publish_selection = page.get_by_role("button", name="Publish selected song", exact=True)
+            page.once("dialog", lambda dialog: dialog.dismiss())
+            publish_selection.click()
+            assert store.get(song_id)["notes"] == "Notes saved elsewhere"
+            expect(page.get_by_label("Notes", exact=True)).to_have_value("Local notes")
+            page.once("dialog", lambda dialog: dialog.accept())
+            publish_selection.click()
+            expect(page.get_by_text("Song published to GitHub.", exact=False)).to_be_visible()
+            published = json.loads((remote / "songs.json").read_text())
+            assert published[0]["notes"] == "Local notes"
+            assert agent_song not in published
+
             page.get_by_role("button", name="Lyrics", exact=True).click()
             page.get_by_role("button", name="Chorus placeholder").click()
             page.get_by_role("button", name="Chord charts", exact=True).click()
@@ -268,7 +303,7 @@ def autosave_workflow(browser):
             server.shutdown()
             worker.join()
             server.server_close()
-    print("Workflow: five-second autosave, first publish, automatic publish, chorus cue, aligned rows and starred note")
+    print("Workflow: autosave, stale chorus draft recovery, conflict confirmation, song publication, chorus cue and chart layout")
 
 
 class FixtureHandler(SimpleHTTPRequestHandler):
