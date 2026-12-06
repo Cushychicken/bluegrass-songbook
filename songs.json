@@ -1022,10 +1022,10 @@
     "title": "A Few More Years Shall Roll",
     "artist": "Hazel Dickens",
     "key": "D",
-    "notes": "Lyrics and key supplied by user. Opening stanza also identified as part of the chorus by user; displayed as the opening verse, followed by the recurring prayer chorus. Chords and meter not specified.",
+    "notes": "Lyrics and key supplied by user. Opening stanza is the recurring chorus, followed by the prayer verse. Chords and meter not specified.",
     "sections": [
       {
-        "type": "verse",
+        "type": "chorus",
         "lines": [
           {
             "lyrics": "A few more years shall roll"
@@ -1039,11 +1039,11 @@
           {
             "lyrics": "Asleep within the tombs"
           }
-        ]
+        ],
+        "label": "Chorus"
       },
       {
-        "type": "chorus",
-        "label": "Chorus",
+        "type": "verse",
         "lines": [
           {
             "lyrics": "And, oh my Lord, prepare"
