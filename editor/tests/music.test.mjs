@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import test from 'node:test';
 import {readFileSync} from 'node:fs';
 import {convertMeasure, importChart} from '../static/music.js';
-import {updateLyrics} from '../static/lyrics.js';
+import {phraseOnly, separatePhrases, updateLyrics} from '../static/lyrics.js';
 import {validCatalog} from '../../catalog.js';
 
 test('Roman and Nashville chart import, repeats, qualities and bass', () => {
@@ -36,4 +36,21 @@ test('offline validator rejects malformed or duplicate records', () => {
     assert.equal(validCatalog([...songs, songs[0]]), false);
     assert.equal(validCatalog([{...songs[0], sections: null}]), false);
     assert.equal(validCatalog([{...songs[0], chord_charts: [{type: 'verse', measures: [['']]}]}]), false);
+});
+
+test('legacy phrase charts remain independent of lyric edits and section order', () => {
+    const sections = [
+        {type: 'verse', lines: [{lyrics: 'First', chords: '1 4', extension: true}]},
+        {type: 'chorus', lines: [{segments: [{text: 'Second', chord: '5', extension: 'keep'}]}]}
+    ];
+    assert.equal(separatePhrases(sections), true);
+    assert.deepEqual(sections.map(phraseOnly), [false, false, true, true]);
+    const [first, second, verseChart, chorusChart] = sections;
+    first.type = 'bridge';
+    second.lines = updateLyrics(second.lines, 'Reworded');
+    sections.splice(0, 2, second, first);
+    assert.deepEqual(verseChart, {type: 'verse', label: 'Verse 1',
+        lines: [{lyrics: '', chords: '1 4', extension: true}]});
+    assert.deepEqual(chorusChart.lines, [{segments: [{text: '', chord: '5', extension: 'keep'}]}]);
+    assert.equal(separatePhrases(sections), false);
 });

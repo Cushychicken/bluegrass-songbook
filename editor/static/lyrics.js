@@ -49,8 +49,40 @@ export function updateLyrics(before, text) {
     return edited;
 }
 
+export function phraseOnly(section) {
+    return section.lines.some(hasPhrase) && section.lines.every(line => !words(line).trim());
+}
+
+function withoutChords(line) {
+    const {chords, ...lyric} = line;
+    if (lyric.segments) lyric.segments = lyric.segments.map(({chord, ...text}) => text);
+    return lyric;
+}
+
 export function lyricOnly(section) {
-    return {...structuredClone(section), lines: section.lines.filter(line => words(line)).map(line => ({
-        lyrics: words(line)
-    }))};
+    const copy = structuredClone(section);
+    copy.lines = copy.lines.map(withoutChords);
+    return copy;
+}
+
+export function separatePhrases(sections) {
+    const mixed = section => section.lines.some(hasPhrase) && !phraseOnly(section);
+    if (!sections.some(mixed)) return false;
+    const lyrics = [];
+    const phrases = [];
+    let verse = 0;
+    for (const section of sections) {
+        const label = section.label || (section.type === 'verse' ? 'Verse ' + ++verse : undefined);
+        if (section.lines.some(hasPhrase)) {
+            const phrase = {...section, lines: section.lines.map(line => withWords(line, ''))};
+            if (label) phrase.label = label;
+            phrases.push(phrase);
+        }
+        if (!phraseOnly(section)) {
+            if (mixed(section)) section.lines = section.lines.map(withoutChords);
+            lyrics.push(section);
+        }
+    }
+    sections.splice(0, sections.length, ...lyrics, ...phrases);
+    return true;
 }

@@ -1,6 +1,6 @@
 import {element, keys, renderSong} from '../presentation/presentation.js';
 import {convertMeasure, importChart, rowsOf} from './music.js';
-import {hasPhrase, lyricOnly, updateLyrics, words} from './lyrics.js';
+import {hasPhrase, lyricOnly, phraseOnly, separatePhrases, updateLyrics, words} from './lyrics.js';
 
 const $ = id => document.getElementById(id);
 const csrf = document.querySelector('meta[name="csrf-token"]').content;
@@ -221,6 +221,7 @@ function move(list, from, to) {
 }
 
 function sectionChange(action) {
+    separatePhrases(song.sections);
     action(song.sections);
     renderLyrics();
     modified();
@@ -229,36 +230,50 @@ function sectionChange(action) {
 function renderLyrics() {
     const list = $('section-list');
     list.replaceChildren();
-    song.sections.forEach((section, index) => {
-        if (section.lines.length && section.lines.every(line => !words(line)) && section.lines.some(hasPhrase)) return;
+    song.sections.filter(section => !phraseOnly(section)).forEach(section => {
         const card = element('div', 'lyric-card');
         const meta = element('div', 'metadata');
         const type = element('input');
         type.setAttribute('list', 'section-types');
         type.value = section.type;
-        type.oninput = () => { section.type = type.value; modified(); };
+        type.oninput = () => {
+            separatePhrases(song.sections);
+            section.type = type.value;
+            modified();
+        };
         const name = element('input');
         name.value = section.label || '';
-        name.oninput = () => { section.label = name.value; modified(); };
+        name.oninput = () => {
+            separatePhrases(song.sections);
+            section.label = name.value;
+            modified();
+        };
         meta.append(labeled('Section type', type), labeled('Section name', name));
         const lyrics = element('textarea');
         lyrics.rows = Math.max(3, Math.min(8, section.lines.length));
         lyrics.value = section.lines.filter(line => words(line) || !hasPhrase(line)).map(words).join('\n');
-        const original = clone(section.lines);
-        lyrics.oninput = () => { section.lines = updateLyrics(original, lyrics.value); modified(); };
+        let original = clone(section.lines);
+        lyrics.oninput = () => {
+            separatePhrases(song.sections);
+            if (original.some(hasPhrase)) original = lyricOnly({lines: original}).lines;
+            section.lines = updateLyrics(original, lyrics.value);
+            modified();
+        };
         const controls = element('div', 'actions');
         controls.append(
-            button('↑ Up', () => sectionChange(list => move(list, index, index - 1))),
-            button('↓ Down', () => sectionChange(list => move(list, index, index + 1))),
-            button('Insert after', () => sectionChange(list => list.splice(index + 1, 0, {type: 'verse', lines: []}))),
-            button('Duplicate', () => sectionChange(list => list.splice(index + 1, 0, lyricOnly(section)))),
+            button('↑ Up', () => sectionChange(list => {
+                const index = list.indexOf(section);
+                if (index > 0 && !phraseOnly(list[index - 1])) move(list, index, index - 1);
+            })),
+            button('↓ Down', () => sectionChange(list => {
+                const index = list.indexOf(section);
+                if (index + 1 < list.length && !phraseOnly(list[index + 1])) move(list, index, index + 1);
+            })),
+            button('Insert after', () => sectionChange(list => list.splice(list.indexOf(section) + 1, 0,
+                {type: 'verse', lines: []}))),
+            button('Duplicate', () => sectionChange(list => list.splice(list.indexOf(section) + 1, 0, lyricOnly(section)))),
             button('Delete', () => {
-                if (!confirm('Delete this lyric section?')) return;
-                sectionChange(list => {
-                    const phrases = section.lines.filter(hasPhrase);
-                    list.splice(index, 1);
-                    if (phrases.length) list.push({...section, lines: updateLyrics(phrases, '')});
-                });
+                if (confirm('Delete this lyric section?')) sectionChange(list => list.splice(list.indexOf(section), 1));
             })
         );
         card.append(meta, labeled('Lyrics', lyrics), controls);
@@ -523,7 +538,10 @@ for (const [id, field] of [['chart-name', 'label'], ['chart-type', 'type']]) {
 }
 for (const item of tabButtons) item.onclick = () => selectTab(item.dataset.tab);
 $('library-search').oninput = library;
-$('add-section').onclick = () => sectionChange(list => list.push({type: 'verse', lines: []}));
+$('add-section').onclick = () => sectionChange(list => {
+    const firstPhrase = list.findIndex(phraseOnly);
+    list.splice(firstPhrase === -1 ? list.length : firstPhrase, 0, {type: 'verse', lines: []});
+});
 $('add-chart').onclick = () => { if (finishEntry()) addChart(); };
 $('chart-left').onclick = () => moveChart(-1);
 $('chart-right').onclick = () => moveChart(1);
