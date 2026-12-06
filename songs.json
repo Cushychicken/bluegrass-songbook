@@ -1111,5 +1111,103 @@
         ]
       }
     ]
+  },
+  {
+    "id": "if-i-had-my-life-to-live-over-again",
+    "title": "If I Had My Life to Live Over Again",
+    "artist": "Vern and Ray",
+    "key": "Unspecified",
+    "notes": "Imported from user's Google Drive lyrics document. Third stanza treated as chorus; repeat after final verse. Key and chords not specified.",
+    "sections": [
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "In memories I drift back to the past"
+          },
+          {
+            "lyrics": "To the days when our love once was new"
+          },
+          {
+            "lyrics": "And I know I’d still love you just like I did then"
+          },
+          {
+            "lyrics": "If i had my life to live over again"
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "And thought youve caused me heartaches by the score"
+          },
+          {
+            "lyrics": "My same love for you lingers on"
+          },
+          {
+            "lyrics": "And i know i’d still want you just like i did then"
+          },
+          {
+            "lyrics": "If i had my life to live over again"
+          }
+        ]
+      },
+      {
+        "type": "chorus",
+        "label": "Chorus",
+        "lines": [
+          {
+            "lyrics": "I’m sad and I’m blue"
+          },
+          {
+            "lyrics": "Lonely too"
+          },
+          {
+            "lyrics": "But I still get a thrill when I’m thinking of you"
+          },
+          {
+            "lyrics": "But I know i’d still want you just like i did then"
+          },
+          {
+            "lyrics": "If i had my life to live over again"
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "There’s an old haunting ache down in my heart"
+          },
+          {
+            "lyrics": "For the days that our love once was new"
+          },
+          {
+            "lyrics": "And I’d still wait for your love no matter what has been"
+          },
+          {
+            "lyrics": "If I had my life to live over again"
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "And even though you tell me we are through"
+          },
+          {
+            "lyrics": "My same love for you lingers on"
+          },
+          {
+            "lyrics": "And i’d still wait for your love no matter what has been"
+          },
+          {
+            "lyrics": "If i had my life to live over again"
+          }
+        ]
+      }
+    ]
   }
 ]
