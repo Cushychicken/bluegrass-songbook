@@ -1141,29 +1141,65 @@
     "artist": "Vern and Ray",
     "chord_charts": [
       {
-        "label": "",
-        "lyric_section_id": "14c08227-88fb-4c80-8766-0a2fd6d87bbb",
+        "label": "verse",
+        "lyric_section_id": "f9dff5ce-ca43-443f-af2a-1b912961d245",
         "measures": [
           [
             "1",
             "5",
             "1",
+            "1⁷"
+          ],
+          [
+            "4",
+            "1",
+            "5",
+            "5"
+          ],
+          [
+            "1",
+            "1",
+            "5",
             "1"
           ],
           [
             "4",
             "1",
             "5",
-            "5"
+            "1"
+          ]
+        ],
+        "type": "instrumental"
+      },
+      {
+        "label": "chorus",
+        "measures": [
+          [
+            "4",
+            "%",
+            "%",
+            "%"
+          ],
+          [
+            "4",
+            "4",
+            "1",
+            "1"
           ],
           [
             "1",
-            "1",
-            "4",
-            "5"
+            "5",
+            "5",
+            "1"
           ],
           [
-            "4",
+            "1",
+            "5",
+            "1",
+            "4"
+          ],
+          [
+            "1",
             "5",
             "1",
             "1"
@@ -1191,7 +1227,7 @@
             "lyrics": "If i had my life to live over again"
           }
         ],
-        "lyric_section_id": "14c08227-88fb-4c80-8766-0a2fd6d87bbb",
+        "lyric_section_id": "f9dff5ce-ca43-443f-af2a-1b912961d245",
         "type": "verse"
       },
       {
