@@ -1,6 +1,6 @@
 # Songbook editor
 
-The editor runs on the existing DigitalOcean host at https://www.firmwarejobs.com/songbook-editor/. The public catalog is at https://cushychicken.github.io/bluegrass-songbook/. The GitHub repository is public. The Pages workflow uploads only the public songbook assets listed in the workflow.
+The editor runs on the existing DigitalOcean host at https://www.nashreilly.com/songbook-editor/. The public catalog is at https://cushychicken.github.io/bluegrass-songbook/. The GitHub repository is public. The Pages workflow uploads only the public songbook assets listed in the workflow.
 
 ## Editing and publishing
 
@@ -22,11 +22,11 @@ sudo systemctl start songbook-backup.service
 sudo journalctl -u songbook-backup.service -n 20
 ```
 
-For disaster recovery on a fresh host, initialize from GitHub first and restore the downloaded snapshot through the editor. Credentials and nginx configuration are managed separately.
+For disaster recovery on a fresh host, initialize from GitHub first and restore the downloaded snapshot through the editor. Credentials and Caddy configuration are managed separately.
 
 ## Install or update
 
-Use Ubuntu with Python 3.12 and venv, git, nginx with a TLS virtual host, and systemd. The existing deployment uses droplet `586718765`, nginx and the FirmwareJobs certificate. The app binds to `127.0.0.1:8083`. The release tree is root-owned. The unprivileged `songbook` service owns its state.
+Use Ubuntu with Python 3.12 and venv, git, Caddy with a TLS site, and systemd. The existing deployment uses personal droplet `589461865` and Caddy’s HTTPS site for `www.nashreilly.com`. The app binds to `127.0.0.1:8083`. The release tree is root-owned. The unprivileged `songbook` service owns its state.
 
 For a new install, create the service user and directories on the droplet:
 
@@ -43,7 +43,7 @@ Generate a dedicated Ed25519 key at `/etc/songbook-editor/github`, owned by root
 ```sh
 SONGBOOK_SECRET='<random session secret>'
 SONGBOOK_PASSWORD_HASH='<Werkzeug scrypt hash>'
-SONGBOOK_HOST='www.firmwarejobs.com,firmwarejobs.com'
+SONGBOOK_HOST='www.nashreilly.com'
 SONGBOOK_PREFIX='/songbook-editor'
 GIT_SSH_COMMAND='ssh -i /etc/songbook-editor/github -o IdentitiesOnly=yes -o StrictHostKeyChecking=yes -o UserKnownHostsFile=/etc/songbook-editor/github_known_hosts'
 ```
@@ -57,10 +57,10 @@ Generate the secret with `openssl rand -hex 32`. After installing the Python dep
 From a local, up-to-date checkout, stage a committed release. Set `host` to the droplet’s authorized SSH destination.
 
 ```sh
-host=root@68.183.145.205
+host=root@147.182.223.48
 release=$(git rev-parse --short HEAD)
 git archive HEAD editor presentation.js style.css |
-  ssh "$host" "install -d /opt/songbook-editor/releases/$release &&
+  ssh -i ~/.ssh/id_ed25519_nashreilly_do_personal "$host" "install -d /opt/songbook-editor/releases/$release &&
     tar -xf - -C /opt/songbook-editor/releases/$release"
 ```
 
@@ -80,9 +80,9 @@ sudo systemctl enable --now songbook-editor.service songbook-backup.timer
 sudo systemctl restart songbook-editor.service
 ```
 
-Install `nginx-limit.conf` under `/etc/nginx/conf.d/songbook-editor-limit.conf` and the two other nginx files under `/etc/nginx/snippets/songbook-editor-location.conf` and `/etc/nginx/snippets/songbook-editor-proxy.conf`. Include `/etc/nginx/snippets/songbook-editor-location.conf` in the existing HTTPS server block that serves the editor. Run `sudo nginx -t && sudo systemctl reload nginx`. Verify the login page, authentication and the existing sites. Leave the GitHub Pages source set to **GitHub Actions**.
+Install `editor/deploy/Caddyfile` as `/etc/caddy/songbook-editor.caddy`. Add `import /etc/caddy/songbook-editor.caddy` inside the existing `www.nashreilly.com` HTTPS site block. Run `sudo caddy validate --config /etc/caddy/Caddyfile && sudo systemctl reload caddy`. Verify the login page, authentication and the personal site. Leave the GitHub Pages source set to **GitHub Actions**.
 
-Check `systemctl status songbook-editor songbook-backup.timer`, `/var/log/songbook-editor/error.log`, and the nginx error log when troubleshooting. The application’s error log rotates weekly. To roll back a code-only update, point `current` at the previous release and restart the service.
+Check `systemctl status songbook-editor songbook-backup.timer`, `/var/log/songbook-editor/error.log`, and `journalctl -u caddy` when troubleshooting. The application’s error log rotates weekly. To roll back a code-only update, point `current` at the previous release and restart the service.
 
 ## Tests
 

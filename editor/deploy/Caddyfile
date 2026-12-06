@@ -1,0 +1,7 @@
+redir /songbook-editor /songbook-editor/ 308
+
+handle_path /songbook-editor/* {
+    reverse_proxy 127.0.0.1:8083 {
+        header_up X-Forwarded-Prefix /songbook-editor
+    }
+}

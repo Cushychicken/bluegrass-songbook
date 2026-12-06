@@ -4,8 +4,11 @@ import hmac
 import os
 import secrets
 import tempfile
+from collections import deque
 from datetime import timedelta
 from pathlib import Path
+from threading import Lock
+from time import monotonic
 
 import click
 from flask import (Flask, abort, jsonify, redirect, render_template, request,
@@ -40,10 +43,29 @@ def create_app(config=None):
         raise RuntimeError("Configure the server-side session secret and password hash.")
     directory = Path(app.config["DATA"])
     directory.mkdir(mode=0o700, parents=True, exist_ok=True)
-    app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_prefix=1)
+    app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_prefix=1)
     store = Store(directory / "catalog.sqlite3")
     backups = directory / "backups"
     publisher = Publisher(app.config["REMOTE"], store, backups, app.config["SITE"])
+
+    login_attempts = {}
+    login_lock = Lock()
+
+    def allow_login(address):
+        cutoff = monotonic() - 60
+        with login_lock:
+            for key, attempts in list(login_attempts.items()):
+                while attempts and attempts[0] <= cutoff:
+                    attempts.popleft()
+                if not attempts:
+                    del login_attempts[key]
+            if address not in login_attempts and len(login_attempts) >= 1024:
+                return False
+            attempts = login_attempts.setdefault(address, deque())
+            if len(attempts) >= 8:
+                return False
+            attempts.append(monotonic())
+            return True
 
     @app.before_request
     def authorize():
@@ -76,6 +98,8 @@ def create_app(config=None):
         if session.get("authenticated"):
             return redirect(url_for("home"))
         if request.method == "POST":
+            if not allow_login(request.remote_addr):
+                return render_template("login.html", csrf=session["csrf"], limited=True), 429, {"Retry-After": "60"}
             password = request.form.get("password", "")
             if len(password) < 512 and check_password_hash(app.config["PASSWORD_HASH"], password):
                 session.clear()
