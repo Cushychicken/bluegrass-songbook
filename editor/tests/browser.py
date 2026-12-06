@@ -144,12 +144,13 @@ def lineup(browser, url, password):
         expect(cards.nth(1).get_by_role("heading")).to_have_text("Chorus 1")
         cards.nth(1).get_by_label("Lyrics", exact=True).fill("Shared chorus")
         handle = cards.nth(1).get_by_role("button", name="Reorder Chorus 1")
-        handle.scroll_into_view_if_needed()
+        handle.evaluate("(node) => node.scrollIntoView({block: 'start'})")
         start = handle.bounding_box()
         last = cards.nth(2).bounding_box()
         x = start["x"] + start["width"] / 2
         y = start["y"] + start["height"] / 2
         end = min(last["y"] + last["height"] * 0.75, 1100)
+        assert end > last["y"] + last["height"] / 2, (start, last, end)
         cdp = context.new_cdp_session(page)
         cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
         for step in range(1, 9):
