@@ -1016,5 +1016,100 @@
         ]
       }
     ]
+  },
+  {
+    "id": "a-few-more-years-shall-roll",
+    "title": "A Few More Years Shall Roll",
+    "artist": "Hazel Dickens",
+    "key": "D",
+    "notes": "Lyrics and key supplied by user. Opening stanza also identified as part of the chorus by user; displayed as the opening verse, followed by the recurring prayer chorus. Chords and meter not specified.",
+    "sections": [
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "A few more years shall roll"
+          },
+          {
+            "lyrics": "A few more seasons come"
+          },
+          {
+            "lyrics": "And we shall be with those that rest"
+          },
+          {
+            "lyrics": "Asleep within the tombs"
+          }
+        ]
+      },
+      {
+        "type": "chorus",
+        "label": "Chorus",
+        "lines": [
+          {
+            "lyrics": "And, oh my Lord, prepare"
+          },
+          {
+            "lyrics": "My soul for the great day"
+          },
+          {
+            "lyrics": "Oh, wash me in the precious blood"
+          },
+          {
+            "lyrics": "And take my sins away"
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "A few more storms shall beat"
+          },
+          {
+            "lyrics": "On this rocky shore"
+          },
+          {
+            "lyrics": "And we shall be where dangers cease"
+          },
+          {
+            "lyrics": "And surges swell no more"
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "A few more suns shall set"
+          },
+          {
+            "lyrics": "Over these dark hills of time"
+          },
+          {
+            "lyrics": "And we shall be where suns are not"
+          },
+          {
+            "lyrics": "A far serener climb"
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "A few more meetings here"
+          },
+          {
+            "lyrics": "Shall cheer us on our way"
+          },
+          {
+            "lyrics": "And we shall reach the endless rest"
+          },
+          {
+            "lyrics": "Of eternal sabbath day"
+          }
+        ]
+      }
+    ]
   }
 ]
