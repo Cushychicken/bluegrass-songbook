@@ -1,6 +1,36 @@
 [
   {
     "artist": "Bill Monroe and the Blue Grass Boys",
+    "chord_charts": [
+      {
+        "label": "",
+        "measures": [
+          [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "4",
+            "4",
+            "4",
+            "4"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "5",
+            "5"
+          ]
+        ],
+        "type": "instrumental"
+      }
+    ],
     "chord_source_url": "https://www.classic-country-song-lyrics.com/iliveinthepastlyricschords.html",
     "id": "i-live-in-the-past",
     "key": "C",
