@@ -292,5 +292,101 @@
         ]
       }
     ]
+  },
+  {
+    "id": "walk-beside-me",
+    "title": "Walk Beside Me",
+    "artist": "Tim O'Brien & Darrell Scott",
+    "key": "Dm",
+    "time_signature": "4/4",
+    "source_url": "https://www.chords-and-tabs.net/song/name/tim-obrien-and-darrell-scott-walk-beside-me",
+    "chord_source_url": "https://www.khmerchords.com/en/tim-o039brien/walk-beside-me",
+    "notes": "Real Time (2000). Nashville numbers relative to D minor tonic, with flattened scale degrees relative to D major. Verse, instrumental and bridge share progression in reference; chorus differs. Phrase-level chart only; exact measure lengths unverified. Meter reported by KhmerChords. Lyrics source linked, not reproduced.",
+    "sections": [
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "",
+            "chords": "1m   4"
+          },
+          {
+            "lyrics": "",
+            "chords": "1m   4"
+          },
+          {
+            "lyrics": "",
+            "chords": "1m   4"
+          },
+          {
+            "lyrics": "",
+            "chords": "5   4   ♭3   1m"
+          }
+        ]
+      },
+      {
+        "type": "chorus",
+        "lines": [
+          {
+            "lyrics": "",
+            "chords": "♭3   ♭7   1m"
+          },
+          {
+            "lyrics": "",
+            "chords": "♭3   ♭7   1m   5"
+          },
+          {
+            "lyrics": "",
+            "chords": "♭6   ♭3   ♭7   1m"
+          },
+          {
+            "lyrics": "",
+            "chords": "♭6   ♭3   ♭7   5"
+          }
+        ]
+      },
+      {
+        "type": "bridge",
+        "lines": [
+          {
+            "lyrics": "",
+            "chords": "1m   4"
+          },
+          {
+            "lyrics": "",
+            "chords": "1m   4"
+          },
+          {
+            "lyrics": "",
+            "chords": "1m   4"
+          },
+          {
+            "lyrics": "",
+            "chords": "5   4   ♭3   1m"
+          }
+        ]
+      },
+      {
+        "type": "instrumental",
+        "lines": [
+          {
+            "lyrics": "",
+            "chords": "1m   4"
+          },
+          {
+            "lyrics": "",
+            "chords": "1m   4"
+          },
+          {
+            "lyrics": "",
+            "chords": "1m   4"
+          },
+          {
+            "lyrics": "",
+            "chords": "5   4   ♭3   1m"
+          }
+        ]
+      }
+    ]
   }
 ]
