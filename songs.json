@@ -842,5 +842,83 @@
         ]
       }
     ]
+  },
+  {
+    "id": "i-hung-my-head-and-cried",
+    "title": "I Hung My Head and Cried",
+    "artist": "Flatt and Scruggs",
+    "key": "G",
+    "notes": "Lyrics and key supplied by user. Repeat chorus after each verse. Chords and meter not specified.",
+    "sections": [
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "You told me that you cared"
+          },
+          {
+            "lyrics": "That you would never lie"
+          },
+          {
+            "lyrics": "I saw you in another's arms"
+          },
+          {
+            "lyrics": "And I hung my head and I cried"
+          }
+        ]
+      },
+      {
+        "type": "chorus",
+        "label": "Chorus",
+        "lines": [
+          {
+            "lyrics": "Hung down my head and cried"
+          },
+          {
+            "lyrics": "Hung down my head and cried"
+          },
+          {
+            "lyrics": "I saw you in another's arms"
+          },
+          {
+            "lyrics": "And I hung my head and I cried"
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "I saw you standing there"
+          },
+          {
+            "lyrics": "Looked straight into your eyes"
+          },
+          {
+            "lyrics": "Rosy cheeks and coal black hair"
+          },
+          {
+            "lyrics": "I hung my head and I cried"
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "Each night to God above"
+          },
+          {
+            "lyrics": "I prayed for wings to fly"
+          },
+          {
+            "lyrics": "I'd fly away to another world"
+          },
+          {
+            "lyrics": "And I hung my head and I cried"
+          }
+        ]
+      }
+    ]
   }
 ]
