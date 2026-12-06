@@ -1107,5 +1107,121 @@
         ]
       }
     ]
+  },
+  {
+    "id": "there-is-a-time",
+    "title": "There Is a Time",
+    "artist": "The Dillards",
+    "key": "G",
+    "chord_source_url": "https://www.songsterr.com/a/wsa/dillards-there-is-a-time-chords-s378257",
+    "notes": "Lyrics imported from user's Google Drive document. Chord reference transposed from D major/B minor to G major/E minor; Nashville numbers relative to G. Phrase chart only; measure lengths unverified. Final additional verse uses inferred same progression.",
+    "sections": [
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "There is a time for love and laughter",
+            "chords": "6m"
+          },
+          {
+            "lyrics": "The days will pass like summer storms",
+            "chords": "1  6m"
+          },
+          {
+            "lyrics": "The winter winds will follow after",
+            "chords": "1  6m"
+          },
+          {
+            "lyrics": "But there is love and love is warm",
+            "chords": "4  5  6m"
+          }
+        ]
+      },
+      {
+        "type": "chorus",
+        "label": "Chorus",
+        "lines": [
+          {
+            "lyrics": "There is a time for us to wander",
+            "chords": "6m"
+          },
+          {
+            "lyrics": "When time is young and so are we",
+            "chords": "1  6m"
+          },
+          {
+            "lyrics": "The woods are greener over yonder",
+            "chords": "1  6m"
+          },
+          {
+            "lyrics": "The path is new, the world is free",
+            "chords": "4  5  6m"
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "There is a time when leaves are falling",
+            "chords": "6m"
+          },
+          {
+            "lyrics": "The woods are gray, the paths are old",
+            "chords": "1  6m"
+          },
+          {
+            "lyrics": "The snow will come when geese are calling",
+            "chords": "1  6m"
+          },
+          {
+            "lyrics": "You need a fire against the cold",
+            "chords": "4  5  6m"
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "So do your roaming in the springtime",
+            "chords": "6m"
+          },
+          {
+            "lyrics": "You'll find your love in the summer sun",
+            "chords": "1  6m"
+          },
+          {
+            "lyrics": "The frost will come and bring the harvest",
+            "chords": "1  6m"
+          },
+          {
+            "lyrics": "And you can sleep when day is done",
+            "chords": "4  5  6m"
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "Life is like a river flowing",
+            "chords": "6m"
+          },
+          {
+            "lyrics": "With no regrets as it moves on",
+            "chords": "1  6m"
+          },
+          {
+            "lyrics": "Around the bend, a shining morning",
+            "chords": "1  6m"
+          },
+          {
+            "lyrics": "To greet the friends we thought were gone",
+            "chords": "4  5  6m"
+          }
+        ]
+      }
+    ]
   }
 ]
