@@ -1257,5 +1257,147 @@
       }
     ],
     "title": "There Is a Time"
+  },
+  {
+    "artist": "Town Mountain ",
+    "id": "the-humble-shepherd",
+    "key": "E",
+    "sections": [
+      {
+        "lines": [
+          {
+            "lyrics": "There was a humble shepherd"
+          },
+          {
+            "lyrics": "From the town of Medea"
+          },
+          {
+            "lyrics": "He came upon a fire burning bright"
+          },
+          {
+            "lyrics": "High upon a mountain rim"
+          },
+          {
+            "lyrics": ""
+          },
+          {
+            "lyrics": "The flame was all consuming"
+          },
+          {
+            "lyrics": "Yes the flame it had no end "
+          },
+          {
+            "lyrics": "It leapt from the ground to heaven above"
+          },
+          {
+            "lyrics": "It leapt from limb to limb"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Behold (behold) "
+          },
+          {
+            "lyrics": "The bush (the bush)"
+          },
+          {
+            "lyrics": "Is burning "
+          },
+          {
+            "lyrics": "Tell it all around"
+          },
+          {
+            "lyrics": ""
+          },
+          {
+            "lyrics": "Behold (behold)"
+          },
+          {
+            "lyrics": "The bush (the bush)"
+          },
+          {
+            "lyrics": "Is burning "
+          },
+          {
+            "lyrics": "Burn all night, don’t burn down"
+          },
+          {
+            "lyrics": "Burn all night, don’t burn down"
+          },
+          {
+            "lyrics": ""
+          }
+        ],
+        "type": "chorus"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "And from the heart of the fire"
+          },
+          {
+            "lyrics": "A voice it did resound "
+          },
+          {
+            "lyrics": "Saying Take off your shoes before me, boy"
+          },
+          {
+            "lyrics": "You’re standing on holy ground"
+          },
+          {
+            "lyrics": ""
+          },
+          {
+            "lyrics": "I am the god of Isaac "
+          },
+          {
+            "lyrics": "The god of Abraham "
+          },
+          {
+            "lyrics": "And I’ve chosen you, dear Moses,"
+          },
+          {
+            "lyrics": "To lead my people from the promised land"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "So with the word of god upon him"
+          },
+          {
+            "lyrics": "And his victory so near "
+          },
+          {
+            "lyrics": "Moses went across the desert broad "
+          },
+          {
+            "lyrics": "To speak to the great vizier "
+          },
+          {
+            "lyrics": ""
+          },
+          {
+            "lyrics": "It took divine persuasion, "
+          },
+          {
+            "lyrics": "It took miracles three "
+          },
+          {
+            "lyrics": "For the pharaoh to feel the wrath of god "
+          },
+          {
+            "lyrics": "And set all the people free "
+          }
+        ],
+        "type": "verse"
+      }
+    ],
+    "title": "The Humble Shepherd"
   }
 ]
