@@ -1,167 +1,106 @@
 [
   {
-    "id": "i-live-in-the-past",
-    "title": "I Live in the Past",
     "artist": "Bill Monroe and the Blue Grass Boys",
-    "songwriter": "Virginia Stauffer",
-    "key": "C",
-    "time_signature": "3/4",
-    "source_url": "https://genius.com/Bill-monroe-i-live-in-the-past-lyrics",
     "chord_source_url": "https://www.classic-country-song-lyrics.com/iliveinthepastlyricschords.html",
+    "id": "i-live-in-the-past",
+    "key": "C",
+    "lyrics_permission": "Lyrics supplied by user, who states permission for use.",
     "notes": "Waltz. Four verses, no chorus. Chords repeat for each verse; phrase-level progression, not measured bars. Chord reference not independently verified.",
     "sections": [
       {
-        "type": "verse",
         "lines": [
           {
-            "lyrics": "The day's are so lonely the night are so long",
-            "chords": "1   1⁷   4"
+            "chords": "1   1⁷   4",
+            "lyrics": "The day's are so lonely the night are so long"
           },
           {
-            "lyrics": "Our home is a prison since you are gone",
-            "chords": "1   5⁷"
+            "chords": "1   5⁷",
+            "lyrics": "Our home is a prison since you are gone"
           },
           {
-            "lyrics": "And I'll always wonder why our love didn't last",
-            "chords": "1   1⁷   4"
+            "chords": "1   1⁷   4",
+            "lyrics": "And I'll always wonder why our love didn't last"
           },
           {
-            "lyrics": "With no hope for tomorrow I'll live in the past",
-            "chords": "1   5⁷   1"
+            "chords": "1   5⁷   1",
+            "lyrics": "With no hope for tomorrow I'll live in the past"
           }
-        ]
+        ],
+        "type": "verse"
       },
       {
-        "type": "verse",
         "lines": [
           {
-            "lyrics": "A door that won't knock a phone that don't ring",
-            "chords": "1   1⁷   4"
+            "chords": "1   1⁷   4",
+            "lyrics": "A door that won't knock a phone that don't ring"
           },
           {
-            "lyrics": "The postman goes by and he don't leave a thing",
-            "chords": "1   5⁷"
+            "chords": "1   5⁷",
+            "lyrics": "The postman goes by and he don't leave a thing"
           },
           {
-            "lyrics": "A pain in my heart and tears in my eyes",
-            "chords": "1   1⁷   4"
+            "chords": "1   1⁷   4",
+            "lyrics": "A pain in my heart and tears in my eyes"
           },
           {
-            "lyrics": "My sweetheart has gone I'm left here to cry",
-            "chords": "1   5⁷   1"
+            "chords": "1   5⁷   1",
+            "lyrics": "My sweetheart has gone I'm left here to cry"
           }
-        ]
+        ],
+        "type": "verse"
       },
       {
-        "type": "verse",
         "lines": [
           {
-            "lyrics": "I'm the biggest pretender you ever could see",
-            "chords": "1   1⁷   4"
+            "chords": "1   1⁷   4",
+            "lyrics": "I'm the biggest pretender you ever could see"
           },
           {
-            "lyrics": "I pretend you still love me false love couldn't be",
-            "chords": "1   5⁷"
+            "chords": "1   5⁷",
+            "lyrics": "I pretend you still love me false love couldn't be"
           },
           {
-            "lyrics": "And then I remember and I know that its true",
-            "chords": "1   1⁷   4"
+            "chords": "1   1⁷   4",
+            "lyrics": "And then I remember and I know that its true"
           },
           {
-            "lyrics": "For your with another and I know I've lost you",
-            "chords": "1   5⁷   1"
+            "chords": "1   5⁷   1",
+            "lyrics": "For your with another and I know I've lost you"
           }
-        ]
+        ],
+        "type": "verse"
       },
       {
-        "type": "verse",
         "lines": [
           {
-            "lyrics": "I'll just go on dreaming sweet dreams of the past",
-            "chords": "1   1⁷   4"
+            "chords": "1   1⁷   4",
+            "lyrics": "I'll just go on dreaming sweet dreams of the past"
           },
           {
-            "lyrics": "Of when you still love me and I thought it would last",
-            "chords": "1   5⁷"
+            "chords": "1   5⁷",
+            "lyrics": "Of when you still love me and I thought it would last"
           },
           {
-            "lyrics": "But life is so short and time moves so fast",
-            "chords": "1   1⁷   4"
+            "chords": "1   1⁷   4",
+            "lyrics": "But life is so short and time moves so fast"
           },
           {
-            "lyrics": "I'll never forget you as I live in the past",
-            "chords": "1   5⁷   1"
+            "chords": "1   5⁷   1",
+            "lyrics": "I'll never forget you as I live in the past"
           }
-        ]
+        ],
+        "type": "verse"
       }
     ],
-    "lyrics_permission": "Lyrics supplied by user, who states permission for use."
+    "songwriter": "Virginia Stauffer",
+    "source_url": "https://genius.com/Bill-monroe-i-live-in-the-past-lyrics",
+    "time_signature": "3/4",
+    "title": "I Live in the Past"
   },
   {
-    "id": "my-sweet-love-aint-around",
-    "title": "My Sweet Love Ain't Around",
     "artist": "Hank Williams",
-    "songwriter": "Hank Williams",
-    "key": "D",
-    "time_signature": "4/4",
-    "chord_source_url": "https://www.e-chords.com/chords/hank-williams/my-sweet-love-aint-around",
-    "notes": "Three verses, no separate chorus. Instrumental measure chart supplied by user and converted from C to Nashville numbers. Verse measure chart not yet confirmed. 4/4 provisional.",
-    "sections": [
-      {
-        "type": "verse",
-        "lines": [
-          {
-            "lyrics": "Listen to the rain a-fallin'"
-          },
-          {
-            "lyrics": "Can't you hear that lonesome sound"
-          },
-          {
-            "lyrics": "Oh my poor old heart is breakin'"
-          },
-          {
-            "lyrics": "'Cause my sweet love ain't round"
-          }
-        ]
-      },
-      {
-        "type": "verse",
-        "lines": [
-          {
-            "lyrics": "Lord I think I'll start to ramble"
-          },
-          {
-            "lyrics": "Got to leave this weary town"
-          },
-          {
-            "lyrics": "This old place is way too lonely"
-          },
-          {
-            "lyrics": "'Cause my sweet love ain't around"
-          }
-        ]
-      },
-      {
-        "type": "verse",
-        "lines": [
-          {
-            "lyrics": "On that train tonight I'm leavin'"
-          },
-          {
-            "lyrics": "And don't ask me where I'm bound"
-          },
-          {
-            "lyrics": "I can't stay here any longer"
-          },
-          {
-            "lyrics": "'Cause my sweet love ain't around"
-          }
-        ]
-      }
-    ],
     "chord_charts": [
       {
-        "type": "instrumental",
         "measures": [
           [
             "1",
@@ -187,184 +126,171 @@
             "1",
             "1"
           ]
-        ]
+        ],
+        "type": "instrumental"
       }
-    ]
+    ],
+    "chord_source_url": "https://www.e-chords.com/chords/hank-williams/my-sweet-love-aint-around",
+    "id": "my-sweet-love-aint-around",
+    "key": "D",
+    "notes": "Three verses, no separate chorus. Instrumental measure chart supplied by user and converted from C to Nashville numbers. Verse measure chart not yet confirmed. 4/4 provisional.",
+    "sections": [
+      {
+        "lines": [
+          {
+            "lyrics": "Listen to the rain a-fallin'"
+          },
+          {
+            "lyrics": "Can't you hear that lonesome sound"
+          },
+          {
+            "lyrics": "Oh my poor old heart is breakin'"
+          },
+          {
+            "lyrics": "'Cause my sweet love ain't round"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Lord I think I'll start to ramble"
+          },
+          {
+            "lyrics": "Got to leave this weary town"
+          },
+          {
+            "lyrics": "This old place is way too lonely"
+          },
+          {
+            "lyrics": "'Cause my sweet love ain't around"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "On that train tonight I'm leavin'"
+          },
+          {
+            "lyrics": "And don't ask me where I'm bound"
+          },
+          {
+            "lyrics": "I can't stay here any longer"
+          },
+          {
+            "lyrics": "'Cause my sweet love ain't around"
+          }
+        ],
+        "type": "verse"
+      }
+    ],
+    "songwriter": "Hank Williams",
+    "time_signature": "4/4",
+    "title": "My Sweet Love Ain't Around"
   },
   {
-    "id": "walk-beside-me",
-    "title": "Walk Beside Me",
     "artist": "Tim O'Brien & Darrell Scott",
-    "key": "Dm",
-    "time_signature": "4/4",
-    "source_url": "https://www.chords-and-tabs.net/song/name/tim-obrien-and-darrell-scott-walk-beside-me",
     "chord_source_url": "https://www.khmerchords.com/en/tim-o039brien/walk-beside-me",
+    "id": "walk-beside-me",
+    "key": "Dm",
     "notes": "Real Time (2000). Nashville numbers relative to D minor tonic, with flattened scale degrees relative to D major. Verse, instrumental and bridge share progression in reference; chorus differs. Phrase-level chart only; exact measure lengths unverified. Meter reported by KhmerChords. Lyrics source linked, not reproduced.",
     "sections": [
       {
-        "type": "verse",
         "lines": [
           {
-            "lyrics": "",
-            "chords": "1m   4"
+            "chords": "1m   4",
+            "lyrics": ""
           },
           {
-            "lyrics": "",
-            "chords": "1m   4"
+            "chords": "1m   4",
+            "lyrics": ""
           },
           {
-            "lyrics": "",
-            "chords": "1m   4"
+            "chords": "1m   4",
+            "lyrics": ""
           },
           {
-            "lyrics": "",
-            "chords": "5   4   ♭3   1m"
+            "chords": "5   4   ♭3   1m",
+            "lyrics": ""
           }
-        ]
+        ],
+        "type": "verse"
       },
       {
-        "type": "chorus",
         "lines": [
           {
-            "lyrics": "",
-            "chords": "♭3   ♭7   1m"
+            "chords": "♭3   ♭7   1m",
+            "lyrics": ""
           },
           {
-            "lyrics": "",
-            "chords": "♭3   ♭7   1m   5"
+            "chords": "♭3   ♭7   1m   5",
+            "lyrics": ""
           },
           {
-            "lyrics": "",
-            "chords": "♭6   ♭3   ♭7   1m"
+            "chords": "♭6   ♭3   ♭7   1m",
+            "lyrics": ""
           },
           {
-            "lyrics": "",
-            "chords": "♭6   ♭3   ♭7   5"
+            "chords": "♭6   ♭3   ♭7   5",
+            "lyrics": ""
           }
-        ]
+        ],
+        "type": "chorus"
       },
       {
-        "type": "bridge",
         "lines": [
           {
-            "lyrics": "",
-            "chords": "1m   4"
+            "chords": "1m   4",
+            "lyrics": ""
           },
           {
-            "lyrics": "",
-            "chords": "1m   4"
+            "chords": "1m   4",
+            "lyrics": ""
           },
           {
-            "lyrics": "",
-            "chords": "1m   4"
+            "chords": "1m   4",
+            "lyrics": ""
           },
           {
-            "lyrics": "",
-            "chords": "5   4   ♭3   1m"
+            "chords": "5   4   ♭3   1m",
+            "lyrics": ""
           }
-        ]
+        ],
+        "type": "bridge"
       },
       {
-        "type": "instrumental",
         "lines": [
           {
-            "lyrics": "",
-            "chords": "1m   4"
+            "chords": "1m   4",
+            "lyrics": ""
           },
           {
-            "lyrics": "",
-            "chords": "1m   4"
+            "chords": "1m   4",
+            "lyrics": ""
           },
           {
-            "lyrics": "",
-            "chords": "1m   4"
+            "chords": "1m   4",
+            "lyrics": ""
           },
           {
-            "lyrics": "",
-            "chords": "5   4   ♭3   1m"
+            "chords": "5   4   ♭3   1m",
+            "lyrics": ""
           }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "travelin-this-lonesome-road",
-    "title": "Travelin' This Lonesome Road",
-    "artist": "Bill Monroe and His Blue Grass Boys",
-    "songwriter": "Bill Monroe",
-    "key": "F",
-    "time_signature": "4/4",
-    "source_url": "https://pickersguide.com/vocal-song/travelin-this-lonesome-road/",
-    "chord_source_url": "https://pickersguide.com/vocal-song/travelin-this-lonesome-road/",
-    "notes": "Picker's Guide recording chart in F. Each source chart cell contains four beats; split measures shown as two Nashville numbers. Lyrics and phrase chords supplied by user. The source chart has 19 measures per section.",
-    "sections": [
-      {
-        "type": "verse",
-        "lines": [
-          {
-            "lyrics": "I'm traveling down this lonesome road oh how I hate to go",
-            "chords": "1  5  1"
-          },
-          {
-            "lyrics": "The wind and storms are raging high and it's awful cold",
-            "chords": "5  1"
-          },
-          {
-            "lyrics": "My mind drifts back to you sweetheart and I love you so",
-            "chords": "5  1"
-          },
-          {
-            "lyrics": "Now you've gone and left me here to travel this lonesome road",
-            "chords": "5  1"
-          }
-        ]
-      },
-      {
-        "type": "verse",
-        "lines": [
-          {
-            "lyrics": "I remember dear not long ago you said you'd be my own",
-            "chords": "1  5  1"
-          },
-          {
-            "lyrics": "I never thought you'd go away and leave me all a-lone",
-            "chords": "5"
-          },
-          {
-            "lyrics": "The kind of love you had for me I find sweet-heart grows cold",
-            "chords": "1  5  1"
-          },
-          {
-            "lyrics": "For now you've gone and left me here to travel this lonesome road",
-            "chords": "5  1"
-          }
-        ]
-      },
-      {
-        "type": "verse",
-        "lines": [
-          {
-            "lyrics": "All I do is roam around and look for you my dear",
-            "chords": "1  5  1"
-          },
-          {
-            "lyrics": "I know I'll search ten thousand miles oh how I need you here",
-            "chords": "5"
-          },
-          {
-            "lyrics": "You broke my heart you left me here now I'm growing old",
-            "chords": "1  5  1"
-          },
-          {
-            "lyrics": "Why did you go and leave me dear to travel this lonesome road",
-            "chords": "5  1"
-          }
-        ]
+        ],
+        "type": "instrumental"
       }
     ],
+    "source_url": "https://www.chords-and-tabs.net/song/name/tim-obrien-and-darrell-scott-walk-beside-me",
+    "time_signature": "4/4",
+    "title": "Walk Beside Me"
+  },
+  {
+    "artist": "Bill Monroe and His Blue Grass Boys",
     "chord_charts": [
       {
-        "type": "verse",
         "measures": [
           [
             "1",
@@ -395,10 +321,10 @@
             "1",
             "%"
           ]
-        ]
+        ],
+        "type": "verse"
       },
       {
-        "type": "chorus",
         "measures": [
           [
             "1",
@@ -429,39 +355,111 @@
             "1",
             "%"
           ]
-        ]
+        ],
+        "type": "chorus"
       }
-    ]
+    ],
+    "chord_source_url": "https://pickersguide.com/vocal-song/travelin-this-lonesome-road/",
+    "id": "travelin-this-lonesome-road",
+    "key": "F",
+    "notes": "Picker's Guide recording chart in F. Each source chart cell contains four beats; split measures shown as two Nashville numbers. Lyrics and phrase chords supplied by user. The source chart has 19 measures per section.",
+    "sections": [
+      {
+        "lines": [
+          {
+            "chords": "1  5  1",
+            "lyrics": "I'm traveling down this lonesome road oh how I hate to go"
+          },
+          {
+            "chords": "5  1",
+            "lyrics": "The wind and storms are raging high and it's awful cold"
+          },
+          {
+            "chords": "5  1",
+            "lyrics": "My mind drifts back to you sweetheart and I love you so"
+          },
+          {
+            "chords": "5  1",
+            "lyrics": "Now you've gone and left me here to travel this lonesome road"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "chords": "1  5  1",
+            "lyrics": "I remember dear not long ago you said you'd be my own"
+          },
+          {
+            "chords": "5",
+            "lyrics": "I never thought you'd go away and leave me all a-lone"
+          },
+          {
+            "chords": "1  5  1",
+            "lyrics": "The kind of love you had for me I find sweet-heart grows cold"
+          },
+          {
+            "chords": "5  1",
+            "lyrics": "For now you've gone and left me here to travel this lonesome road"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "chords": "1  5  1",
+            "lyrics": "All I do is roam around and look for you my dear"
+          },
+          {
+            "chords": "5",
+            "lyrics": "I know I'll search ten thousand miles oh how I need you here"
+          },
+          {
+            "chords": "1  5  1",
+            "lyrics": "You broke my heart you left me here now I'm growing old"
+          },
+          {
+            "chords": "5  1",
+            "lyrics": "Why did you go and leave me dear to travel this lonesome road"
+          }
+        ],
+        "type": "verse"
+      }
+    ],
+    "songwriter": "Bill Monroe",
+    "source_url": "https://pickersguide.com/vocal-song/travelin-this-lonesome-road/",
+    "time_signature": "4/4",
+    "title": "Travelin' This Lonesome Road"
   },
   {
-    "id": "every-humble-knee-must-bow",
-    "title": "Every Humble Knee Must Bow",
     "artist": "The Nashville Bluegrass Band",
+    "id": "every-humble-knee-must-bow",
     "key": "E",
     "notes": "Lyrics and first-verse phrase chords supplied by user. Chords for subsequent verses and bar lengths not specified.",
     "sections": [
       {
-        "type": "verse",
         "lines": [
           {
-            "lyrics": "There seems in a heaven a father",
-            "chords": "1"
+            "chords": "1",
+            "lyrics": "There seems in a heaven a father"
           },
           {
             "lyrics": "Once more and again"
           },
           {
-            "lyrics": "I'll be your handmaid servant",
-            "chords": "4"
+            "chords": "4",
+            "lyrics": "I'll be your handmaid servant"
           },
           {
-            "lyrics": "Bowed down before thee",
-            "chords": "5⁷  1"
+            "chords": "5⁷  1",
+            "lyrics": "Bowed down before thee"
           }
-        ]
+        ],
+        "type": "verse"
       },
       {
-        "type": "chorus",
         "label": "Chorus",
         "lines": [
           {
@@ -471,17 +469,17 @@
             "lyrics": "Prop every leanin' side"
           },
           {
-            "lyrics": "Every humble knee",
-            "chords": "5⁷  1"
+            "chords": "5⁷  1",
+            "lyrics": "Every humble knee"
           },
           {
-            "lyrics": "surely must bow.",
-            "chords": "4  1  5⁷"
+            "chords": "4  1  5⁷",
+            "lyrics": "surely must bow."
           }
-        ]
+        ],
+        "type": "chorus"
       },
       {
-        "type": "verse",
         "lines": [
           {
             "lyrics": "Hear this, heavenly father"
@@ -495,10 +493,10 @@
           {
             "lyrics": "Bowed down before thee"
           }
-        ]
+        ],
+        "type": "verse"
       },
       {
-        "type": "verse",
         "lines": [
           {
             "lyrics": "I wouldn't bow for form or fashion"
@@ -512,10 +510,10 @@
           {
             "lyrics": "According to your holy word"
           }
-        ]
+        ],
+        "type": "verse"
       },
       {
-        "type": "verse",
         "lines": [
           {
             "lyrics": "Well you said you'd be a mother"
@@ -535,19 +533,19 @@
           {
             "lyrics": "You'd be my father too"
           }
-        ]
+        ],
+        "type": "verse"
       }
-    ]
+    ],
+    "title": "Every Humble Knee Must Bow"
   },
   {
-    "id": "youll-get-no-more-of-me",
-    "title": "You'll Get No More of Me",
     "artist": "Hazel Dickens",
+    "id": "youll-get-no-more-of-me",
     "key": "Unspecified",
     "notes": "Lyrics supplied by user. Key and chords not specified.",
     "sections": [
       {
-        "type": "verse",
         "lines": [
           {
             "lyrics": "As you go from me you want all that's left"
@@ -561,10 +559,10 @@
           {
             "lyrics": "You won't be satisfied"
           }
-        ]
+        ],
+        "type": "verse"
       },
       {
-        "type": "chorus",
         "label": "Chorus",
         "lines": [
           {
@@ -579,10 +577,10 @@
           {
             "lyrics": "You'll get no more of me"
           }
-        ]
+        ],
+        "type": "chorus"
       },
       {
-        "type": "verse",
         "lines": [
           {
             "lyrics": "You wrecked my heart like a cruel winter storm"
@@ -596,10 +594,10 @@
           {
             "lyrics": "Leave no memory worthy to hold"
           }
-        ]
+        ],
+        "type": "verse"
       },
       {
-        "type": "verse",
         "lines": [
           {
             "lyrics": "So I'll take back my heart from the willow bough"
@@ -613,92 +611,16 @@
           {
             "lyrics": "And no more tears will I cry"
           }
-        ]
-      }
-    ]
-  },
-  {
-    "id": "pioneers",
-    "title": "Pioneers",
-    "artist": "Larry Keel",
-    "key": "E",
-    "notes": "Lyrics and 24-measure chord form supplied by user. Typical performance key E; stanza grouping inferred. Meter not specified.",
-    "sections": [
-      {
-        "type": "verse",
-        "lines": [
-          {
-            "lyrics": "Pioneers, oh they came"
-          },
-          {
-            "lyrics": "Standin’ in the tracks where the wagon wheels now lay"
-          },
-          {
-            "lyrics": "Different time from where I stand"
-          },
-          {
-            "lyrics": "Travelin’ over the many miles across this barren land"
-          }
-        ]
-      },
-      {
-        "type": "verse",
-        "lines": [
-          {
-            "lyrics": "Open range, so the stock can roam"
-          },
-          {
-            "lyrics": "Round the herds from Oregon then all the way back home"
-          },
-          {
-            "lyrics": "Starry nights upon the plains"
-          },
-          {
-            "lyrics": "Bedded down in the tumbleweeds to keep dry from the rain"
-          }
-        ]
-      },
-      {
-        "type": "verse",
-        "lines": [
-          {
-            "lyrics": "To see the lands not seen by man"
-          },
-          {
-            "lyrics": "Constant drivin’ the mind it turns the glass to sand"
-          },
-          {
-            "lyrics": "As the burnin’ grows, the herd goes on"
-          },
-          {
-            "lyrics": "Echoes of our ancestors, it fills my travelin’ bones"
-          }
-        ]
-      },
-      {
-        "type": "verse",
-        "lines": [
-          {
-            "lyrics": "Pioneers, oh they came"
-          },
-          {
-            "lyrics": "Standin’ in the tracks where the wagon wheels now lay"
-          },
-          {
-            "lyrics": "Different time from where I stand"
-          },
-          {
-            "lyrics": "Travelin’ over the many miles across this barren land"
-          },
-          {
-            "lyrics": "Travelin’ over the many miles across this barren land"
-          }
-        ]
+        ],
+        "type": "verse"
       }
     ],
+    "title": "You'll Get No More of Me"
+  },
+  {
+    "artist": "Larry Keel",
     "chord_charts": [
       {
-        "type": "verse",
         "label": "Chord Form",
         "measures": [
           [
@@ -737,19 +659,95 @@
             "1⁷",
             "1⁷"
           ]
-        ]
+        ],
+        "type": "verse"
       }
-    ]
+    ],
+    "id": "pioneers",
+    "key": "E",
+    "notes": "Lyrics and 24-measure chord form supplied by user. Typical performance key E; stanza grouping inferred. Meter not specified.",
+    "sections": [
+      {
+        "lines": [
+          {
+            "lyrics": "Pioneers, oh they came"
+          },
+          {
+            "lyrics": "Standin’ in the tracks where the wagon wheels now lay"
+          },
+          {
+            "lyrics": "Different time from where I stand"
+          },
+          {
+            "lyrics": "Travelin’ over the many miles across this barren land"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Open range, so the stock can roam"
+          },
+          {
+            "lyrics": "Round the herds from Oregon then all the way back home"
+          },
+          {
+            "lyrics": "Starry nights upon the plains"
+          },
+          {
+            "lyrics": "Bedded down in the tumbleweeds to keep dry from the rain"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "To see the lands not seen by man"
+          },
+          {
+            "lyrics": "Constant drivin’ the mind it turns the glass to sand"
+          },
+          {
+            "lyrics": "As the burnin’ grows, the herd goes on"
+          },
+          {
+            "lyrics": "Echoes of our ancestors, it fills my travelin’ bones"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Pioneers, oh they came"
+          },
+          {
+            "lyrics": "Standin’ in the tracks where the wagon wheels now lay"
+          },
+          {
+            "lyrics": "Different time from where I stand"
+          },
+          {
+            "lyrics": "Travelin’ over the many miles across this barren land"
+          },
+          {
+            "lyrics": "Travelin’ over the many miles across this barren land"
+          }
+        ],
+        "type": "verse"
+      }
+    ],
+    "title": "Pioneers"
   },
   {
-    "id": "i-hung-my-head-and-cried",
-    "title": "I Hung My Head and Cried",
     "artist": "Flatt and Scruggs",
+    "id": "i-hung-my-head-and-cried",
     "key": "G",
     "notes": "Lyrics and key supplied by user. Repeat chorus after each verse. Chords and meter not specified.",
     "sections": [
       {
-        "type": "verse",
         "lines": [
           {
             "lyrics": "You told me that you cared"
@@ -763,10 +761,10 @@
           {
             "lyrics": "And I hung my head and I cried"
           }
-        ]
+        ],
+        "type": "verse"
       },
       {
-        "type": "chorus",
         "label": "Chorus",
         "lines": [
           {
@@ -781,10 +779,10 @@
           {
             "lyrics": "And I hung my head and I cried"
           }
-        ]
+        ],
+        "type": "chorus"
       },
       {
-        "type": "verse",
         "lines": [
           {
             "lyrics": "I saw you standing there"
@@ -798,10 +796,10 @@
           {
             "lyrics": "I hung my head and I cried"
           }
-        ]
+        ],
+        "type": "verse"
       },
       {
-        "type": "verse",
         "lines": [
           {
             "lyrics": "Each night to God above"
@@ -815,19 +813,19 @@
           {
             "lyrics": "And I hung my head and I cried"
           }
-        ]
+        ],
+        "type": "verse"
       }
-    ]
+    ],
+    "title": "I Hung My Head and Cried"
   },
   {
-    "id": "never-see-my-home-again",
-    "title": "Never See My Home Again",
     "artist": "The Dillards",
+    "id": "never-see-my-home-again",
     "key": "G",
     "notes": "Lyrics and key supplied by user. Repeat the first chorus after verse two; final chorus has alternate lyrics. Chords and meter not specified.",
     "sections": [
       {
-        "type": "verse",
         "lines": [
           {
             "lyrics": "In the hollow where the pines were standing tall"
@@ -841,10 +839,10 @@
           {
             "lyrics": "To that old mountain home below the mill"
           }
-        ]
+        ],
+        "type": "verse"
       },
       {
-        "type": "chorus",
         "label": "Chorus",
         "lines": [
           {
@@ -859,10 +857,10 @@
           {
             "lyrics": "And i guess i'll never see my folks at all"
           }
-        ]
+        ],
+        "type": "chorus"
       },
       {
-        "type": "verse",
         "lines": [
           {
             "lyrics": "I can hear the wild goose calling in the sky"
@@ -876,10 +874,10 @@
           {
             "lyrics": "And the trees scratching at my windowpane"
           }
-        ]
+        ],
+        "type": "verse"
       },
       {
-        "type": "verse",
         "lines": [
           {
             "lyrics": "As the years go by the seasons pass away"
@@ -893,10 +891,10 @@
           {
             "lyrics": "That hollow in the woods i left behind"
           }
-        ]
+        ],
+        "type": "verse"
       },
       {
-        "type": "chorus",
         "label": "Final Chorus",
         "lines": [
           {
@@ -911,19 +909,20 @@
           {
             "lyrics": "And i guess i'll never see my home again"
           }
-        ]
+        ],
+        "type": "chorus"
       }
-    ]
+    ],
+    "title": "Never See My Home Again"
   },
   {
-    "id": "a-few-more-years-shall-roll",
-    "title": "A Few More Years Shall Roll",
     "artist": "Hazel Dickens",
+    "id": "a-few-more-years-shall-roll",
     "key": "D",
     "notes": "Lyrics and key supplied by user. Opening stanza is the recurring chorus, followed by the prayer verse. Chords and meter not specified.",
     "sections": [
       {
-        "type": "chorus",
+        "label": "Chorus",
         "lines": [
           {
             "lyrics": "A few more years shall roll"
@@ -938,10 +937,9 @@
             "lyrics": "Asleep within the tombs"
           }
         ],
-        "label": "Chorus"
+        "type": "chorus"
       },
       {
-        "type": "verse",
         "lines": [
           {
             "lyrics": "And, oh my Lord, prepare"
@@ -955,10 +953,10 @@
           {
             "lyrics": "And take my sins away"
           }
-        ]
+        ],
+        "type": "verse"
       },
       {
-        "type": "verse",
         "lines": [
           {
             "lyrics": "A few more storms shall beat"
@@ -972,10 +970,10 @@
           {
             "lyrics": "And surges swell no more"
           }
-        ]
+        ],
+        "type": "verse"
       },
       {
-        "type": "verse",
         "lines": [
           {
             "lyrics": "A few more suns shall set"
@@ -989,10 +987,10 @@
           {
             "lyrics": "A far serener climb"
           }
-        ]
+        ],
+        "type": "verse"
       },
       {
-        "type": "verse",
         "lines": [
           {
             "lyrics": "A few more meetings here"
@@ -1006,19 +1004,19 @@
           {
             "lyrics": "Of eternal sabbath day"
           }
-        ]
+        ],
+        "type": "verse"
       }
-    ]
+    ],
+    "title": "A Few More Years Shall Roll"
   },
   {
-    "id": "if-i-had-my-life-to-live-over-again",
-    "title": "If I Had My Life to Live Over Again",
     "artist": "Vern and Ray",
+    "id": "if-i-had-my-life-to-live-over-again",
     "key": "Unspecified",
     "notes": "Imported from user's Google Drive lyrics document. Third stanza treated as chorus; repeat after final verse. Key and chords not specified.",
     "sections": [
       {
-        "type": "verse",
         "lines": [
           {
             "lyrics": "In memories I drift back to the past"
@@ -1032,10 +1030,10 @@
           {
             "lyrics": "If i had my life to live over again"
           }
-        ]
+        ],
+        "type": "verse"
       },
       {
-        "type": "verse",
         "lines": [
           {
             "lyrics": "And thought youve caused me heartaches by the score"
@@ -1049,10 +1047,10 @@
           {
             "lyrics": "If i had my life to live over again"
           }
-        ]
+        ],
+        "type": "verse"
       },
       {
-        "type": "chorus",
         "label": "Chorus",
         "lines": [
           {
@@ -1070,10 +1068,10 @@
           {
             "lyrics": "If i had my life to live over again"
           }
-        ]
+        ],
+        "type": "chorus"
       },
       {
-        "type": "verse",
         "lines": [
           {
             "lyrics": "There’s an old haunting ache down in my heart"
@@ -1087,10 +1085,10 @@
           {
             "lyrics": "If I had my life to live over again"
           }
-        ]
+        ],
+        "type": "verse"
       },
       {
-        "type": "verse",
         "lines": [
           {
             "lyrics": "And even though you tell me we are through"
@@ -1104,124 +1102,126 @@
           {
             "lyrics": "If i had my life to live over again"
           }
-        ]
+        ],
+        "type": "verse"
       }
-    ]
+    ],
+    "title": "If I Had My Life to Live Over Again"
   },
   {
-    "id": "there-is-a-time",
-    "title": "There Is a Time",
     "artist": "The Dillards",
-    "key": "G",
     "chord_source_url": "https://www.songsterr.com/a/wsa/dillards-there-is-a-time-chords-s378257",
+    "id": "there-is-a-time",
+    "key": "G",
     "notes": "Lyrics imported from user's Google Drive document. Chord reference transposed from D major/B minor to G major/E minor; Nashville numbers relative to G. Phrase chart only; measure lengths unverified. Final additional verse uses inferred same progression.",
     "sections": [
       {
-        "type": "verse",
         "lines": [
           {
-            "lyrics": "There is a time for love and laughter",
-            "chords": "6m"
+            "chords": "6m",
+            "lyrics": "There is a time for love and laughter"
           },
           {
-            "lyrics": "The days will pass like summer storms",
-            "chords": "1  6m"
+            "chords": "1  6m",
+            "lyrics": "The days will pass like summer storms"
           },
           {
-            "lyrics": "The winter winds will follow after",
-            "chords": "1  6m"
+            "chords": "1  6m",
+            "lyrics": "The winter winds will follow after"
           },
           {
-            "lyrics": "But there is love and love is warm",
-            "chords": "4  5  6m"
+            "chords": "4  5  6m",
+            "lyrics": "But there is love and love is warm"
           }
-        ]
+        ],
+        "type": "verse"
       },
       {
-        "type": "chorus",
         "label": "Chorus",
         "lines": [
           {
-            "lyrics": "There is a time for us to wander",
-            "chords": "6m"
+            "chords": "6m",
+            "lyrics": "There is a time for us to wander"
           },
           {
-            "lyrics": "When time is young and so are we",
-            "chords": "1  6m"
+            "chords": "1  6m",
+            "lyrics": "When time is young and so are we"
           },
           {
-            "lyrics": "The woods are greener over yonder",
-            "chords": "1  6m"
+            "chords": "1  6m",
+            "lyrics": "The woods are greener over yonder"
           },
           {
-            "lyrics": "The path is new, the world is free",
-            "chords": "4  5  6m"
+            "chords": "4  5  6m",
+            "lyrics": "The path is new, the world is free"
           }
-        ]
+        ],
+        "type": "chorus"
       },
       {
-        "type": "verse",
         "lines": [
           {
-            "lyrics": "There is a time when leaves are falling",
-            "chords": "6m"
+            "chords": "6m",
+            "lyrics": "There is a time when leaves are falling"
           },
           {
-            "lyrics": "The woods are gray, the paths are old",
-            "chords": "1  6m"
+            "chords": "1  6m",
+            "lyrics": "The woods are gray, the paths are old"
           },
           {
-            "lyrics": "The snow will come when geese are calling",
-            "chords": "1  6m"
+            "chords": "1  6m",
+            "lyrics": "The snow will come when geese are calling"
           },
           {
-            "lyrics": "You need a fire against the cold",
-            "chords": "4  5  6m"
+            "chords": "4  5  6m",
+            "lyrics": "You need a fire against the cold"
           }
-        ]
+        ],
+        "type": "verse"
       },
       {
-        "type": "verse",
         "lines": [
           {
-            "lyrics": "So do your roaming in the springtime",
-            "chords": "6m"
+            "chords": "6m",
+            "lyrics": "So do your roaming in the springtime"
           },
           {
-            "lyrics": "You'll find your love in the summer sun",
-            "chords": "1  6m"
+            "chords": "1  6m",
+            "lyrics": "You'll find your love in the summer sun"
           },
           {
-            "lyrics": "The frost will come and bring the harvest",
-            "chords": "1  6m"
+            "chords": "1  6m",
+            "lyrics": "The frost will come and bring the harvest"
           },
           {
-            "lyrics": "And you can sleep when day is done",
-            "chords": "4  5  6m"
+            "chords": "4  5  6m",
+            "lyrics": "And you can sleep when day is done"
           }
-        ]
+        ],
+        "type": "verse"
       },
       {
-        "type": "verse",
         "lines": [
           {
-            "lyrics": "Life is like a river flowing",
-            "chords": "6m"
+            "chords": "6m",
+            "lyrics": "Life is like a river flowing"
           },
           {
-            "lyrics": "With no regrets as it moves on",
-            "chords": "1  6m"
+            "chords": "1  6m",
+            "lyrics": "With no regrets as it moves on"
           },
           {
-            "lyrics": "Around the bend, a shining morning",
-            "chords": "1  6m"
+            "chords": "1  6m",
+            "lyrics": "Around the bend, a shining morning"
           },
           {
-            "lyrics": "To greet the friends we thought were gone",
-            "chords": "4  5  6m"
+            "chords": "4  5  6m",
+            "lyrics": "To greet the friends we thought were gone"
           }
-        ]
+        ],
+        "type": "verse"
       }
-    ]
+    ],
+    "title": "There Is a Time"
   }
 ]
