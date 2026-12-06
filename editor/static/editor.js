@@ -1,12 +1,14 @@
 import {element, keys, lineupNames, renderSong} from '../presentation/presentation.js';
 import {dragSection} from './section-drag.js';
-import {convertMeasure, importChart, rowsOf} from './music.js';
+import {convertMeasure, importChart, measureLocation} from './music.js';
 import {hasPhrase, lyricOnly, phraseOnly, separatePhrases, updateLyrics, words} from './lyrics.js';
 
 const $ = id => document.getElementById(id);
 const csrf = document.querySelector('meta[name="csrf-token"]').content;
 const clone = value => structuredClone(value);
-const same = (first, second) => JSON.stringify(first) === JSON.stringify(second);
+const jsonContent = value => JSON.stringify(value, (_, entry) => entry && typeof entry === 'object' && !Array.isArray(entry)
+    ? Object.fromEntries(Object.keys(entry).sort().map(key => [key, entry[key]])) : entry);
+const same = (first, second) => jsonContent(first) === jsonContent(second);
 const tabButtons = [...document.querySelectorAll('[data-tab]')];
 const fields = [...document.querySelectorAll('[data-field]')];
 const blankSong = () => ({id: '', title: '', artist: '', key: 'G', sections: []});
@@ -25,6 +27,7 @@ let conversion = null;
 let busy = false;
 let storageFailed = false;
 let keypadFresh = true;
+const autosaves = new Map();
 
 try {
     drafts = JSON.parse(localStorage.getItem(draftKey)) || {};
@@ -71,11 +74,11 @@ async function api(path, method = 'GET', data) {
     return responseData;
 }
 
-async function task(action) {
+async function task(action, quiet = false) {
     if (busy) return;
     busy = true;
     const work = $('song-editor');
-    work.inert = true;
+    if (!quiet) work.inert = true;
     dashboard();
     try {
         await action();
@@ -96,6 +99,7 @@ function dashboard() {
             sha ? 'GitHub revision ' + sha : 'Awaiting initial import') + (count ? ' · ' + count + ' local draft' + (count === 1 ? '' : 's') : '');
     }
     for (const id of ['publish', 'sync', 'new-song', 'restore-button']) $(id).disabled = busy || !catalog;
+    if (song) heading();
     library();
 }
 
@@ -159,11 +163,18 @@ function open(record) {
 
 function heading() {
     $('editor-title').textContent = song.title || 'New song';
+    const draft = drafts[current];
+    const changed = songChanged(draft);
+    const published = catalog.published_ids.includes(song.id);
     $('draft-state').textContent = storageFailed ? 'Local draft storage unavailable' :
-        drafts[current] ? 'Local draft · save to add it to the catalog' : current === 'new' ? 'New song' : 'Saved to catalog';
-    $('discard').hidden = !drafts[current];
+        changed ? (readyToSave(song) ? 'Autosave pending' : 'Finish required fields and empty measures to autosave') :
+        draft ? 'Unapplied chart entry on this device' :
+        current === 'new' ? 'New song' : published ? 'Previously published · edits publish automatically' : 'Saved · ready to publish';
+    $('discard').hidden = !draft;
     $('delete-song').hidden = current === 'new';
-    $('save').disabled = current !== 'new' && !same(base, saved());
+    const stale = current !== 'new' && !same(base, saved());
+    $('save').disabled = busy || stale;
+    $('publish-song').disabled = busy || stale || !readyToSave(song);
 }
 
 function persist() {
@@ -181,6 +192,7 @@ function persist() {
 
 function modified() {
     persist();
+    scheduleSave(current);
     preview();
 }
 
@@ -343,7 +355,9 @@ function renderLyrics() {
                 if (confirm('Delete this lyric section?')) sectionChange(list => list.splice(list.indexOf(section), 1));
             })
         );
-        card.append(heading, meta, labeled('Lyrics', lyrics), controls);
+        card.append(heading);
+        if (!section.chorus_placeholder) card.append(meta, labeled('Lyrics', lyrics));
+        card.append(controls);
         list.append(card);
     });
     if (!list.children.length) list.append(element('p', 'hint', 'No lyric sections yet.'));
@@ -403,14 +417,8 @@ function enter({advance = true} = {}) {
             if (row.length < 4) row.push(bar);
             else chart.measures.push([bar]);
         } else {
-            let index = measureIndex;
-            for (const row of chart.measures) {
-                if (index < row.length) {
-                    row[index] = bar;
-                    break;
-                }
-                index -= row.length;
-            }
+            const [row, col] = measureLocation(chart.measures, measureIndex);
+            chart.measures[row][col] = bar;
         }
         if (advance) measureIndex++;
     });
@@ -440,6 +448,7 @@ function renderGrid() {
     grid.replaceChildren();
     const chart = selectedChart();
     if (!chart) return;
+    const columns = 'repeat(' + Math.max(4, ...chart.measures.map(row => row.length)) + ', minmax(0, 1fr))';
     let index = 0;
     const next = button('+', () => selectBar(index, true), 'Enter next measure');
     next.setAttribute('aria-pressed', measureIndex === measures().length);
@@ -452,14 +461,14 @@ function renderGrid() {
             cell.dataset.measure = position;
             container.append(cell);
         }
-        container.style.gridTemplateColumns = 'repeat(' + Math.max(4, row.length) + ', minmax(0, 1fr))';
+        container.style.gridTemplateColumns = columns;
         grid.append(container);
     }
     if (chart.measures.at(-1).length < 4) {
         grid.lastChild.append(next);
     } else {
         const row = element('div', 'editor-measure-row');
-        row.style.gridTemplateColumns = 'repeat(4, minmax(0, 1fr))';
+        row.style.gridTemplateColumns = columns;
         row.append(next);
         grid.append(row);
     }
@@ -469,6 +478,8 @@ function renderGrid() {
     $('measure-number').textContent = measureIndex + 1;
     const exists = measureIndex < index;
     $('measure-copy').disabled = !exists;
+    $('measure-star').disabled = !exists || !selectedBar();
+    $('measure-star').setAttribute('aria-pressed', Boolean(selectedBar()?.endsWith('★')));
     $('measure-delete').disabled = !exists || index < 2;
     $('measure-left').disabled = !exists || measureIndex < 1;
     $('measure-right').disabled = !exists || measureIndex + 1 >= index;
@@ -529,6 +540,7 @@ function renderCharts() {
     }
     $('chart-name').value = selectedChart().label || '';
     $('chart-type').value = selectedChart().type;
+    $('chart-notes').value = selectedChart().notes || '';
     renderChartLinks();
     $('chart-left').disabled = chartIndex === 0;
     $('chart-right').disabled = chartIndex + 1 >= charts().length;
@@ -539,9 +551,8 @@ function renderCharts() {
 function changeBars(action) {
     if (!finishEntry()) return;
     chartChange(() => {
-        const bars = measures();
-        action(bars);
-        selectedChart().measures = rowsOf(bars);
+        const rows = selectedChart().measures;
+        action(rows, ...measureLocation(rows, measureIndex));
     });
 }
 
@@ -553,11 +564,12 @@ function moveChart(delta) {
 }
 
 function insertBar(delta) {
-    changeBars(bars => {
-        measureIndex = Math.min(measureIndex + delta, bars.length);
-        bars.splice(measureIndex, 0, '');
+    changeBars((rows, row, col) => {
+        const offset = Math.min(delta, rows[row].length - col);
+        rows[row].splice(col + offset, 0, '');
+        measureIndex += offset;
+        $('measure').focus();
     });
-    $('measure').focus();
 }
 
 function keypad(token) {
@@ -618,7 +630,7 @@ for (const input of fields) {
         modified();
     };
 }
-for (const [id, field] of [['chart-name', 'label'], ['chart-type', 'type']]) {
+for (const [id, field] of [['chart-name', 'label'], ['chart-type', 'type'], ['chart-notes', 'notes']]) {
     const input = $(id);
     let start;
     input.onfocus = () => { start = chartSnapshot(); };
@@ -648,6 +660,12 @@ $('add-chorus').onclick = () => sectionChange(list => {
     const end = firstPhrase < 0 ? list.length : firstPhrase;
     const index = firstChorus < 0 && verse >= 0 ? verse + 1 : end;
     list.splice(index, 0, {type: 'chorus', lines: []});
+});
+$('add-chorus-placeholder').onclick = () => sectionChange(list => {
+    const firstPhrase = list.findIndex(phraseOnly);
+    list.splice(firstPhrase < 0 ? list.length : firstPhrase, 0, {
+        type: 'chorus', label: 'Chorus placeholder', chorus_placeholder: true, lines: []
+    });
 });
 $('chart-section').onchange = event => {
     const value = event.target.value;
@@ -682,17 +700,34 @@ $('undo').onclick = () => travel(undo, redo);
 $('redo').onclick = () => travel(redo, undo);
 $('measure-insert').onclick = () => insertBar(0);
 $('measure-add').onclick = () => insertBar(1);
-$('measure-copy').onclick = () => changeBars(bars => { bars.splice(measureIndex + 1, 0, bars[measureIndex]); measureIndex++; });
+$('measure-new-row').onclick = () => changeBars((rows, row, col) => {
+    measureIndex += rows[row].length - col;
+    rows.splice(row + 1, 0, ['']);
+    $('measure').focus();
+});
+$('measure-star').onclick = () => changeBars((rows, row, col) => {
+    const value = rows[row][col];
+    rows[row][col] = value.endsWith('★') ? value.slice(0, -1) : value + '★';
+});
+$('measure-copy').onclick = () => changeBars((rows, row, col) => {
+    rows[row].splice(col + 1, 0, rows[row][col]);
+    measureIndex++;
+});
 $('measure-delete').onclick = () => {
     chartChange(() => {
-        const bars = measures();
-        bars.splice(measureIndex, 1);
-        selectedChart().measures = rowsOf(bars);
-        measureIndex = Math.min(measureIndex, bars.length - 1);
+        const rows = selectedChart().measures;
+        const [row, col] = measureLocation(rows, measureIndex);
+        rows[row].splice(col, 1);
+        if (!rows[row].length) rows.splice(row, 1);
+        measureIndex = Math.min(measureIndex, measures().length - 1);
     });
 };
 for (const [id, delta] of [['measure-left', -1], ['measure-right', 1]]) {
-    $(id).onclick = () => changeBars(bars => { if (move(bars, measureIndex, measureIndex + delta)) measureIndex += delta; });
+    $(id).onclick = () => changeBars((rows, row, col) => {
+        const [nextRow, nextCol] = measureLocation(rows, measureIndex + delta);
+        [rows[row][col], rows[nextRow][nextCol]] = [rows[nextRow][nextCol], rows[row][col]];
+        measureIndex += delta;
+    });
 }
 $('measure-grid').onkeydown = event => {
     const {key} = event;
@@ -770,18 +805,99 @@ function newID(title) {
     return id;
 }
 
+function songChanged(draft) {
+    return Boolean(draft && !same(draft.song, draft.base || blankSong()));
+}
+
+function readyToSave(entry) {
+    return entry.title.trim() && entry.key.trim() && entry.sections.every(section => section.type.trim()) &&
+        (entry.chord_charts || []).every(chart => chart.type.trim() &&
+            chart.measures.every(row => row.every(bar => bar.trim())));
+}
+
+function scheduleSave(record) {
+    clearTimeout(autosaves.get(record));
+    autosaves.delete(record);
+    if (!songChanged(drafts[record])) return;
+    const run = () => {
+        if (busy) {
+            autosaves.set(record, setTimeout(run, 300));
+            return;
+        }
+        autosaves.delete(record);
+        task(() => saveDraft(record, {automatic: true}), true);
+    };
+    autosaves.set(record, setTimeout(run, 5000));
+}
+
+function pendingChartInput(draft) {
+    const {chartIndex, measureIndex, entry, chartText} = draft.scratch;
+    const bar = draft.song.chord_charts?.[chartIndex]?.measures.flat()[measureIndex] || '';
+    return Boolean(chartText || entry !== bar);
+}
+
+async function publishSaved(id) {
+    catalog = await api('publish', 'POST', {version: catalog.version, song_id: id});
+    notify(catalog.result.pushed ? 'Song published to GitHub.' :
+        'This song already matches GitHub.', false, catalog.result);
+}
+
+async function saveDraft(record, {automatic = false, publish = true} = {}) {
+    const draft = drafts[record];
+    if (automatic && !songChanged(draft)) return;
+    const entry = draft?.song || saved(record);
+    if (!entry || !readyToSave(entry)) {
+        if (automatic) return;
+        throw Error('Fill the title, key, section types and empty measures before saving.');
+    }
+    const existing = record !== 'new';
+    if (existing && draft && !same(draft.base, saved(record))) {
+        throw Error('This draft is based on an earlier saved version. Reload before saving.');
+    }
+    if (!songChanged(draft)) return entry.id;
+
+    const id = existing ? entry.id : newID(entry.title.trim());
+    const savedSong = {...entry, id};
+    try {
+        catalog = await api('song', 'PUT', {song: savedSong, existing, version: catalog.version, auto_publish: publish});
+    } catch (error) {
+        if (automatic) throw Error('Autosave failed. Your browser draft is still available. ' + error.message);
+        throw error;
+    }
+    const next = 'song:' + id;
+    const latest = drafts[record];
+    delete drafts[record];
+    if (current === record) {
+        current = next;
+        song.id = id;
+        base = saved(next);
+        persist();
+    } else if (latest) {
+        latest.song.id = id;
+        latest.base = saved(next);
+        if (songChanged(latest) || pendingChartInput(latest)) drafts[next] = latest;
+        stash();
+    }
+    if (next !== record && songChanged(drafts[next])) scheduleSave(next);
+
+    if (catalog.publish_error) {
+        notify('Song saved. Automatic publication failed. ' + catalog.publish_error, true);
+    } else if (catalog.result) {
+        notify(automatic ? 'Autosaved and published to GitHub.' : 'Saved and published to GitHub.', false, catalog.result);
+    } else {
+        notify((automatic ? 'Song autosaved.' : 'Song saved.') + ' Publish the song when it is ready.');
+    }
+    return id;
+}
+
 $('save').onclick = () => task(async () => {
     if (!finishEntry()) return;
-    if (!song.title.trim() || !song.key.trim()) throw Error('Enter a title and performance key.');
-    const existing = current !== 'new';
-    if (existing && !same(base, saved())) throw Error('The original song changed. Discard this draft to edit the latest version.');
-    const toSave = {...song, title: song.title.trim(), key: song.key.trim()};
-    if (!existing) toSave.id = newID(toSave.title);
-    catalog = await api('song', 'PUT', {song: toSave, existing, version: catalog.version});
-    delete drafts[current];
-    stash();
-    open('song:' + toSave.id);
-    notify('Song saved. Publish when you’re ready to update the public songbook.');
+    await saveDraft(current);
+});
+$('publish-song').onclick = () => task(async () => {
+    if (!finishEntry()) return;
+    const id = await saveDraft(current, {publish: false});
+    if (id) await publishSaved(id);
 });
 $('delete-song').onclick = () => task(async () => {
     if (!confirm('Delete “' + song.title + '” from the saved catalog?')) return;
@@ -827,4 +943,8 @@ task(async () => {
     catalog = await api('catalog');
     const first = catalog.songs[0];
     open(drafts.new ? 'new' : first ? 'song:' + first.id : null);
+    for (const record of Object.keys(drafts)) scheduleSave(record);
+});
+window.addEventListener('online', () => {
+    if (catalog) for (const record of Object.keys(drafts)) scheduleSave(record);
 });

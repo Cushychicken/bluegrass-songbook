@@ -47,7 +47,8 @@
           <div><h2 id="editor-title">New song</h2><span id="draft-state"></span></div>
           <div class="actions">
             <button id="discard" hidden>Discard draft</button>
-            <button id="save" class="primary">Save song</button>
+            <button id="save">Save now</button>
+            <button id="publish-song" class="primary">Publish song</button>
             <button id="delete-song" class="danger">Delete song</button>
           </div>
         </div>
@@ -70,7 +71,7 @@
           </div>
         </section>
         <section id="lyrics" class="panel" aria-label="Lyric sections" hidden>
-          <div class="section-title"><h3>Lyric sections</h3><div class="actions"><button id="add-section">Add section</button><button id="add-chorus">Add chorus</button></div></div>
+          <div class="section-title"><h3>Lyric sections</h3><div class="actions"><button id="add-section">Add section</button><button id="add-chorus">Add chorus</button><button id="add-chorus-placeholder">Chorus placeholder</button></div></div>
           <div id="section-list"></div>
         </section>
         <section id="charts" class="panel" aria-label="Chord charts" hidden>
@@ -82,6 +83,7 @@
               <label>Chart name<input id="chart-name" placeholder="Instrumental"></label>
               <label>Chart type<input id="chart-type" list="section-types" required></label>
               <label>Lyric section<select id="chart-section"></select></label>
+              <label class="wide">Chart notes<textarea id="chart-notes" rows="2" placeholder="Extra measure during vocals only"></textarea></label>
             </div>
             <div class="actions chart-actions">
               <button id="chart-left" aria-label="Move chart earlier">↑ Chart</button>
@@ -100,11 +102,12 @@
             <div class="keypad" id="keypad" aria-label="Chord keypad"></div>
             <div class="actions measures-actions">
               <button id="measure-insert">Insert before</button><button id="measure-add">Insert after</button>
+              <button id="measure-new-row">Add row after</button><button id="measure-star">Mark ★</button>
               <button id="measure-copy">Duplicate</button><button id="measure-delete" class="danger">Delete measure</button>
               <button id="measure-left" aria-label="Move measure earlier">← Move</button>
               <button id="measure-right" aria-label="Move measure later">Move →</button>
             </div>
-            <p class="hint">Enter advances. Use Tab or the arrow keys on the grid. Separate chords with spaces.</p>
+            <p class="hint">Insert before or after to change the selected row’s length. Enter advances. Use ★ and chart notes to mark exceptions.</p>
           </div>
           <details id="import-details">
             <summary>Import a plain-text chart</summary>

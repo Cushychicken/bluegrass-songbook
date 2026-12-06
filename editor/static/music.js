@@ -77,27 +77,31 @@ function chord(token, key, mode) {
 }
 
 export function convertMeasure(text, key, mode = 'auto') {
-    const value = text.trim();
+    const starred = /[*★]$/.test(text.trim());
+    const value = text.trim().replace(/[*★]$/, '').trim();
+    const mark = starred ? '★' : '';
     if (!value) throw Error('Enter a chord or % for this measure.');
-    if (value === '%' || /^N\.?C\.?$/i.test(value)) return value === '%' ? '%' : 'N.C.';
-    return value.replace(/\s*\/\s*/g, '/').split(/[\s,]+/).map(token => chord(token, key, mode)).join(' ');
+    if (value === '%' || /^N\.?C\.?$/i.test(value)) return (value === '%' ? '%' : 'N.C.') + mark;
+    return value.replace(/\s*\/\s*/g, '/').split(/[\s,]+/).map(token => chord(token, key, mode)).join(' ') + mark;
 }
 
-export function rowsOf(measures, width = 4) {
-    const rows = [];
-    for (let i = 0; i < measures.length; i += width) rows.push(measures.slice(i, i + width));
-    return rows;
+export function measureLocation(rows, index) {
+    for (const [number, row] of rows.entries()) {
+        if (index < row.length) return [number, index];
+        index -= row.length;
+    }
+    return [rows.length - 1, rows.at(-1).length];
 }
 
 export function importChart(text, key, mode) {
     const rows = text.trim().split(/\r?\n/).map(row => row.trim()).filter(Boolean);
     if (!rows.length) throw Error('Paste a chord chart first.');
-    return rows.flatMap((row, rowIndex) => {
+    return rows.map((row, rowIndex) => {
         const bars = row.replace(/^\|/, '').replace(/\|$/, '').split('|');
         const converted = bars.map((bar, index) => {
             try { return convertMeasure(bar, key, mode); }
             catch (error) { throw Error('Row ' + (rowIndex + 1) + ', measure ' + (index + 1) + '. ' + error.message); }
         });
-        return rowsOf(converted);
+        return converted;
     });
 }

@@ -86,7 +86,7 @@ def editor(browser, url, password, restart_host):
         expect(page.locator("#preview .measure")).to_have_count(8)
         expect(page.locator("#preview .chorus .line")).to_have_text("A temporary chorus")
         assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-        page.get_by_role("button", name="Save song").click()
+        page.get_by_role("button", name="Save now").click()
         expect(page.get_by_text("Song saved.", exact=False)).to_be_visible()
         if restart_host:
             subprocess.run(["ssh", "-o", "BatchMode=yes", restart_host,
@@ -181,6 +181,87 @@ def lineup(browser, url, password):
     print("Lineup: iPad-size touch drag, first-chorus default and different charts for identical chorus lyrics")
 
 
+def autosave_workflow(browser):
+    from werkzeug.serving import make_server
+    from werkzeug.security import generate_password_hash
+    from app import create_app
+    from store import Publisher, Store
+
+    with tempfile.TemporaryDirectory() as folder:
+        directory = Path(folder)
+        remote = directory / "remote"
+        remote.mkdir()
+        data = directory / "data"
+        data.mkdir()
+
+        def git(*args):
+            subprocess.run(["git", "-C", str(remote), *args], check=True, capture_output=True)
+
+        git("init", "-b", "main")
+        git("config", "user.email", "test@example.test")
+        git("config", "user.name", "Test")
+        git("config", "receive.denyCurrentBranch", "updateInstead")
+        (remote / "songs.json").write_text("[]\n")
+        git("add", "songs.json")
+        git("commit", "-m", "Empty test catalog")
+        store = Store(data / "catalog.sqlite3")
+        Publisher(str(remote), store, data / "backups", "https://example.test").update("initialize")
+        app = create_app({"DATA": data, "REMOTE": str(remote), "SECRET_KEY": "test-only",
+                          "PASSWORD_HASH": generate_password_hash("fixture"), "SESSION_COOKIE_SECURE": False})
+        server = make_server("127.0.0.1", 0, app, threaded=True)
+        worker = threading.Thread(target=server.serve_forever, daemon=True)
+        worker.start()
+        context = browser.new_context(viewport={"width": 820, "height": 1180}, has_touch=True)
+        try:
+            page = context.new_page()
+            page.goto(f"http://127.0.0.1:{server.server_port}/")
+            page.get_by_label("Password", exact=True).fill("fixture")
+            page.get_by_role("button", name="Sign in").click()
+            page.get_by_role("button", name="New song").click()
+            started = time.monotonic()
+            page.get_by_label("Title", exact=True).fill("Autosave fixture")
+            expect(page.get_by_text("Song autosaved.", exact=False)).to_be_visible(timeout=9000)
+            assert time.monotonic() - started >= 4.8
+            assert json.loads((remote / "songs.json").read_text()) == []
+            page.get_by_role("button", name="Publish song", exact=True).click()
+            expect(page.get_by_text("Song published to GitHub.", exact=False)).to_be_visible()
+            page.get_by_label("Notes", exact=True).fill("Automatically published edit")
+            expect(page.get_by_text("Autosaved and published", exact=False)).to_be_visible(timeout=10000)
+            assert json.loads((remote / "songs.json").read_text())[0]["notes"] == "Automatically published edit"
+
+            page.get_by_role("button", name="Lyrics", exact=True).click()
+            page.get_by_role("button", name="Chorus placeholder").click()
+            page.get_by_role("button", name="Chord charts", exact=True).click()
+            page.get_by_text("Import a plain-text chart", exact=True).click()
+            page.get_by_label("Chart text").fill("| I | IV | V | I |\n| I | V | IV | I |")
+            page.get_by_role("button", name="Review conversion").click()
+            page.get_by_role("button", name="Add as chart").click()
+            page.get_by_role("button", name="Measure 4, 1", exact=True).click()
+            page.get_by_role("button", name="Insert after", exact=True).click()
+            entry = page.get_by_label("Selected measure chords")
+            entry.fill("1*")
+            entry.press("Enter")
+            page.get_by_role("button", name="Measure 9, 1", exact=True).click()
+            page.get_by_role("button", name="Delete measure", exact=True).click()
+            page.get_by_label("Chart notes").fill("Extra measure during vocals only.")
+            page.get_by_role("button", name="Preview", exact=True).click()
+            expect(page.locator("#preview .chorus-cue li")).to_have_text("Chorus")
+            rows = page.locator("#preview .measure-row")
+            expect(rows.nth(0).locator(".measure")).to_have_count(5)
+            expect(rows.nth(1).locator(".measure")).to_have_count(3)
+            expect(rows.nth(0).locator(".measure").nth(4)).to_have_text("1★")
+            for i in range(3):
+                assert abs(rows.nth(0).locator(".measure").nth(i).bounding_box()["x"] -
+                           rows.nth(1).locator(".measure").nth(i).bounding_box()["x"]) < 1
+            expect(page.locator("#preview .measure-notes")).to_have_text("★ Extra measure during vocals only.")
+        finally:
+            context.close()
+            server.shutdown()
+            worker.join()
+            server.server_close()
+    print("Workflow: five-second autosave, first publish, automatic publish, chorus cue, aligned rows and starred note")
+
+
 class FixtureHandler(SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
@@ -258,6 +339,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser()
     parser.add_argument("--chrome", default="/usr/bin/google-chrome")
     parser.add_argument("--editor")
+    parser.add_argument("--workflow", action="store_true")
     parser.add_argument("--password-file", type=Path)
     parser.add_argument("--restart-host")
     args = parser.parse_args()
@@ -267,4 +349,6 @@ if __name__ == "__main__":
             password = args.password_file.read_text().strip()
             lineup(browser, args.editor, password)
             editor(browser, args.editor, password, args.restart_host)
+        if args.workflow:
+            autosave_workflow(browser)
         performance(browser)

@@ -56,6 +56,9 @@ def validate(songs):
                 require(isinstance(section_id, str) and section_id.strip() and section_id not in section_ids,
                         f"{song_id}: Invalid or duplicate lyric section ID.")
                 section_ids.add(section_id)
+            if "chorus_placeholder" in section:
+                require(section["chorus_placeholder"] is True and section["type"] == "chorus"
+                        and not section["lines"], f"{song_id}: A chorus placeholder has no lyrics.")
             for line in section["lines"]:
                 require(isinstance(line, dict) and strings(line, ("lyrics", "chords")),
                         f"{song_id}: Invalid lyric line.")
@@ -67,7 +70,7 @@ def validate(songs):
         charts = song.get("chord_charts", [])
         require(isinstance(charts, list), f"{song_id}: Charts must be an array.")
         for chart in charts:
-            require(isinstance(chart, dict) and strings(chart, ("label",)) and
+            require(isinstance(chart, dict) and strings(chart, ("label", "notes")) and
                     isinstance(chart.get("type"), str) and chart["type"].strip(),
                     f"{song_id}: Each chart needs a type.")
             if "lyric_section_id" in chart:
@@ -110,6 +113,9 @@ class Store:
                     version INTEGER NOT NULL, revision TEXT, upstream_hash TEXT,
                     published_hash TEXT
                 );
+                CREATE TABLE IF NOT EXISTS publication (
+                    id TEXT PRIMARY KEY
+                );
                 INSERT OR IGNORE INTO catalog VALUES (1, 0, NULL, NULL, NULL);
             """)
 
@@ -134,7 +140,8 @@ class Store:
             db.execute("BEGIN")
             state = self.state(db)
             songs = self.songs(db)
-            return dict(songs=songs, version=state["version"], revision=state["revision"],
+            published_ids = [row[0] for row in db.execute("SELECT id FROM publication ORDER BY id")]
+            return dict(songs=songs, published_ids=published_ids, version=state["version"], revision=state["revision"],
                         dirty=sha(encode(songs)) != state["published_hash"])
 
     def check(self, db, version):
@@ -234,13 +241,11 @@ class Publisher:
             logging.warning("Git %s timed out", args[0])
         raise Upstream("GitHub could not complete the request. Local songs remain saved.")
 
-    def update(self, operation, version=None, discard=False):
+    def update(self, operation, version=None, discard=False, song_id=None, automatic=False):
         with self.store.connect(write=True) as db, tempfile.TemporaryDirectory() as directory:
             state = self.store.state(db)
             if version is not None:
                 self.store.check(db, version)
-            if operation == "initialize" and state["revision"]:
-                return
             self.git(directory, "clone", "--quiet", "--depth=1", "--single-branch",
                      "--branch", self.branch, "--", self.remote, ".")
             revision = self.git(directory, "rev-parse", "HEAD").decode()
@@ -255,8 +260,28 @@ class Publisher:
             local = self.store.songs(db)
             changed_upstream = revision != state["revision"]
             pushed = False
-            if operation == "publish":
-                candidate = encode(validate(local))
+            if operation == "initialize" and state["revision"]:
+                # Seed publication status for pre-existing databases without overwriting local edits.
+                if upstream_hash != state["upstream_hash"]:
+                    return
+            elif operation == "publish":
+                if song_id is not None:
+                    edited = next((song for song in local if song["id"] == song_id), None)
+                    if edited is None:
+                        raise Conflict("Save the song before publishing.")
+                    index = next((i for i, song in enumerate(upstream) if song["id"] == song_id), None)
+                    if automatic and index is None:
+                        raise Conflict("Publish this song manually the first time.")
+                    public_songs = list(upstream)
+                    if index is None:
+                        following = {song["id"] for song in local[local.index(edited) + 1:]}
+                        position = next((i for i, song in enumerate(upstream) if song["id"] in following), len(upstream))
+                        public_songs.insert(position, edited)
+                    else:
+                        public_songs[index] = edited
+                else:
+                    public_songs = local
+                candidate = encode(validate(public_songs))
                 if not state["revision"]:
                     raise Conflict("Import the current GitHub songbook before publishing.")
                 if upstream_hash != state["upstream_hash"] and sha(candidate) != published_hash:
@@ -270,6 +295,7 @@ class Publisher:
                     pushed = True
                     upstream_hash = sha(candidate)
                 published_hash = sha(candidate)
+                upstream = public_songs
             elif not state["revision"] or upstream_hash != state["upstream_hash"]:
                 if state["revision"] and sha(encode(local)) != state["published_hash"]:
                     if sha(encode(local)) != published_hash and not discard:
@@ -278,6 +304,8 @@ class Publisher:
                         self.store.backup(self.backup_dir)
                 if local != upstream or not state["revision"]:
                     self.store.replace(db, upstream)
+            db.execute("DELETE FROM publication")
+            db.executemany("INSERT INTO publication VALUES (?)", [(song["id"],) for song in upstream])
             db.execute("UPDATE catalog SET revision=?, upstream_hash=?, published_hash=?",
                        (revision, upstream_hash, published_hash))
             return dict(revision=revision, site=self.site, upstream_changed=changed_upstream, pushed=pushed)

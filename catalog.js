@@ -7,8 +7,10 @@ export function validCatalog(songs) {
     const line = entry => object(entry) && fields(entry, ['lyrics', 'chords']) &&
         (!('segments' in entry) || (Array.isArray(entry.segments) && entry.segments.every(
             part => object(part) && text(part.text) && fields(part, ['chord']))));
-    const section = entry => type(entry) && Array.isArray(entry.lines) && entry.lines.every(line);
-    const chart = entry => type(entry) && Array.isArray(entry.measures) && entry.measures.length > 0 &&
+    const section = entry => type(entry) && Array.isArray(entry.lines) && entry.lines.every(line) &&
+        (!('chorus_placeholder' in entry) ||
+            (entry.chorus_placeholder === true && entry.type === 'chorus' && !entry.lines.length));
+    const chart = entry => type(entry) && fields(entry, ['notes']) && Array.isArray(entry.measures) && entry.measures.length > 0 &&
         entry.measures.every(row => Array.isArray(row) && row.length > 0 &&
             row.every(bar => filled(bar) && !bar.includes('\n')));
     const links = song => {

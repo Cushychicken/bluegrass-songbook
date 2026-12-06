@@ -69,3 +69,9 @@ test('catalog accepts distinct chord charts linked to separate chorus occurrence
     songs[0].sections.pop();
     assert.equal(validCatalog(songs), false);
 });
+
+test('text import keeps explicit short and long rows and measure stars', () => {
+    assert.deepEqual(importChart('| I | IV | V | I | I* |\n| IV | V | I |', 'G', 'auto'),
+        [['1', '4', '5', '1', '1★'], ['4', '5', '1']]);
+    assert.equal(convertMeasure('%★', 'G'), '%★');
+});

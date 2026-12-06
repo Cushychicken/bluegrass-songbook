@@ -139,8 +139,16 @@ def create_app(config=None):
     @app.put("/api/song")
     def save_song():
         data = body()
-        store.save(data.get("song"), data.get("version"), data.get("existing") is True)
-        return jsonify(store.snapshot())
+        song = data.get("song")
+        store.save(song, data.get("version"), data.get("existing") is True)
+        snapshot = store.snapshot()
+        if data.get("auto_publish") is True and song["id"] in snapshot["published_ids"]:
+            try:
+                result = publisher.update("publish", snapshot["version"], song_id=song["id"], automatic=True)
+                return jsonify(result=result, **store.snapshot())
+            except (Invalid, Conflict, Upstream) as exc:
+                return jsonify(publish_error=str(exc), **store.snapshot())
+        return jsonify(snapshot)
 
     @app.delete("/api/song")
     def delete_song():
@@ -155,7 +163,14 @@ def create_app(config=None):
         if type(data.get("version")) is not int:
             raise Invalid("A saved catalog version is required.")
         operation = "publish" if request.path.endswith("/publish") else "sync"
-        result = publisher.update(operation, data["version"], discard=data.get("discard") is True)
+        song_id = data.get("song_id") if operation == "publish" else None
+        automatic = data.get("automatic") is True
+        if song_id is not None and (not isinstance(song_id, str) or not song_id):
+            raise Invalid("Select a saved song.")
+        if automatic and song_id is None:
+            raise Invalid("Automatic publication requires a saved song.")
+        result = publisher.update(operation, data["version"], discard=data.get("discard") is True,
+                                  song_id=song_id, automatic=automatic)
         return jsonify(result=result, **store.snapshot())
 
     @app.post("/api/backup")

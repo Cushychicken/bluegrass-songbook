@@ -80,7 +80,11 @@ export function renderSong(target, song, {keyValue = song.key, onKey, back = fal
         if (linked.length && linkedName) linkedNames.set(section.lyric_section_id, linkedName);
         const lyricsID = JSON.stringify([words.map(line => line.trim()).filter(Boolean),
             linked.map(entry => entry.measures)]);
-        if (words.some(line => line.trim()) && !(type === 'chorus' && choruses.has(lyricsID))) {
+        if (section.chorus_placeholder) {
+            const bullet = element('ul', 'chorus-cue');
+            bullet.append(element('li', '', 'Chorus'));
+            lyrics.append(bullet);
+        } else if (words.some(line => line.trim()) && !(type === 'chorus' && choruses.has(lyricsID))) {
             const block = element('section', 'section');
             if (['verse', 'chorus', 'bridge'].includes(type)) block.classList.add(type);
             if (type !== 'verse' || linked.length) block.append(element('h2', '', linked.length ? linkedName || name : name));
@@ -104,13 +108,14 @@ export function renderSong(target, song, {keyValue = song.key, onKey, back = fal
             linkedName || entry.label || titleCase(entry.type);
         const block = chartBlock(entry.type, name, true);
         const bars = element('div', 'measure-chart');
+        bars.style.setProperty('--chart-slots', Math.max(4, ...entry.measures.map(row => row.length)));
         for (const measures of entry.measures) {
             const row = element('div', 'measure-row');
-            row.style.setProperty('--bars', measures.length);
             for (const measure of measures) row.append(element('span', 'measure', measure));
             bars.append(row);
         }
         block.append(bars);
+        if (entry.notes?.trim()) block.append(element('p', 'measure-notes', '★ ' + entry.notes.trim()));
         chart.append(block);
     }
     for (const [type, variants] of patterns) {

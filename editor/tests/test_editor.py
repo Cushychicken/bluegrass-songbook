@@ -144,6 +144,26 @@ class EditorTests(unittest.TestCase):
         with self.assertRaises(Invalid):
             self.store.save(song, saved["version"], True)
 
+    def test_song_publication_leaves_other_private_edits_unpublished(self):
+        state = self.store.snapshot()
+        first, second = state["songs"][:2]
+        self.assertIn(first["id"], state["published_ids"])
+        self.store.save(dict(first, notes="Public edit"), state["version"], True)
+        self.store.save(dict(second, notes="Private edit"), state["version"] + 1, True)
+        draft = {"id": "first-time", "title": "First time", "key": "G", "sections": []}
+        self.store.save(draft, state["version"] + 2, False)
+        version = state["version"] + 3
+        with self.assertRaises(Conflict):
+            self.publisher.update("publish", version, song_id=draft["id"], automatic=True)
+        self.publisher.update("publish", version, song_id=first["id"], automatic=True)
+        remote = json.loads((self.remote / "songs.json").read_text())
+        self.assertEqual(remote[0]["notes"], "Public edit")
+        self.assertEqual(remote[1], second)
+        self.assertNotIn(draft, remote)
+        self.assertTrue(self.store.snapshot()["dirty"])
+        self.publisher.update("publish", version, song_id=draft["id"])
+        self.assertIn(draft["id"], self.store.snapshot()["published_ids"])
+
     def test_invalid_catalog_is_never_published(self):
         song = dict(self.original[0], chord_charts=[{"type": "verse", "measures": [[""]]}])
         with self.assertRaises(Invalid):
