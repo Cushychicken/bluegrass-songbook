@@ -54,3 +54,18 @@ test('legacy phrase charts remain independent of lyric edits and section order',
     assert.deepEqual(chorusChart.lines, [{segments: [{text: '', chord: '5', extension: 'keep'}]}]);
     assert.equal(separatePhrases(sections), false);
 });
+
+test('catalog accepts distinct chord charts linked to separate chorus occurrences', () => {
+    const songs = [{id: 'test', title: 'Test', key: 'G', sections: [
+        {type: 'chorus', lyric_section_id: 'first', lines: [{lyrics: 'Same line'}]},
+        {type: 'chorus', lyric_section_id: 'second', lines: [{lyrics: 'Same line'}]}
+    ], chord_charts: [
+        {type: 'chorus', lyric_section_id: 'first', measures: [['1', '4']]},
+        {type: 'chorus', lyric_section_id: 'second', measures: [['1', '5']]}
+    ]}];
+    assert.equal(validCatalog(songs), true);
+    songs[0].sections.reverse();
+    assert.equal(validCatalog(songs), true);
+    songs[0].sections.pop();
+    assert.equal(validCatalog(songs), false);
+});

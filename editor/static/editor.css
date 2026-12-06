@@ -106,3 +106,12 @@ summary { cursor: pointer; font-weight: 650; }
     .metadata { grid-template-columns: minmax(0, 1fr); }
     .preview-surface .song-layout { grid-template-columns: minmax(0, 1fr); }
 }
+
+.lyric-card { position: relative; }
+.lyric-card.dragging { opacity: .5; }
+.lyric-card.drop-before { box-shadow: 0 -4px var(--green); }
+.lyric-card.drop-after { box-shadow: 0 4px var(--green); }
+.lyric-card-heading { display: flex; align-items: center; gap: .6rem; }
+.lyric-card-heading h4 { margin: 0; font-size: 1rem; }
+.lyric-drag { touch-action: none; cursor: grab; min-width: 44px; user-select: none; }
+.lyric-drag:active { cursor: grabbing; }

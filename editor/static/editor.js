@@ -1,4 +1,5 @@
-import {element, keys, renderSong} from '../presentation/presentation.js';
+import {element, keys, lineupNames, renderSong} from '../presentation/presentation.js';
+import {dragSection} from './section-drag.js';
 import {convertMeasure, importChart, rowsOf} from './music.js';
 import {hasPhrase, lyricOnly, phraseOnly, separatePhrases, updateLyrics, words} from './lyrics.js';
 
@@ -190,6 +191,13 @@ function selectTab(next) {
         button.setAttribute('aria-pressed', active);
         $(button.dataset.tab).hidden = !active;
     }
+    if (next === 'lyrics') renderLyrics();
+    if (next === 'charts') {
+        renderChartLinks();
+        charts().forEach((chart, index) => {
+            $('chart-list').children[index].textContent = chartName(chart);
+        });
+    }
     preview();
 }
 
@@ -220,9 +228,19 @@ function move(list, from, to) {
     return true;
 }
 
+const lyricSections = () => song.sections.filter(section => !phraseOnly(section));
+
+function clearMissingLinks() {
+    const ids = new Set(lyricSections().map(section => section.lyric_section_id));
+    for (const chart of charts()) {
+        if (chart.lyric_section_id && !ids.has(chart.lyric_section_id)) delete chart.lyric_section_id;
+    }
+}
+
 function sectionChange(action) {
     separatePhrases(song.sections);
     action(song.sections);
+    clearMissingLinks();
     renderLyrics();
     modified();
 }
@@ -230,8 +248,39 @@ function sectionChange(action) {
 function renderLyrics() {
     const list = $('section-list');
     list.replaceChildren();
-    song.sections.filter(section => !phraseOnly(section)).forEach(section => {
+    const sections = lyricSections();
+    const names = lineupNames(sections);
+    sections.forEach((section, position) => {
         const card = element('div', 'lyric-card');
+        card.dataset.position = position;
+        const heading = element('div', 'lyric-card-heading');
+        const title = element('h4', '', names[position]);
+        const handle = button('↕', () => {}, 'Reorder ' + names[position]);
+        handle.classList.add('lyric-drag');
+        handle.title = 'Drag to reorder';
+        const reorder = (before, refocus = false) => {
+            if (before === section) return;
+            sectionChange(items => {
+                items.splice(items.indexOf(section), 1);
+                const next = before ? items.indexOf(before) : items.findIndex(phraseOnly);
+                items.splice(next < 0 ? items.length : next, 0, section);
+            });
+            if (refocus) list.children[lyricSections().indexOf(section)]?.querySelector('.lyric-drag').focus();
+        };
+        handle.onkeydown = event => {
+            const up = event.key === 'ArrowUp' && position > 0;
+            const down = event.key === 'ArrowDown' && position + 1 < sections.length;
+            if (!up && !down) return;
+            event.preventDefault();
+            reorder(sections[position + (up ? -1 : 2)], true);
+        };
+        dragSection(handle, card, list, before => reorder(sections[before?.dataset.position]));
+        heading.append(handle, title);
+        const refreshName = () => {
+            const label = lineupNames(lyricSections())[position];
+            title.textContent = label;
+            handle.setAttribute('aria-label', 'Reorder ' + label);
+        };
         const meta = element('div', 'metadata');
         const type = element('input');
         type.setAttribute('list', 'section-types');
@@ -239,6 +288,7 @@ function renderLyrics() {
         type.oninput = () => {
             separatePhrases(song.sections);
             section.type = type.value;
+            refreshName();
             modified();
         };
         const name = element('input');
@@ -246,6 +296,7 @@ function renderLyrics() {
         name.oninput = () => {
             separatePhrases(song.sections);
             section.label = name.value;
+            refreshName();
             modified();
         };
         meta.append(labeled('Section type', type), labeled('Section name', name));
@@ -260,7 +311,23 @@ function renderLyrics() {
             modified();
         };
         const controls = element('div', 'actions');
+        const linkedIndex = section.lyric_section_id ? charts().findIndex(chart =>
+            chart.lyric_section_id === section.lyric_section_id) : -1;
         controls.append(
+            button(linkedIndex < 0 ? 'Add chords' : 'Edit chords', () => {
+                if (!finishEntry()) {
+                    selectTab('charts');
+                    return;
+                }
+                if (linkedIndex < 0) addChart([['']], section);
+                else {
+                    chartIndex = linkedIndex;
+                    measureIndex = 0;
+                    renderCharts();
+                    persist();
+                }
+                selectTab('charts');
+            }),
             button('↑ Up', () => sectionChange(list => {
                 const index = list.indexOf(section);
                 if (index > 0 && !phraseOnly(list[index - 1])) move(list, index, index - 1);
@@ -276,7 +343,7 @@ function renderLyrics() {
                 if (confirm('Delete this lyric section?')) sectionChange(list => list.splice(list.indexOf(section), 1));
             })
         );
-        card.append(meta, labeled('Lyrics', lyrics), controls);
+        card.append(heading, meta, labeled('Lyrics', lyrics), controls);
         list.append(card);
     });
     if (!list.children.length) list.append(element('p', 'hint', 'No lyric sections yet.'));
@@ -309,16 +376,19 @@ function travel(from, to) {
     const previous = from.pop();
     if (previous.charts === undefined) delete song.chord_charts;
     else song.chord_charts = previous.charts;
+    clearMissingLinks();
     chartIndex = previous.chartIndex;
     measureIndex = previous.measureIndex;
     renderCharts();
     modified();
 }
 
-function addChart(rows = [['']]) {
+function addChart(rows = [['']], section = null) {
     chartChange(() => {
         if (!song.chord_charts) song.chord_charts = [];
-        charts().push({type: 'instrumental', label: '', measures: rows});
+        const chart = {type: section?.type || 'instrumental', label: '', measures: rows};
+        if (section) chart.lyric_section_id = section.lyric_section_id ||= crypto.randomUUID();
+        charts().push(chart);
         chartIndex = charts().length - 1;
         measureIndex = 0;
     });
@@ -404,12 +474,40 @@ function renderGrid() {
     $('measure-right').disabled = !exists || measureIndex + 1 >= index;
 }
 
+function renderChartLinks() {
+    const input = $('chart-section');
+    const selected = selectedChart();
+    if (!selected) return;
+    const sections = lyricSections();
+    const names = lineupNames(sections);
+    const general = element('option', '', 'General chart');
+    general.value = '';
+    input.replaceChildren(general);
+    sections.forEach((section, index) => {
+        const option = element('option', '', names[index]);
+        option.value = String(index);
+        input.append(option);
+        if (section.lyric_section_id && section.lyric_section_id === selected.lyric_section_id) {
+            input.value = option.value;
+        }
+    });
+}
+
+function chartName(chart) {
+    const sections = lyricSections();
+    const index = chart.lyric_section_id ? sections.findIndex(section =>
+        section.lyric_section_id === chart.lyric_section_id) : -1;
+    if (index < 0) return chart.label || chart.type || 'Unnamed chart';
+    const name = lineupNames(sections)[index];
+    return chart.label ? name + ' · ' + chart.label : name;
+}
+
 function renderCharts() {
     const list = $('chart-list');
     list.replaceChildren();
     chartIndex = Math.max(0, Math.min(chartIndex, charts().length - 1));
     charts().forEach((chart, index) => {
-        const item = button(chart.label || chart.type || 'Unnamed chart', () => {
+        const item = button(chartName(chart), () => {
             if (!finishEntry()) return;
             chartIndex = index;
             measureIndex = 0;
@@ -431,6 +529,7 @@ function renderCharts() {
     }
     $('chart-name').value = selectedChart().label || '';
     $('chart-type').value = selectedChart().type;
+    renderChartLinks();
     $('chart-left').disabled = chartIndex === 0;
     $('chart-right').disabled = chartIndex + 1 >= charts().length;
     measureIndex = Math.min(measureIndex, measures().length);
@@ -532,7 +631,7 @@ for (const [id, field] of [['chart-name', 'label'], ['chart-type', 'type']]) {
             $('undo').disabled = false;
             $('redo').disabled = true;
         }
-        $('chart-list').children[chartIndex].textContent = selectedChart().label || selectedChart().type || 'Unnamed chart';
+        $('chart-list').children[chartIndex].textContent = chartName(selectedChart());
         modified();
     };
 }
@@ -542,6 +641,28 @@ $('add-section').onclick = () => sectionChange(list => {
     const firstPhrase = list.findIndex(phraseOnly);
     list.splice(firstPhrase === -1 ? list.length : firstPhrase, 0, {type: 'verse', lines: []});
 });
+$('add-chorus').onclick = () => sectionChange(list => {
+    const verse = list.findIndex(section => section.type === 'verse' && !phraseOnly(section));
+    const firstPhrase = list.findIndex(phraseOnly);
+    const firstChorus = list.findIndex(section => section.type === 'chorus' && !phraseOnly(section));
+    const end = firstPhrase < 0 ? list.length : firstPhrase;
+    const index = firstChorus < 0 && verse >= 0 ? verse + 1 : end;
+    list.splice(index, 0, {type: 'chorus', lines: []});
+});
+$('chart-section').onchange = event => {
+    const value = event.target.value;
+    if (!finishEntry()) {
+        renderChartLinks();
+        return;
+    }
+    chartChange(() => {
+        if (value === '') delete selectedChart().lyric_section_id;
+        else {
+            const section = lyricSections()[Number(value)];
+            selectedChart().lyric_section_id = section.lyric_section_id ||= crypto.randomUUID();
+        }
+    });
+};
 $('add-chart').onclick = () => { if (finishEntry()) addChart(); };
 $('chart-left').onclick = () => moveChart(-1);
 $('chart-right').onclick = () => moveChart(1);

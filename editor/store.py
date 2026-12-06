@@ -46,10 +46,16 @@ def validate(songs):
                                "source_url", "chord_source_url")),
                 f"{song_id}: Metadata must be text.")
         require(isinstance(song.get("sections"), list), f"{song_id}: Sections must be an array.")
+        section_ids = set()
         for section in song["sections"]:
             require(isinstance(section, dict) and strings(section, ("label",)) and
                     isinstance(section.get("type"), str) and section["type"].strip() and
                     isinstance(section.get("lines"), list), f"{song_id}: Invalid lyric section.")
+            if "lyric_section_id" in section:
+                section_id = section["lyric_section_id"]
+                require(isinstance(section_id, str) and section_id.strip() and section_id not in section_ids,
+                        f"{song_id}: Invalid or duplicate lyric section ID.")
+                section_ids.add(section_id)
             for line in section["lines"]:
                 require(isinstance(line, dict) and strings(line, ("lyrics", "chords")),
                         f"{song_id}: Invalid lyric line.")
@@ -64,6 +70,10 @@ def validate(songs):
             require(isinstance(chart, dict) and strings(chart, ("label",)) and
                     isinstance(chart.get("type"), str) and chart["type"].strip(),
                     f"{song_id}: Each chart needs a type.")
+            if "lyric_section_id" in chart:
+                section_id = chart["lyric_section_id"]
+                require(isinstance(section_id, str) and section_id in section_ids,
+                        f"{song_id}: A chord chart refers to a missing lyric section.")
             rows = chart.get("measures")
             require(isinstance(rows, list) and rows, f"{song_id}: Each chart needs measures.")
             for row in rows:

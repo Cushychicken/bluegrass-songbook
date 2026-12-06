@@ -11,10 +11,16 @@ export function validCatalog(songs) {
     const chart = entry => type(entry) && Array.isArray(entry.measures) && entry.measures.length > 0 &&
         entry.measures.every(row => Array.isArray(row) && row.length > 0 &&
             row.every(bar => filled(bar) && !bar.includes('\n')));
+    const links = song => {
+        const ids = song.sections.filter(entry => 'lyric_section_id' in entry).map(entry => entry.lyric_section_id);
+        const unique = new Set(ids);
+        return ids.every(filled) && unique.size === ids.length && (song.chord_charts || []).every(
+            entry => !('lyric_section_id' in entry) || unique.has(entry.lyric_section_id));
+    };
     return Array.isArray(songs) && songs.every(song => object(song) &&
         filled(song.id) && !/[\u0000-\u001f]/.test(song.id) && filled(song.title) && filled(song.key) &&
         fields(song, ['artist', 'songwriter', 'notes', 'time_signature', 'source_url', 'chord_source_url']) &&
         Array.isArray(song.sections) && song.sections.every(section) &&
-        (!('chord_charts' in song) || (Array.isArray(song.chord_charts) && song.chord_charts.every(chart)))) &&
+        (!('chord_charts' in song) || (Array.isArray(song.chord_charts) && song.chord_charts.every(chart))) && links(song)) &&
         new Set(songs.map(song => song.id)).size === songs.length;
 }

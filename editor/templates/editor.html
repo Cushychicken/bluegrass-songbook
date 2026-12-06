@@ -70,7 +70,7 @@
           </div>
         </section>
         <section id="lyrics" class="panel" aria-label="Lyric sections" hidden>
-          <div class="section-title"><h3>Lyric sections</h3><button id="add-section">Add section</button></div>
+          <div class="section-title"><h3>Lyric sections</h3><div class="actions"><button id="add-section">Add section</button><button id="add-chorus">Add chorus</button></div></div>
           <div id="section-list"></div>
         </section>
         <section id="charts" class="panel" aria-label="Chord charts" hidden>
@@ -81,6 +81,7 @@
             <div class="metadata chart-metadata">
               <label>Chart name<input id="chart-name" placeholder="Instrumental"></label>
               <label>Chart type<input id="chart-type" list="section-types" required></label>
+              <label>Lyric section<select id="chart-section"></select></label>
             </div>
             <div class="actions chart-actions">
               <button id="chart-left" aria-label="Move chart earlier">↑ Chart</button>

@@ -126,6 +126,60 @@ def editor(browser, url, password, restart_host):
     print("Editor: HTTPS authentication, desktop/iPad sizes, local drafts, lyrics, chart editing, restart, backup and restore")
 
 
+def lineup(browser, url, password):
+    context = browser.new_context(viewport={"width": 820, "height": 1180}, has_touch=True)
+    try:
+        page = context.new_page()
+        page.goto(url)
+        page.get_by_label("Password", exact=True).fill(password)
+        page.get_by_role("button", name="Sign in").click()
+        page.get_by_role("button", name="New song").click()
+        page.get_by_label("Title", exact=True).fill("Temporary lineup preview")
+        page.get_by_role("button", name="Lyrics", exact=True).click()
+        cards = page.locator(".lyric-card")
+        for index, text in enumerate(("First verse", "Second verse")):
+            page.get_by_role("button", name="Add section").click()
+            cards.nth(index).get_by_label("Lyrics", exact=True).fill(text)
+        page.get_by_role("button", name="Add chorus").click()
+        expect(cards.nth(1).get_by_role("heading")).to_have_text("Chorus 1")
+        cards.nth(1).get_by_label("Lyrics", exact=True).fill("Shared chorus")
+        handle = cards.nth(1).get_by_role("button", name="Reorder Chorus 1")
+        handle.scroll_into_view_if_needed()
+        start = handle.bounding_box()
+        last = cards.nth(2).bounding_box()
+        x = start["x"] + start["width"] / 2
+        y = start["y"] + start["height"] / 2
+        end = min(last["y"] + last["height"] * 0.75, 1100)
+        cdp = context.new_cdp_session(page)
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchStart", "touchPoints": [{"x": x, "y": y}]})
+        for step in range(1, 9):
+            cdp.send("Input.dispatchTouchEvent", {"type": "touchMove",
+                     "touchPoints": [{"x": x, "y": y + step * (end - y) / 8}]})
+        cdp.send("Input.dispatchTouchEvent", {"type": "touchEnd", "touchPoints": []})
+        expect(cards.nth(1).get_by_label("Lyrics", exact=True)).to_have_value("Second verse")
+        expect(cards.nth(2).get_by_label("Lyrics", exact=True)).to_have_value("Shared chorus")
+
+        page.get_by_role("button", name="Add chorus").click()
+        cards.nth(3).get_by_label("Lyrics", exact=True).fill("Shared chorus")
+        for index, chord in ((2, "4"), (3, "5")):
+            cards.nth(index).get_by_role("button", name="Add chords").click()
+            expect(page.get_by_label("Lyric section").locator("option:checked")).to_have_text(f"Chorus {index - 1}")
+            field = page.get_by_label("Selected measure chords")
+            field.fill("1")
+            field.press("Enter")
+            field.fill(chord)
+            field.press("Enter")
+            page.get_by_role("button", name="Lyrics", exact=True).click()
+        page.get_by_role("button", name="Preview", exact=True).click()
+        expect(page.locator("#preview .lyrics-column .line")).to_have_text(
+            ["First verse", "Second verse", "Shared chorus", "Shared chorus"])
+        expect(page.locator("#preview .chart-section h2")).to_have_text(["Chorus 1", "Chorus 2"])
+        expect(page.locator("#preview .measure")).to_have_text(["1", "4", "1", "5"])
+    finally:
+        context.close()
+    print("Lineup: iPad-size touch drag, first-chorus default and different charts for identical chorus lyrics")
+
+
 class FixtureHandler(SimpleHTTPRequestHandler):
     def end_headers(self):
         self.send_header("Cache-Control", "no-store")
@@ -209,5 +263,7 @@ if __name__ == "__main__":
     with sync_playwright() as playwright:
         browser = playwright.chromium.launch(executable_path=args.chrome)
         if args.editor:
-            editor(browser, args.editor, args.password_file.read_text().strip(), args.restart_host)
+            password = args.password_file.read_text().strip()
+            lineup(browser, args.editor, password)
+            editor(browser, args.editor, password, args.restart_host)
         performance(browser)

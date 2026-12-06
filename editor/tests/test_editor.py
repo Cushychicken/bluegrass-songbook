@@ -127,6 +127,23 @@ class EditorTests(unittest.TestCase):
         self.assertEqual(response.json["songs"], self.original)
         self.assertFalse(response.json["dirty"])
 
+    def test_chart_links_follow_lyric_section_ids(self):
+        original = self.store.snapshot()
+        song = dict(original["songs"][0], sections=[
+            {"type": "chorus", "lyric_section_id": "first", "lines": [{"lyrics": "Same line"}]},
+            {"type": "chorus", "lyric_section_id": "second", "lines": [{"lyrics": "Same line"}]}
+        ], chord_charts=[
+            {"type": "chorus", "lyric_section_id": "first", "measures": [["1", "4"]]},
+            {"type": "chorus", "lyric_section_id": "second", "measures": [["1", "5"]]}
+        ])
+        song["sections"].reverse()
+        self.store.save(song, original["version"], True)
+        saved = self.store.snapshot()
+        self.assertEqual(saved["songs"][0], song)
+        song["sections"].pop()
+        with self.assertRaises(Invalid):
+            self.store.save(song, saved["version"], True)
+
     def test_invalid_catalog_is_never_published(self):
         song = dict(self.original[0], chord_charts=[{"type": "verse", "measures": [[""]]}])
         with self.assertRaises(Invalid):

@@ -61,6 +61,7 @@ function withoutChords(line) {
 
 export function lyricOnly(section) {
     const copy = structuredClone(section);
+    delete copy.lyric_section_id;
     copy.lines = copy.lines.map(withoutChords);
     return copy;
 }
@@ -75,6 +76,7 @@ export function separatePhrases(sections) {
         const label = section.label || (section.type === 'verse' ? 'Verse ' + ++verse : undefined);
         if (section.lines.some(hasPhrase)) {
             const phrase = {...section, lines: section.lines.map(line => withWords(line, ''))};
+            delete phrase.lyric_section_id;
             if (label) phrase.label = label;
             phrases.push(phrase);
         }

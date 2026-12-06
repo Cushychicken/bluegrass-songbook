@@ -20,6 +20,18 @@ export function phraseChords(line) {
 
 const titleCase = type => type.charAt(0).toUpperCase() + type.slice(1);
 
+export function lineupNames(sections) {
+    const counts = new Map();
+    return sections.map(section => {
+        const type = titleCase(section.type) || 'Section';
+        const number = (counts.get(type) || 0) + 1;
+        counts.set(type, number);
+        const numbered = type + ' ' + number;
+        return section.label && section.label !== type && section.label !== numbered
+            ? numbered + ' · ' + section.label : numbered;
+    });
+}
+
 export function renderSong(target, song, {keyValue = song.key, onKey, back = false} = {}) {
     target.replaceChildren();
     if (back) {
@@ -51,16 +63,27 @@ export function renderSong(target, song, {keyValue = song.key, onKey, back = fal
     chart.append(element('h2', 'chart-heading', 'Chord chart'));
     const patterns = new Map();
     const choruses = new Set();
+    const measured = song.chord_charts || [];
+    const lineup = song.sections.filter(section =>
+        section.lines.some(line => lineText(line).trim()) || !section.lines.some(phraseChords));
+    const names = new Map(lineup.map((section, index) => [section, index]));
+    const labels = lineupNames(lineup);
+    const linkedNames = new Map();
     let verse = 0;
     for (const section of song.sections) {
         const type = section.type;
         const name = section.label || (type === 'verse' ? 'Verse ' + ++verse : titleCase(type));
         const words = section.lines.map(lineText);
-        const lyricsID = JSON.stringify(words.map(line => line.trim()).filter(Boolean));
+        const linked = section.lyric_section_id
+            ? measured.filter(entry => entry.lyric_section_id === section.lyric_section_id) : [];
+        const linkedName = labels[names.get(section)];
+        if (linked.length && linkedName) linkedNames.set(section.lyric_section_id, linkedName);
+        const lyricsID = JSON.stringify([words.map(line => line.trim()).filter(Boolean),
+            linked.map(entry => entry.measures)]);
         if (words.some(line => line.trim()) && !(type === 'chorus' && choruses.has(lyricsID))) {
             const block = element('section', 'section');
             if (['verse', 'chorus', 'bridge'].includes(type)) block.classList.add(type);
-            if (type !== 'verse') block.append(element('h2', '', name));
+            if (type !== 'verse' || linked.length) block.append(element('h2', '', linked.length ? linkedName || name : name));
             for (const line of words) if (line) block.append(element('div', 'line', line));
             lyrics.append(block);
             if (type === 'chorus') choruses.add(lyricsID);
@@ -75,9 +98,11 @@ export function renderSong(target, song, {keyValue = song.key, onKey, back = fal
         }
     }
 
-    const measured = song.chord_charts || [];
     for (const entry of measured) {
-        const block = chartBlock(entry.type, entry.label || titleCase(entry.type), true);
+        const linkedName = linkedNames.get(entry.lyric_section_id);
+        const name = linkedName && entry.label ? linkedName + ' · ' + entry.label :
+            linkedName || entry.label || titleCase(entry.type);
+        const block = chartBlock(entry.type, name, true);
         const bars = element('div', 'measure-chart');
         for (const measures of entry.measures) {
             const row = element('div', 'measure-row');
@@ -89,7 +114,7 @@ export function renderSong(target, song, {keyValue = song.key, onKey, back = fal
         chart.append(block);
     }
     for (const [type, variants] of patterns) {
-        if (measured.some(entry => entry.type === type)) continue;
+        if (measured.some(entry => entry.type === type && !entry.lyric_section_id)) continue;
         for (const variant of variants.values()) {
             const block = chartBlock(type, variants.size === 1 ? titleCase(type) : variant.labels.join(' / '));
             block.append(element('p', 'chart-note', 'Phrase chart · bar lengths unverified'));
