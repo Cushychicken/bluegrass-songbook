@@ -718,5 +718,129 @@
         ]
       }
     ]
+  },
+  {
+    "id": "pioneers",
+    "title": "Pioneers",
+    "artist": "Larry Keel",
+    "key": "E",
+    "notes": "Lyrics and 24-measure chord form supplied by user. Typical performance key E; stanza grouping inferred. Meter not specified.",
+    "sections": [
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "Pioneers, oh they came"
+          },
+          {
+            "lyrics": "Standin’ in the tracks where the wagon wheels now lay"
+          },
+          {
+            "lyrics": "Different time from where I stand"
+          },
+          {
+            "lyrics": "Travelin’ over the many miles across this barren land"
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "Open range, so the stock can roam"
+          },
+          {
+            "lyrics": "Round the herds from Oregon then all the way back home"
+          },
+          {
+            "lyrics": "Starry nights upon the plains"
+          },
+          {
+            "lyrics": "Bedded down in the tumbleweeds to keep dry from the rain"
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "To see the lands not seen by man"
+          },
+          {
+            "lyrics": "Constant drivin’ the mind it turns the glass to sand"
+          },
+          {
+            "lyrics": "As the burnin’ grows, the herd goes on"
+          },
+          {
+            "lyrics": "Echoes of our ancestors, it fills my travelin’ bones"
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "Pioneers, oh they came"
+          },
+          {
+            "lyrics": "Standin’ in the tracks where the wagon wheels now lay"
+          },
+          {
+            "lyrics": "Different time from where I stand"
+          },
+          {
+            "lyrics": "Travelin’ over the many miles across this barren land"
+          },
+          {
+            "lyrics": "Travelin’ over the many miles across this barren land"
+          }
+        ]
+      }
+    ],
+    "chord_charts": [
+      {
+        "type": "verse",
+        "label": "Chord Form",
+        "measures": [
+          [
+            "4",
+            "4",
+            "1",
+            "1"
+          ],
+          [
+            "5",
+            "5",
+            "5",
+            "5"
+          ],
+          [
+            "4",
+            "4",
+            "4",
+            "4"
+          ],
+          [
+            "6m",
+            "6m",
+            "1",
+            "1"
+          ],
+          [
+            "4",
+            "4",
+            "4",
+            "4"
+          ],
+          [
+            "1",
+            "1",
+            "1⁷",
+            "1⁷"
+          ]
+        ]
+      }
+    ]
   }
 ]
