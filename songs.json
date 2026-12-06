@@ -559,7 +559,13 @@
           {
             "lyrics": "Bowed down before thee",
             "chords": "5⁷  1"
-          },
+          }
+        ]
+      },
+      {
+        "type": "chorus",
+        "label": "Chorus",
+        "lines": [
           {
             "lyrics": "Put your loving arms all around me"
           },
@@ -567,11 +573,11 @@
             "lyrics": "Prop every leanin' side"
           },
           {
-            "lyrics": "Every humble knee surely must bow,",
+            "lyrics": "Every humble knee",
             "chords": "5⁷  1"
           },
           {
-            "lyrics": "Surely must bow.",
+            "lyrics": "surely must bow.",
             "chords": "4  1  5⁷"
           }
         ]
@@ -590,18 +596,6 @@
           },
           {
             "lyrics": "Bowed down before thee"
-          },
-          {
-            "lyrics": "Put your loving arms all around me"
-          },
-          {
-            "lyrics": "Prop every leanin' side"
-          },
-          {
-            "lyrics": "Every humble knee surely must bow"
-          },
-          {
-            "lyrics": "Surely must bow."
           }
         ]
       },
@@ -619,15 +613,6 @@
           },
           {
             "lyrics": "According to your holy word"
-          },
-          {
-            "lyrics": "Put your loving arms all around me"
-          },
-          {
-            "lyrics": "Prop every leanin' side"
-          },
-          {
-            "lyrics": "Every humble knee surely must bow."
           }
         ]
       },
@@ -651,15 +636,6 @@
           },
           {
             "lyrics": "You'd be my father too"
-          },
-          {
-            "lyrics": "Put your loving arms all around me"
-          },
-          {
-            "lyrics": "Prop every leanin' side"
-          },
-          {
-            "lyrics": "Every humble knee surely must bow."
           }
         ]
       }
