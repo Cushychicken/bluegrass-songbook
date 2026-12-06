@@ -134,7 +134,7 @@ def create_app(config=None):
         result = publisher.update(operation, data["version"], discard=data.get("discard") is True)
         return jsonify(result=result, **store.snapshot())
 
-    @app.get("/api/backup")
+    @app.post("/api/backup")
     def backup():
         path = store.backup(backups)
         return send_file(path, as_attachment=True)

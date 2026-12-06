@@ -101,7 +101,7 @@ class EditorTests(unittest.TestCase):
         client = app.test_client()
         base = "https://localhost"
         self.assertEqual(client.get("/api/catalog", base_url=base).status_code, 401)
-        self.assertEqual(client.get("/api/backup", base_url=base).status_code, 401)
+        self.assertEqual(client.post("/api/backup", base_url=base).status_code, 401)
         self.assertEqual(client.get("/static/editor.js", base_url=base).status_code, 302)
         self.assertEqual(client.post("/login", base_url=base, data={"password": "test-pass"}).status_code, 403)
         page = client.get("/login", base_url=base)
@@ -112,6 +112,7 @@ class EditorTests(unittest.TestCase):
         for flag in ("Secure", "HttpOnly", "SameSite=Strict"):
             self.assertIn(flag, cookie)
         self.assertEqual(client.delete("/api/song", base_url=base).status_code, 403)
+        self.assertEqual(client.post("/api/backup", base_url=base).status_code, 403)
         with client.session_transaction(base_url=base) as session:
             headers = {"X-CSRF-Token": session["csrf"]}
         catalog = client.get("/api/catalog", base_url=base).json

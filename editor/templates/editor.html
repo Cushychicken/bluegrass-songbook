@@ -29,7 +29,10 @@
       <details class="maintenance">
         <summary>Catalog maintenance</summary>
         <button id="sync" disabled>Sync from GitHub</button>
-        <a class="button" href="api/backup">Download database backup</a>
+        <form method="post" action="{{ url_for('backup') }}">
+          <input type="hidden" name="csrf" value="{{ csrf }}">
+          <button type="submit">Download database backup</button>
+        </form>
         <form id="restore">
           <label>Restore saved songs<input name="backup" type="file" accept=".sqlite3,.db" required></label>
           <button id="restore-button" type="submit" disabled>Restore backup</button>

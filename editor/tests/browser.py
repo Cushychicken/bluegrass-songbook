@@ -32,7 +32,7 @@ def editor(browser, url, password, restart_host):
     page.goto(url)
     page.get_by_label("Password").fill(password)
     page.get_by_role("button", name="Sign in").click()
-    expect(page.get_by_text("Published revision", exact=False)).to_be_visible()
+    expect(page.get_by_text("GitHub revision", exact=False)).to_be_visible()
     token = page.locator("meta[name=csrf-token]").get_attribute("content")
     baseline = catalog(page)["songs"]
     name = "Temporary editor verification " + uuid4().hex[:10]
@@ -95,7 +95,7 @@ def editor(browser, url, password, restart_host):
         expect(page.locator("#preview .measure")).to_have_count(8)
         page.get_by_text("Catalog maintenance", exact=True).click()
         with page.expect_download() as download:
-            page.get_by_role("link", name="Download database backup").click()
+            page.get_by_role("button", name="Download database backup").click()
         snapshot = download.value.path()
         page.once("dialog", lambda dialog: dialog.accept())
         page.get_by_role("button", name="Delete song", exact=True).click()

@@ -92,7 +92,7 @@ function dashboard() {
     const count = Object.keys(drafts).length;
     if (catalog) {
         $('publication-state').textContent = (catalog.dirty ? 'Saved changes awaiting publication' :
-            sha ? 'Published revision ' + sha : 'Awaiting initial import') + (count ? ' · ' + count + ' local draft' + (count === 1 ? '' : 's') : '');
+            sha ? 'GitHub revision ' + sha : 'Awaiting initial import') + (count ? ' · ' + count + ' local draft' + (count === 1 ? '' : 's') : '');
     }
     for (const id of ['publish', 'sync', 'new-song', 'restore-button']) $(id).disabled = busy || !catalog;
     library();
@@ -174,7 +174,7 @@ function persist() {
     stash();
     heading();
     $('publication-state').textContent = catalog.dirty ? 'Saved changes awaiting publication' :
-        catalog.revision ? 'Published revision ' + catalog.revision.slice(0, 12) : 'Awaiting initial import';
+        catalog.revision ? 'GitHub revision ' + catalog.revision.slice(0, 12) : 'Awaiting initial import';
     if (Object.keys(drafts).length) $('publication-state').append(' · Local drafts');
 }
 
