@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Issue or revoke the Songbook Editor's REST API key."""
+
+import argparse
+import hashlib
+import os
+import secrets
+import subprocess
+import tempfile
+from pathlib import Path
+
+
+def replace(path, content):
+    with tempfile.NamedTemporaryFile(dir=path.parent, delete=False) as target:
+        staged = Path(target.name)
+        target.write(content)
+    try:
+        staged.replace(path)
+    finally:
+        staged.unlink(missing_ok=True)
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("action", choices=("issue", "revoke"))
+    action = parser.parse_args().action
+    if os.geteuid() != 0:
+        parser.exit(1, "Run as root on the editor host.\n")
+    path = Path("/etc/songbook-editor/environment")
+    setting = b"SONGBOOK_AGENT_KEY_HASH="
+    previous = path.read_bytes()
+    lines = [line for line in previous.splitlines() if not line.startswith(setting)]
+    token = None
+    if action == "issue":
+        token = "sbk_" + secrets.token_urlsafe(32)
+        lines.append(setting + hashlib.sha256(token.encode()).hexdigest().encode())
+    service = ["systemctl", "restart", "songbook-editor.service"]
+    replace(path, b"\n".join(lines) + b"\n")
+    try:
+        subprocess.run(service, check=True)
+    except subprocess.CalledProcessError:
+        replace(path, previous)
+        subprocess.run(service, check=True)
+        raise
+    if token:
+        print(token)
+
+
+if __name__ == "__main__":
+    main()

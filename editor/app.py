@@ -1,7 +1,9 @@
 """Authenticated Songbook Editor and maintenance commands."""
 
+import hashlib
 import hmac
 import os
+import re
 import secrets
 import tempfile
 from collections import deque
@@ -26,6 +28,7 @@ def create_app(config=None):
     app.config.update(
         SECRET_KEY=os.environ.get("SONGBOOK_SECRET"),
         PASSWORD_HASH=os.environ.get("SONGBOOK_PASSWORD_HASH"),
+        AGENT_KEY_HASH=os.environ.get("SONGBOOK_AGENT_KEY_HASH", ""),
         SESSION_COOKIE_NAME="songbook_editor",
         SESSION_COOKIE_PATH=prefix + "/",
         SESSION_COOKIE_HTTPONLY=True,
@@ -69,6 +72,14 @@ def create_app(config=None):
 
     @app.before_request
     def authorize():
+        if request.path == "/api/v1" or request.path.startswith("/api/v1/"):
+            scheme, _, token = request.headers.get("Authorization", "").partition(" ")
+            if (scheme.lower() == "bearer" and re.fullmatch(r"sbk_[A-Za-z0-9_-]{43}", token)
+                    and hmac.compare_digest(hashlib.sha256(token.encode()).hexdigest(), app.config["AGENT_KEY_HASH"])):
+                return
+            return jsonify(error="A valid songbook API key is required."), 401, {
+                "WWW-Authenticate": 'Bearer realm="songbook-agent"'
+            }
         login_asset = request.endpoint == "static" and request.view_args.get("filename") in {"editor.css", "login.js"}
         if request.endpoint != "login" and not login_asset and not session.get("authenticated"):
             if request.path.startswith("/api/"):
@@ -135,6 +146,34 @@ def create_app(config=None):
         if not isinstance(data, dict):
             raise Invalid("Supply a JSON object.")
         return data
+
+    @app.get("/api/v1/songs")
+    def agent_catalog():
+        snapshot = store.snapshot()
+        published = set(snapshot["published_ids"])
+        return jsonify(songs=[
+            {"id": song["id"], "title": song["title"], "artist": song.get("artist", ""),
+             "key": song["key"], "published": song["id"] in published}
+            for song in snapshot["songs"]
+        ])
+
+    @app.get("/api/v1/songs/<song_id>")
+    def agent_song(song_id):
+        song = store.get(song_id)
+        if song is None:
+            return jsonify(error="Song not found."), 404
+        return jsonify(song=song)
+
+    @app.post("/api/v1/songs")
+    def agent_create_song():
+        if not request.is_json:
+            return jsonify(error="Use Content-Type: application/json."), 415
+        song = body()
+        song_id = song.get("id")
+        if not isinstance(song_id, str) or len(song_id) > 120 or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", song_id):
+            raise Invalid("Song ID must be a lowercase hyphen-separated slug of at most 120 characters.")
+        store.create(song)
+        return jsonify(song=song, published=False), 201, {"Location": url_for("agent_song", song_id=song_id)}
 
     @app.put("/api/song")
     def save_song():

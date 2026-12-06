@@ -11,6 +11,10 @@ The editor runs on the existing DigitalOcean host at https://www.nashreilly.com/
 - Use **Publish song** to publish a song for the first time. Saved changes to an already published song publish automatically and update only that song. The top-level **Publish** button publishes the saved catalog. Publication validates the data and pushes a fast-forward commit containing only `songs.json`. It reports the commit before the Pages workflow finishes. An unrelated upstream commit can coexist with a publish. An upstream `songs.json` change with different song data blocks the push.
 - **Sync from GitHub** imports upstream song data. If both copies changed, it asks before it replaces the saved catalog, and it first saves a server backup. Download a backup before resolving a conflict. Reapply only the intended edits after synchronizing. Full backup restore replaces the whole saved catalog.
 
+## Agent uploads
+
+See the [private agent API](AGENT_API.md) for authentication, song payloads, and key rotation.
+
 ## Backups
 
 **Catalog maintenance → Download database backup** creates a consistent SQLite snapshot and downloads it. **Restore backup** validates the uploaded snapshot, backs up the current catalog and restores saved songs in one transaction. It retains the live GitHub baseline so that historical songs can be reviewed before republishing. To keep an off-server copy, store the downloaded file with your other private backups.

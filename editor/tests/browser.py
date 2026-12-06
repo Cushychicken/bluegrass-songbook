@@ -1,6 +1,7 @@
 """Optional Chromium checks using the deployed editor and a local Pages fixture."""
 
 import argparse
+import hashlib
 import json
 import shutil
 import subprocess
@@ -206,8 +207,10 @@ def autosave_workflow(browser):
         git("commit", "-m", "Empty test catalog")
         store = Store(data / "catalog.sqlite3")
         Publisher(str(remote), store, data / "backups", "https://example.test").update("initialize")
+        agent_key = "sbk_" + "A" * 43
         app = create_app({"DATA": data, "REMOTE": str(remote), "SECRET_KEY": "test-only",
-                          "PASSWORD_HASH": generate_password_hash("fixture"), "SESSION_COOKIE_SECURE": False})
+                          "PASSWORD_HASH": generate_password_hash("fixture"), "SESSION_COOKIE_SECURE": False,
+                          "AGENT_KEY_HASH": hashlib.sha256(agent_key.encode()).hexdigest()})
         server = make_server("127.0.0.1", 0, app, threaded=True)
         worker = threading.Thread(target=server.serve_forever, daemon=True)
         worker.start()
@@ -220,6 +223,10 @@ def autosave_workflow(browser):
             page.get_by_role("button", name="New song").click()
             started = time.monotonic()
             page.get_by_label("Title", exact=True).fill("Autosave fixture")
+            agent_song = {"id": "agent-fixture", "title": "Agent fixture", "key": "G", "sections": []}
+            upload = context.request.post(f"http://127.0.0.1:{server.server_port}/api/v1/songs",
+                                          headers={"Authorization": "Bearer " + agent_key}, data=agent_song)
+            assert upload.status == 201
             expect(page.get_by_text("Song autosaved.", exact=False)).to_be_visible(timeout=9000)
             assert time.monotonic() - started >= 4.8
             assert json.loads((remote / "songs.json").read_text()) == []
@@ -227,7 +234,9 @@ def autosave_workflow(browser):
             expect(page.get_by_text("Song published to GitHub.", exact=False)).to_be_visible()
             page.get_by_label("Notes", exact=True).fill("Automatically published edit")
             expect(page.get_by_text("Autosaved and published", exact=False)).to_be_visible(timeout=10000)
-            assert json.loads((remote / "songs.json").read_text())[0]["notes"] == "Automatically published edit"
+            published = json.loads((remote / "songs.json").read_text())
+            assert published[0]["notes"] == "Automatically published edit"
+            assert agent_song not in published
 
             page.get_by_role("button", name="Lyrics", exact=True).click()
             page.get_by_role("button", name="Chorus placeholder").click()

@@ -70,7 +70,8 @@ async function api(path, method = 'GET', data) {
     const response = await fetch('api/' + path, {method, headers, body: data});
     if (response.status === 401) throw Error('Your session expired. Reload and sign in to continue.');
     const responseData = await response.json().catch(() => ({}));
-    if (!response.ok) throw Error(responseData.error || 'Request failed (' + response.status + ').');
+    if (!response.ok) throw Object.assign(
+        Error(responseData.error || 'Request failed (' + response.status + ').'), {status: response.status});
     return responseData;
 }
 
@@ -842,6 +843,25 @@ async function publishSaved(id) {
         'This song already matches GitHub.', false, catalog.result);
 }
 
+async function submitDraft(entry, existing, publish, draftBase) {
+    const send = async () => {
+        const id = existing ? entry.id : newID(entry.title.trim());
+        catalog = await api('song', 'PUT', {
+            song: {...entry, id}, existing, version: catalog.version, auto_publish: publish
+        });
+        return id;
+    };
+    try {
+        return await send();
+    } catch (error) {
+        if (error.status !== 409) throw error;
+        const latest = await api('catalog');
+        if (existing && !same(draftBase, latest.songs.find(item => item.id === entry.id))) throw error;
+        catalog = latest;
+        return send();
+    }
+}
+
 async function saveDraft(record, {automatic = false, publish = true} = {}) {
     const draft = drafts[record];
     if (automatic && !songChanged(draft)) return;
@@ -856,10 +876,9 @@ async function saveDraft(record, {automatic = false, publish = true} = {}) {
     }
     if (!songChanged(draft)) return entry.id;
 
-    const id = existing ? entry.id : newID(entry.title.trim());
-    const savedSong = {...entry, id};
+    let id;
     try {
-        catalog = await api('song', 'PUT', {song: savedSong, existing, version: catalog.version, auto_publish: publish});
+        id = await submitDraft(entry, existing, publish, draft.base);
     } catch (error) {
         if (automatic) throw Error('Autosave failed. Your browser draft is still available. ' + error.message);
         throw error;

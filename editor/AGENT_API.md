@@ -1,0 +1,69 @@
+# Songbook agent API
+
+Base URL **https://www.nashreilly.com/songbook-editor/api/v1**.
+
+Send the dedicated key as `Authorization: Bearer <key>` over HTTPS. Store the key in the agent's secret manager. The key grants catalog reads and new-song uploads. Songs uploaded with it are saved privately for review. Open the editor and choose **Publish song** to make an uploaded song public.
+
+## Endpoints
+
+| Method and path | Result |
+| --- | --- |
+| `GET /songs` | Song summaries with `id`, `title`, `artist`, `key`, and `published`. |
+| `GET /songs/{id}` | The full editable record in a `song` property. |
+| `POST /songs` | Creates one unpublished song. Returns HTTP 201 with the saved `song` and a `Location` header. |
+
+Use HTTP 401 to detect a missing or invalid key, 404 for a missing song, 409 for an ID already in use, 400 for invalid song data, and 415 for a non-JSON upload. Use a stable lowercase slug for each song ID, up to 120 characters. Check the catalog for alternate recordings or confusing titles. If a POST times out, retrieve the song by its ID before retrying. A duplicate ID leaves the existing song intact.
+
+## Song payload
+
+Supply `id`, `title`, `key`, and `sections`. Each section has a `type` and a `lines` array. An empty array is allowed for a song with chords only. Other metadata includes `artist`, `songwriter`, `time_signature`, `notes`, `source_url`, and `chord_source_url`.
+
+Each measured chart has a `type` and a `measures` array. Each inner array is a row of Nashville measures. Use spaces for multiple chords in a measure and `%` for a repeat. Attach a chart to a specific lyric section by using the same `lyric_section_id` on both. A chorus placeholder is a chorus section with `"chorus_placeholder": true` and an empty `lines` array. Use `notes` on a chart for footnotes and `★` on marked measures. Supply a source reference when known and include lyrics only when authorized.
+
+Example `song.json`:
+
+```json
+{
+  "id": "example-song",
+  "title": "Example Song",
+  "artist": "Example Artist",
+  "key": "G",
+  "time_signature": "4/4",
+  "sections": [],
+  "chord_charts": [
+    {
+      "type": "verse",
+      "measures": [["1", "1", "4", "1"], ["5", "5", "1", "%"]]
+    }
+  ]
+}
+```
+
+From the deployment workstation:
+
+```sh
+api=https://www.nashreilly.com/songbook-editor/api/v1
+key_file="$HOME/.config/bluegrass-songbook/agent-api-key"
+printf 'Authorization: Bearer %s\n' "$(cat "$key_file")" |
+  curl --fail-with-body -sS --header @- "$api/songs"
+printf 'Authorization: Bearer %s\n' "$(cat "$key_file")" |
+  curl --fail-with-body -sS --header @- --header 'Content-Type: application/json' \
+    --data-binary @song.json "$api/songs"
+```
+
+## Key rotation
+
+Run the following from the workstation to issue a replacement. The server stores the key's SHA-256 hash and discards the previous key when the service restarts. The plaintext replacement is written to a local file with mode 0600.
+
+```sh
+install -d -m 700 "$HOME/.config/bluegrass-songbook"
+tmp_key=$(mktemp "$HOME/.config/bluegrass-songbook/.agent-key.XXXXXX")
+if ssh -i ~/.ssh/id_ed25519_nashreilly_do_personal root@147.182.223.48 \
+    /opt/songbook-editor/current/editor/deploy/agent-key issue >"$tmp_key"; then
+  mv "$tmp_key" "$HOME/.config/bluegrass-songbook/agent-api-key"
+else
+  rm "$tmp_key"
+fi
+```
+
+Use the same remote command with `revoke` to disable agent access.

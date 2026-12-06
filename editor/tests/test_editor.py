@@ -1,3 +1,4 @@
+import hashlib
 import json
 import re
 import subprocess
@@ -163,6 +164,41 @@ class EditorTests(unittest.TestCase):
         self.assertTrue(self.store.snapshot()["dirty"])
         self.publisher.update("publish", version, song_id=draft["id"])
         self.assertIn(draft["id"], self.store.snapshot()["published_ids"])
+
+    def test_agent_key_can_read_and_upload_unpublished_songs(self):
+        key = "sbk_" + "A" * 43
+        app = create_app({"TESTING": True, "SECRET_KEY": "browser-key", "DATA": self.data,
+                          "PASSWORD_HASH": generate_password_hash("test-pass"),
+                          "AGENT_KEY_HASH": hashlib.sha256(key.encode()).hexdigest(),
+                          "REMOTE": str(self.remote)})
+        client = app.test_client()
+        api = "/api/v1/songs"
+        headers = {"Authorization": "Bearer " + key}
+        for bad in ({}, {"Authorization": "Bearer sbk_" + "Z" * 43}):
+            response = client.get(api, headers=bad)
+            self.assertEqual(response.status_code, 401)
+            self.assertIn("Bearer", response.headers["WWW-Authenticate"])
+        response = client.get(api, headers=headers)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual({song["id"] for song in response.json["songs"]},
+                         {song["id"] for song in self.original})
+        entry = {"id": "agent-upload", "title": "Agent upload", "key": "G", "sections": [],
+                 "chord_charts": [{"type": "verse", "measures": [["1", "4", "5", "%"]]}]}
+        response = client.post(api, headers=headers, json=entry)
+        self.assertEqual(response.status_code, 201)
+        self.assertEqual(response.json, {"song": entry, "published": False})
+        self.assertEqual(client.get(response.headers["Location"], headers=headers).json["song"], entry)
+        self.assertEqual(client.get(api + "/missing", headers=headers).status_code, 404)
+        self.assertEqual(client.post(api, headers=headers, json=dict(entry, title="Overwrite")).status_code, 409)
+        self.assertEqual(client.post(api, headers=headers, json=dict(entry, id="../bad")).status_code, 400)
+        self.assertEqual(client.post(api, headers=headers, json=dict(entry, id="bad-data", key="")).status_code, 400)
+        self.assertEqual(client.post(api, headers=headers, data="song").status_code, 415)
+        for private_path in ("/api/publish", "/api/backup", "/api/sync", "/api/restore"):
+            self.assertEqual(client.post(private_path, headers=headers).status_code, 401)
+        self.assertEqual(client.delete("/api/song", headers=headers).status_code, 401)
+        self.assertEqual(self.store.get(entry["id"]), entry)
+        self.assertNotIn(entry["id"], self.store.snapshot()["published_ids"])
+        self.assertEqual(json.loads((self.remote / "songs.json").read_text()), self.original)
 
     def test_invalid_catalog_is_never_published(self):
         song = dict(self.original[0], chord_charts=[{"type": "verse", "measures": [[""]]}])

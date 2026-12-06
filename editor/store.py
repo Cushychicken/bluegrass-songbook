@@ -155,18 +155,34 @@ class Store:
                        [(song["id"], i, encode(song)) for i, song in enumerate(songs)])
         db.execute("UPDATE catalog SET version = version + 1")
 
+    @staticmethod
+    def insert(db, song):
+        if db.execute("SELECT 1 FROM songs WHERE id = ?", (song["id"],)).fetchone():
+            raise Conflict("A song with this ID already exists.")
+        db.execute("INSERT INTO songs SELECT ?, COALESCE(MAX(position) + 1, 0), ? FROM songs",
+                   (song["id"], encode(song)))
+
+    def get(self, song_id):
+        with self.connect() as db:
+            row = db.execute("SELECT data FROM songs WHERE id = ?", (song_id,)).fetchone()
+            return json.loads(row[0]) if row else None
+
+    def create(self, song):
+        validate([song])
+        with self.connect(write=True) as db:
+            self.insert(db, song)
+            db.execute("UPDATE catalog SET version = version + 1")
+
     def save(self, song, version, existing):
         validate([song])
         with self.connect(write=True) as db:
             self.check(db, version)
-            row = db.execute("SELECT position FROM songs WHERE id = ?", (song["id"],)).fetchone()
-            if bool(row) != existing:
-                raise Conflict("This song ID already exists or has been deleted.")
-            if row:
-                db.execute("UPDATE songs SET data = ? WHERE id = ?", (encode(song), song["id"]))
+            if existing:
+                if not db.execute("UPDATE songs SET data = ? WHERE id = ?",
+                                  (encode(song), song["id"])).rowcount:
+                    raise Conflict("This song has been deleted.")
             else:
-                db.execute("INSERT INTO songs SELECT ?, COALESCE(MAX(position) + 1, 0), ? FROM songs",
-                           (song["id"], encode(song)))
+                self.insert(db, song)
             db.execute("UPDATE catalog SET version = version + 1")
 
     def delete(self, song_id, version):
