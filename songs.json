@@ -388,5 +388,87 @@
         ]
       }
     ]
+  },
+  {
+    "id": "travelin-this-lonesome-road",
+    "title": "Travelin' This Lonesome Road",
+    "artist": "Bill Monroe and His Blue Grass Boys",
+    "songwriter": "Bill Monroe",
+    "key": "F",
+    "time_signature": "4/4",
+    "source_url": "https://pickersguide.com/vocal-song/travelin-this-lonesome-road/",
+    "chord_source_url": "https://pickersguide.com/vocal-song/travelin-this-lonesome-road/",
+    "notes": "Picker's Guide recording chart in F. Each source chart cell contains four beats; split measures shown as two Nashville numbers. Lyrics linked rather than reproduced. The source chart has 19 measures per section.",
+    "sections": [],
+    "chord_charts": [
+      {
+        "type": "verse",
+        "measures": [
+          [
+            "1",
+            "%",
+            "5",
+            "1"
+          ],
+          [
+            "%",
+            "%",
+            "%",
+            "%"
+          ],
+          [
+            "5",
+            "%",
+            "1",
+            "%"
+          ],
+          [
+            "1 5",
+            "1",
+            "%",
+            "%"
+          ],
+          [
+            "5",
+            "1",
+            "%"
+          ]
+        ]
+      },
+      {
+        "type": "chorus",
+        "measures": [
+          [
+            "1",
+            "%",
+            "5",
+            "1"
+          ],
+          [
+            "%",
+            "%",
+            "%",
+            "1 5"
+          ],
+          [
+            "1",
+            "%",
+            "%",
+            "%"
+          ],
+          [
+            "1 5",
+            "1",
+            "%",
+            "%"
+          ],
+          [
+            "5",
+            "1",
+            "%"
+          ]
+        ]
+      }
+    ]
   }
 ]
