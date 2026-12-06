@@ -920,5 +920,101 @@
         ]
       }
     ]
+  },
+  {
+    "id": "never-see-my-home-again",
+    "title": "Never See My Home Again",
+    "artist": "The Dillards",
+    "key": "G",
+    "notes": "Lyrics and key supplied by user. Repeat the first chorus after verse two; final chorus has alternate lyrics. Chords and meter not specified.",
+    "sections": [
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "In the hollow where the pines were standing tall"
+          },
+          {
+            "lyrics": "In the shadows where the woods were dark and still"
+          },
+          {
+            "lyrics": "To a worn and weathered shack my thoughts keep turning back"
+          },
+          {
+            "lyrics": "To that old mountain home below the mill"
+          }
+        ]
+      },
+      {
+        "type": "chorus",
+        "label": "Chorus",
+        "lines": [
+          {
+            "lyrics": "I left it in the springtime when the flowers were in bloom"
+          },
+          {
+            "lyrics": "And i told my folks i'd see them in the fall"
+          },
+          {
+            "lyrics": "But the road keeps stretching onward from the cradle to the tomb"
+          },
+          {
+            "lyrics": "And i guess i'll never see my folks at all"
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "I can hear the wild goose calling in the sky"
+          },
+          {
+            "lyrics": "I can see the dry leaves falling in the lane"
+          },
+          {
+            "lyrics": "I miss the wood fire on a cold and rainy night"
+          },
+          {
+            "lyrics": "And the trees scratching at my windowpane"
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "As the years go by the seasons pass away"
+          },
+          {
+            "lyrics": "That old home keeps returning to my mind"
+          },
+          {
+            "lyrics": "I'd give a lot to see that place so dear to me"
+          },
+          {
+            "lyrics": "That hollow in the woods i left behind"
+          }
+        ]
+      },
+      {
+        "type": "chorus",
+        "label": "Final Chorus",
+        "lines": [
+          {
+            "lyrics": "I left it in the springtime when the flowers were in bloom"
+          },
+          {
+            "lyrics": "And all the birds were singing in the glen"
+          },
+          {
+            "lyrics": "But the road keeps stretching onward from the cradle to the tomb"
+          },
+          {
+            "lyrics": "And i guess i'll never see my home again"
+          }
+        ]
+      }
+    ]
   }
 ]
