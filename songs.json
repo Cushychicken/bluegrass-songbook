@@ -398,8 +398,72 @@
     "time_signature": "4/4",
     "source_url": "https://pickersguide.com/vocal-song/travelin-this-lonesome-road/",
     "chord_source_url": "https://pickersguide.com/vocal-song/travelin-this-lonesome-road/",
-    "notes": "Picker's Guide recording chart in F. Each source chart cell contains four beats; split measures shown as two Nashville numbers. Lyrics linked rather than reproduced. The source chart has 19 measures per section.",
-    "sections": [],
+    "notes": "Picker's Guide recording chart in F. Each source chart cell contains four beats; split measures shown as two Nashville numbers. Lyrics and phrase chords supplied by user. The source chart has 19 measures per section.",
+    "sections": [
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "I'm traveling down this lonesome road oh how I hate to go",
+            "chords": "1  5  1"
+          },
+          {
+            "lyrics": "The wind and storms are raging high and it's awful cold",
+            "chords": "5  1"
+          },
+          {
+            "lyrics": "My mind drifts back to you sweetheart and I love you so",
+            "chords": "5  1"
+          },
+          {
+            "lyrics": "Now you've gone and left me here to travel this lonesome road",
+            "chords": "5  1"
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "I remember dear not long ago you said you'd be my own",
+            "chords": "1  5  1"
+          },
+          {
+            "lyrics": "I never thought you'd go away and leave me all a-lone",
+            "chords": "5"
+          },
+          {
+            "lyrics": "The kind of love you had for me I find sweet-heart grows cold",
+            "chords": "1  5  1"
+          },
+          {
+            "lyrics": "For now you've gone and left me here to travel this lonesome road",
+            "chords": "5  1"
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "All I do is roam around and look for you my dear",
+            "chords": "1  5  1"
+          },
+          {
+            "lyrics": "I know I'll search ten thousand miles oh how I need you here",
+            "chords": "5"
+          },
+          {
+            "lyrics": "You broke my heart you left me here now I'm growing old",
+            "chords": "1  5  1"
+          },
+          {
+            "lyrics": "Why did you go and leave me dear to travel this lonesome road",
+            "chords": "5  1"
+          }
+        ]
+      }
+    ],
     "chord_charts": [
       {
         "type": "verse",
