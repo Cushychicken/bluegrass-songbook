@@ -3,6 +3,16 @@ name: Publish songbook to Pages
 on:
   push:
     branches: [main]
+    paths:
+      - index.html
+      - style.css
+      - app.js
+      - presentation.js
+      - catalog.js
+      - songs.json
+      - sw.js
+      - manifest.webmanifest
+      - icon.svg
   workflow_dispatch:
 
 permissions:

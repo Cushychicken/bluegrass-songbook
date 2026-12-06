@@ -1,5 +1,4 @@
 import json
-import os
 import re
 import subprocess
 import tempfile
@@ -52,10 +51,13 @@ class EditorTests(unittest.TestCase):
         self.assertTrue(restarted.snapshot()["dirty"])
         self.assertEqual(restarted.snapshot()["songs"][0], song)
         result = self.publisher.update("publish", restarted.snapshot()["version"])
+        self.assertTrue(result["pushed"])
         self.assertEqual(result["revision"], git(self.remote, "rev-parse", "HEAD"))
         self.assertEqual((self.remote / "songs.json").read_bytes(), encode(restarted.snapshot()["songs"]))
         self.assertFalse(restarted.snapshot()["dirty"])
-        self.assertEqual(self.publisher.update("publish", restarted.snapshot()["version"])["revision"], result["revision"])
+        repeated = self.publisher.update("publish", restarted.snapshot()["version"])
+        self.assertFalse(repeated["pushed"])
+        self.assertEqual(repeated["revision"], result["revision"])
 
     def test_concurrent_edit_and_remote_conflict(self):
         state = self.store.snapshot()

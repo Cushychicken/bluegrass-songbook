@@ -673,7 +673,8 @@ $('delete-song').onclick = () => task(async () => {
 $('publish').onclick = () => task(async () => {
     if (Object.keys(drafts).length) throw Error('Save or discard the local drafts before publishing.');
     catalog = await api('publish', 'POST', {version: catalog.version});
-    notify('Pushed to GitHub. Pages updates after its deployment completes.', false, catalog.result);
+    notify(catalog.result.pushed ? 'Pushed to GitHub. Pages updates after its deployment completes.' :
+        'The saved catalog already matches GitHub.', false, catalog.result);
 });
 $('sync').onclick = () => task(async () => {
     if (Object.keys(drafts).length) throw Error('Save or discard the local drafts before synchronizing.');

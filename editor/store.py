@@ -244,6 +244,7 @@ class Publisher:
             published_hash = sha(encode(upstream))
             local = self.store.songs(db)
             changed_upstream = revision != state["revision"]
+            pushed = False
             if operation == "publish":
                 candidate = encode(validate(local))
                 if not state["revision"]:
@@ -256,6 +257,7 @@ class Publisher:
                     self.git(directory, "commit", "--quiet", "-m", "Publish Bluegrass Songbook")
                     revision = self.git(directory, "rev-parse", "HEAD").decode()
                     self.git(directory, "push", "origin", f"HEAD:refs/heads/{self.branch}")
+                    pushed = True
                     upstream_hash = sha(candidate)
                 published_hash = sha(candidate)
             elif not state["revision"] or upstream_hash != state["upstream_hash"]:
@@ -268,4 +270,4 @@ class Publisher:
                     self.store.replace(db, upstream)
             db.execute("UPDATE catalog SET revision=?, upstream_hash=?, published_hash=?",
                        (revision, upstream_hash, published_hash))
-            return dict(revision=revision, site=self.site, upstream_changed=changed_upstream)
+            return dict(revision=revision, site=self.site, upstream_changed=changed_upstream, pushed=pushed)
