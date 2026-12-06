@@ -10,19 +10,15 @@
       {
         "lines": [
           {
-            "chords": "1   1⁷   4",
             "lyrics": "The day's are so lonely the night are so long"
           },
           {
-            "chords": "1   5⁷",
             "lyrics": "Our home is a prison since you are gone"
           },
           {
-            "chords": "1   1⁷   4",
             "lyrics": "And I'll always wonder why our love didn't last"
           },
           {
-            "chords": "1   5⁷   1",
             "lyrics": "With no hope for tomorrow I'll live in the past"
           }
         ],
@@ -31,19 +27,15 @@
       {
         "lines": [
           {
-            "chords": "1   1⁷   4",
             "lyrics": "A door that won't knock a phone that don't ring"
           },
           {
-            "chords": "1   5⁷",
             "lyrics": "The postman goes by and he don't leave a thing"
           },
           {
-            "chords": "1   1⁷   4",
             "lyrics": "A pain in my heart and tears in my eyes"
           },
           {
-            "chords": "1   5⁷   1",
             "lyrics": "My sweetheart has gone I'm left here to cry"
           }
         ],
@@ -52,19 +44,15 @@
       {
         "lines": [
           {
-            "chords": "1   1⁷   4",
             "lyrics": "I'm the biggest pretender you ever could see"
           },
           {
-            "chords": "1   5⁷",
             "lyrics": "I pretend you still love me false love couldn't be"
           },
           {
-            "chords": "1   1⁷   4",
             "lyrics": "And then I remember and I know that its true"
           },
           {
-            "chords": "1   5⁷   1",
             "lyrics": "For your with another and I know I've lost you"
           }
         ],
@@ -73,20 +61,104 @@
       {
         "lines": [
           {
-            "chords": "1   1⁷   4",
             "lyrics": "I'll just go on dreaming sweet dreams of the past"
           },
           {
-            "chords": "1   5⁷",
             "lyrics": "Of when you still love me and I thought it would last"
           },
           {
-            "chords": "1   1⁷   4",
             "lyrics": "But life is so short and time moves so fast"
           },
           {
-            "chords": "1   5⁷   1",
             "lyrics": "I'll never forget you as I live in the past"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "Verse 1",
+        "lines": [
+          {
+            "chords": "1   1⁷   4",
+            "lyrics": ""
+          },
+          {
+            "chords": "1   5⁷",
+            "lyrics": ""
+          },
+          {
+            "chords": "1   1⁷   4",
+            "lyrics": ""
+          },
+          {
+            "chords": "1   5⁷   1",
+            "lyrics": ""
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "Verse 2",
+        "lines": [
+          {
+            "chords": "1   1⁷   4",
+            "lyrics": ""
+          },
+          {
+            "chords": "1   5⁷",
+            "lyrics": ""
+          },
+          {
+            "chords": "1   1⁷   4",
+            "lyrics": ""
+          },
+          {
+            "chords": "1   5⁷   1",
+            "lyrics": ""
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "Verse 3",
+        "lines": [
+          {
+            "chords": "1   1⁷   4",
+            "lyrics": ""
+          },
+          {
+            "chords": "1   5⁷",
+            "lyrics": ""
+          },
+          {
+            "chords": "1   1⁷   4",
+            "lyrics": ""
+          },
+          {
+            "chords": "1   5⁷   1",
+            "lyrics": ""
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "Verse 4",
+        "lines": [
+          {
+            "chords": "1   1⁷   4",
+            "lyrics": ""
+          },
+          {
+            "chords": "1   5⁷",
+            "lyrics": ""
+          },
+          {
+            "chords": "1   1⁷   4",
+            "lyrics": ""
+          },
+          {
+            "chords": "1   5⁷   1",
+            "lyrics": ""
           }
         ],
         "type": "verse"
