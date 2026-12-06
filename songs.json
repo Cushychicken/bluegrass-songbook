@@ -534,5 +534,135 @@
         ]
       }
     ]
+  },
+  {
+    "id": "every-humble-knee-must-bow",
+    "title": "Every Humble Knee Must Bow",
+    "artist": "The Nashville Bluegrass Band",
+    "key": "E",
+    "notes": "Lyrics and first-verse phrase chords supplied by user. Chords for subsequent verses and bar lengths not specified.",
+    "sections": [
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "There seems in a heaven a father",
+            "chords": "1"
+          },
+          {
+            "lyrics": "Once more and again"
+          },
+          {
+            "lyrics": "I'll be your handmaid servant",
+            "chords": "4"
+          },
+          {
+            "lyrics": "Bowed down before thee",
+            "chords": "5⁷  1"
+          },
+          {
+            "lyrics": "Put your loving arms all around me"
+          },
+          {
+            "lyrics": "Prop every leanin' side"
+          },
+          {
+            "lyrics": "Every humble knee surely must bow,",
+            "chords": "5⁷  1"
+          },
+          {
+            "lyrics": "Surely must bow.",
+            "chords": "4  1  5⁷"
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "Hear this, heavenly father"
+          },
+          {
+            "lyrics": "Once more and again"
+          },
+          {
+            "lyrics": "I'll be your handmaid servant"
+          },
+          {
+            "lyrics": "Bowed down before thee"
+          },
+          {
+            "lyrics": "Put your loving arms all around me"
+          },
+          {
+            "lyrics": "Prop every leanin' side"
+          },
+          {
+            "lyrics": "Every humble knee surely must bow"
+          },
+          {
+            "lyrics": "Surely must bow."
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "I wouldn't bow for form or fashion"
+          },
+          {
+            "lyrics": "That side showed to the world"
+          },
+          {
+            "lyrics": "I'd bow down before you"
+          },
+          {
+            "lyrics": "According to your holy word"
+          },
+          {
+            "lyrics": "Put your loving arms all around me"
+          },
+          {
+            "lyrics": "Prop every leanin' side"
+          },
+          {
+            "lyrics": "Every humble knee surely must bow."
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "Well you said you'd be a mother"
+          },
+          {
+            "lyrics": "For the motherless"
+          },
+          {
+            "lyrics": "You said you'd be a father"
+          },
+          {
+            "lyrics": "For the fatherless too"
+          },
+          {
+            "lyrics": "You said if I would serve you"
+          },
+          {
+            "lyrics": "You'd be my father too"
+          },
+          {
+            "lyrics": "Put your loving arms all around me"
+          },
+          {
+            "lyrics": "Prop every leanin' side"
+          },
+          {
+            "lyrics": "Every humble knee surely must bow."
+          }
+        ]
+      }
+    ]
   }
 ]
