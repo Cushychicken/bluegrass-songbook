@@ -69,7 +69,7 @@ def create_app(config=None):
 
     @app.before_request
     def authorize():
-        login_asset = request.endpoint == "static" and request.view_args.get("filename") == "editor.css"
+        login_asset = request.endpoint == "static" and request.view_args.get("filename") in {"editor.css", "login.js"}
         if request.endpoint != "login" and not login_asset and not session.get("authenticated"):
             if request.path.startswith("/api/"):
                 return jsonify(error="Sign in again to continue."), 401

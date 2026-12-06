@@ -90,6 +90,12 @@ summary { cursor: pointer; font-weight: 650; }
 .login-panel { width: min(100%, 420px); padding: 1.5rem; background: var(--paper); border: 1px solid var(--line); border-radius: 12px; }
 .login-panel h1 { font: 700 32px Georgia, serif; }
 .login-panel form { display: grid; gap: 1rem; margin-top: 1rem; }
+.password-field { display: grid; gap: .35rem; }
+.password-entry { display: flex; gap: .4rem; }
+.password-entry input { font-size: 16px; }
+.password-toggle { flex: 0 0 44px; width: 44px; min-height: 44px; padding: 0; }
+.password-toggle .eye-slash { visibility: hidden; }
+.password-toggle[aria-pressed="true"] .eye-slash { visibility: visible; }
 .visually-hidden { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
 @media (max-width: 680px) {
     .workspace-grid { grid-template-columns: minmax(0, 1fr); }
