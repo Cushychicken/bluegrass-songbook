@@ -640,5 +640,83 @@
         ]
       }
     ]
+  },
+  {
+    "id": "youll-get-no-more-of-me",
+    "title": "You'll Get No More of Me",
+    "artist": "Hazel Dickens",
+    "key": "Unspecified",
+    "notes": "Lyrics supplied by user. Key and chords not specified.",
+    "sections": [
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "As you go from me you want all that's left"
+          },
+          {
+            "lyrics": "The last thread of pride in my heart"
+          },
+          {
+            "lyrics": "'Til you've wrung the last teardrop from my eye"
+          },
+          {
+            "lyrics": "You won't be satisfied"
+          }
+        ]
+      },
+      {
+        "type": "chorus",
+        "label": "Chorus",
+        "lines": [
+          {
+            "lyrics": "So take your cold unloving heart"
+          },
+          {
+            "lyrics": "Your eyes too blinded to see"
+          },
+          {
+            "lyrics": "You've never found the door to this heart of mine"
+          },
+          {
+            "lyrics": "You'll get no more of me"
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "You wrecked my heart like a cruel winter storm"
+          },
+          {
+            "lyrics": "Bending my branches so low"
+          },
+          {
+            "lyrics": "Oh your wayward heart and your tortured soul"
+          },
+          {
+            "lyrics": "Leave no memory worthy to hold"
+          }
+        ]
+      },
+      {
+        "type": "verse",
+        "lines": [
+          {
+            "lyrics": "So I'll take back my heart from the willow bough"
+          },
+          {
+            "lyrics": "I'll hang my tears out to dry"
+          },
+          {
+            "lyrics": "I'll hang my head in sorrow no more"
+          },
+          {
+            "lyrics": "And no more tears will I cry"
+          }
+        ]
+      }
+    ]
   }
 ]
