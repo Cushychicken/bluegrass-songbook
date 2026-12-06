@@ -1012,6 +1012,39 @@
   },
   {
     "artist": "Vern and Ray",
+    "chord_charts": [
+      {
+        "label": "",
+        "lyric_section_id": "14c08227-88fb-4c80-8766-0a2fd6d87bbb",
+        "measures": [
+          [
+            "1",
+            "5",
+            "1",
+            "1"
+          ],
+          [
+            "4",
+            "1",
+            "5",
+            "5"
+          ],
+          [
+            "1",
+            "1",
+            "4",
+            "5"
+          ],
+          [
+            "4",
+            "5",
+            "1",
+            "1"
+          ]
+        ],
+        "type": "instrumental"
+      }
+    ],
     "id": "if-i-had-my-life-to-live-over-again",
     "key": "Unspecified",
     "notes": "Imported from user's Google Drive lyrics document. Third stanza treated as chorus; repeat after final verse. Key and chords not specified.",
@@ -1031,6 +1064,7 @@
             "lyrics": "If i had my life to live over again"
           }
         ],
+        "lyric_section_id": "14c08227-88fb-4c80-8766-0a2fd6d87bbb",
         "type": "verse"
       },
       {
