@@ -1172,7 +1172,8 @@
         "type": "instrumental"
       },
       {
-        "label": "chorus",
+        "label": "Chorus 1",
+        "lyric_section_id": "f4ae3fcd-62de-41fc-93c4-7550989ef229",
         "measures": [
           [
             "4",
@@ -1266,6 +1267,7 @@
             "lyrics": "If i had my life to live over again"
           }
         ],
+        "lyric_section_id": "f4ae3fcd-62de-41fc-93c4-7550989ef229",
         "type": "chorus"
       },
       {
