@@ -1,8 +1,9 @@
 # Bluegrass Songbook
 
-Static iPad songbook. Enable Settings → Pages → Deploy from a branch → main → / (root).
+[Open the public songbook](https://cushychicken.github.io/bluegrass-songbook/) or [sign in to the editor](https://www.firmwarejobs.com/songbook-editor/).
 
-Open the Pages site in Safari, add to Home Screen, and verify offline readiness before going offline. Wake lock requires supported iPadOS and can be revoked by the OS.
+Open the public songbook in Safari and use **Add to Home Screen** on iPad. Wait for **Songbook cached** before going offline. The site checks for catalog updates on launch, reconnection and return to the foreground. When a song is open, **New songs available** lets you choose when to apply the update.
 
-## Adding songs
-Ask ChatGPT to add a song by URL to this repository. Update songs.json, preserve unique IDs, record source_url, use Nashville numbers relative to the chosen key, and distinguish verses and choruses. Do not publish lyrics without permission; public-domain or user-authorized lyrics only. Do not guess original artists or chords. Starter charts are illustrative.
+Use the editor for songs, lyric sections and Nashville charts. **Save song** updates the private catalog. **Publish** pushes the saved catalog to GitHub, which deploys the public files through Actions. Existing links use stable song IDs. If you edit `songs.json` directly on GitHub, use **Sync from GitHub** in the editor before publishing.
+
+See [editor usage and operations](editor/README.md).

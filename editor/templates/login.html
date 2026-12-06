@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sign in · Bluegrass Songbook</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='editor.css') }}">
+</head>
+<body class="login-page">
+  <main class="login-panel">
+    <h1>Songbook editor</h1>
+    <form method="post">
+      <input type="hidden" name="csrf" value="{{ csrf }}">
+      <label>Password<input name="password" type="password" autocomplete="current-password" required autofocus></label>
+      {% if invalid %}<p role="alert" class="error">Incorrect password.</p>{% endif %}
+      <button class="primary" type="submit">Sign in</button>
+    </form>
+  </main>
+</body>
+</html>

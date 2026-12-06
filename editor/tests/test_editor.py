@@ -1,0 +1,135 @@
+import json
+import os
+import re
+import subprocess
+import tempfile
+import unittest
+from pathlib import Path
+
+from werkzeug.security import generate_password_hash
+
+from app import create_app
+from store import Conflict, Invalid, Publisher, Store, encode
+
+ROOT = Path(__file__).resolve().parents[2]
+
+
+def git(path, *args):
+    return subprocess.check_output(["git", "-C", str(path), *args], stderr=subprocess.STDOUT).decode().strip()
+
+
+class EditorTests(unittest.TestCase):
+    def setUp(self):
+        self.temp = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp.cleanup)
+        self.directory = Path(self.temp.name)
+        self.data = self.directory / "data"
+        self.data.mkdir()
+        self.original = json.loads((ROOT / "songs.json").read_text())
+        self.remote = self.directory / "remote"
+        self.remote.mkdir()
+        git(self.remote, "init", "-b", "main")
+        git(self.remote, "config", "user.email", "test@example.test")
+        git(self.remote, "config", "user.name", "Test")
+        git(self.remote, "config", "receive.denyCurrentBranch", "updateInstead")
+        self.write_upstream(self.original)
+        self.store = Store(self.data / "catalog.sqlite3")
+        self.publisher = Publisher(str(self.remote), self.store, self.data / "backups", "https://example.test")
+        self.publisher.update("initialize")
+
+    def write_upstream(self, songs):
+        (self.remote / "songs.json").write_bytes(encode(songs))
+        git(self.remote, "add", "songs.json")
+        git(self.remote, "commit", "-m", "GitHub songbook")
+
+    def test_lossless_import_save_restart_and_publish(self):
+        state = self.store.snapshot()
+        self.assertEqual(state["songs"], self.original)
+        song = state["songs"][0]
+        song.update(notes="Temporary", extension={"label": "keep this", "values": [None, 3]})
+        self.store.save(song, state["version"], True)
+        restarted = Store(self.store.path)
+        self.assertTrue(restarted.snapshot()["dirty"])
+        self.assertEqual(restarted.snapshot()["songs"][0], song)
+        result = self.publisher.update("publish", restarted.snapshot()["version"])
+        self.assertEqual(result["revision"], git(self.remote, "rev-parse", "HEAD"))
+        self.assertEqual((self.remote / "songs.json").read_bytes(), encode(restarted.snapshot()["songs"]))
+        self.assertFalse(restarted.snapshot()["dirty"])
+        self.assertEqual(self.publisher.update("publish", restarted.snapshot()["version"])["revision"], result["revision"])
+
+    def test_concurrent_edit_and_remote_conflict(self):
+        state = self.store.snapshot()
+        song = dict(state["songs"][0], title="Temporary")
+        self.store.save(song, state["version"], True)
+        with self.assertRaises(Conflict):
+            self.store.delete(song["id"], state["version"])
+        changed = json.loads(encode(self.original))
+        changed[0]["artist"] = "External edit"
+        self.write_upstream(changed)
+        version = self.store.snapshot()["version"]
+        with self.assertRaises(Conflict):
+            self.publisher.update("publish", version)
+        with self.assertRaises(Conflict):
+            self.publisher.update("sync", version)
+        self.assertEqual(json.loads((self.remote / "songs.json").read_text()), changed)
+        self.publisher.update("sync", version, discard=True)
+        self.assertEqual(self.store.snapshot()["songs"], changed)
+        self.assertEqual(len(list((self.data / "backups").glob("*.sqlite3"))), 1)
+
+    def test_unrelated_git_change_and_validated_restore(self):
+        first = self.store.snapshot()
+        backup = self.store.backup(self.data / "backups")
+        self.store.delete(first["songs"][0]["id"], first["version"])
+        git(self.remote, "commit", "--allow-empty", "-m", "External maintenance")
+        result = self.publisher.update("publish", self.store.snapshot()["version"])
+        self.assertTrue(result["upstream_changed"])
+        self.assertEqual(len(self.store.snapshot()["songs"]), len(first["songs"]) - 1)
+        self.store.restore(backup, self.store.snapshot()["version"], self.data / "backups")
+        self.assertTrue(self.store.snapshot()["dirty"])
+        self.assertEqual(self.store.snapshot()["songs"], self.original)
+        bad = self.data / "invalid.sqlite3"
+        bad.write_text("invalid")
+        with self.assertRaises(Invalid):
+            self.store.restore(bad, self.store.snapshot()["version"], self.data / "backups")
+        self.assertEqual(self.store.snapshot()["songs"], self.original)
+
+    def test_login_csrf_and_crud(self):
+        app = create_app({"TESTING": True, "SECRET_KEY": "test-only", "DATA": self.data,
+                          "PASSWORD_HASH": generate_password_hash("test-pass"), "REMOTE": str(self.remote)})
+        client = app.test_client()
+        base = "https://localhost"
+        self.assertEqual(client.get("/api/catalog", base_url=base).status_code, 401)
+        self.assertEqual(client.get("/api/backup", base_url=base).status_code, 401)
+        self.assertEqual(client.get("/static/editor.js", base_url=base).status_code, 302)
+        self.assertEqual(client.post("/login", base_url=base, data={"password": "test-pass"}).status_code, 403)
+        page = client.get("/login", base_url=base)
+        csrf = re.search(r'name="csrf" value="([^"]+)"', page.get_data(as_text=True))[1]
+        auth = client.post("/login", base_url=base, data={"password": "test-pass", "csrf": csrf})
+        self.assertEqual(auth.status_code, 302)
+        cookie = auth.headers["Set-Cookie"]
+        for flag in ("Secure", "HttpOnly", "SameSite=Strict"):
+            self.assertIn(flag, cookie)
+        self.assertEqual(client.delete("/api/song", base_url=base).status_code, 403)
+        with client.session_transaction(base_url=base) as session:
+            headers = {"X-CSRF-Token": session["csrf"]}
+        catalog = client.get("/api/catalog", base_url=base).json
+        new = dict(id="temporary", title="Temporary Song", key="G", sections=[], private_extension={"a": 1})
+        response = client.put("/api/song", base_url=base, headers=headers,
+                              json={"song": new, "version": catalog["version"], "existing": False})
+        self.assertEqual(response.status_code, 200)
+        self.assertIn(new, response.json["songs"])
+        response = client.delete("/api/song", base_url=base, headers=headers,
+                                 json={"id": new["id"], "version": response.json["version"]})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json["songs"], self.original)
+        self.assertFalse(response.json["dirty"])
+
+    def test_invalid_catalog_is_never_published(self):
+        song = dict(self.original[0], chord_charts=[{"type": "verse", "measures": [[""]]}])
+        with self.assertRaises(Invalid):
+            self.store.save(song, self.store.snapshot()["version"], True)
+        self.assertEqual(self.store.snapshot()["songs"], self.original)
+
+
+if __name__ == "__main__":
+    unittest.main()

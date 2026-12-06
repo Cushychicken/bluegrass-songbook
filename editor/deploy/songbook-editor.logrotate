@@ -1,0 +1,12 @@
+/var/log/songbook-editor/error.log {
+    weekly
+    rotate 4
+    compress
+    delaycompress
+    missingok
+    notifempty
+    create 0600 songbook songbook
+    postrotate
+        /usr/bin/systemctl kill --kill-who=main --signal=USR1 songbook-editor.service
+    endscript
+}

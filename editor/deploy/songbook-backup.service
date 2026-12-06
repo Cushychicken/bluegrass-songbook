@@ -1,0 +1,18 @@
+[Unit]
+Description=Back up the Bluegrass Songbook SQLite catalog
+ConditionPathExists=/var/lib/songbook-editor/catalog.sqlite3
+
+[Service]
+Type=oneshot
+User=songbook
+Group=songbook
+WorkingDirectory=/opt/songbook-editor/current/editor
+EnvironmentFile=/etc/songbook-editor/environment
+StateDirectory=songbook-editor
+StateDirectoryMode=0700
+UMask=0077
+ExecStart=/opt/songbook-editor/venv/bin/flask --app app backup
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true

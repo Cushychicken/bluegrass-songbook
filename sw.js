@@ -1,1 +1,34 @@
-const CACHE='bluegrass-songbook-'+self.registration.scope+'-v10';const PREFIX='bluegrass-songbook-'+self.registration.scope+'-';const FILES=['./','./index.html','./style.css','./app.js','./songs.json','./manifest.webmanifest','./icon.svg'];self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(keys=>Promise.all(keys.filter(k=>k.startsWith(PREFIX)&&k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())));self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;e.respondWith((async()=>{const c=await caches.open(CACHE);try{const r=await fetch(e.request);if(r.ok){await c.put(e.request,r.clone());return r}return await c.match(e.request)||r}catch{return await c.match(e.request)||(e.request.mode==='navigate'?await c.match('./index.html'):null)||new Response('Offline resource unavailable',{status:503})}})())});
+const prefix = 'bluegrass-shell-' + self.registration.scope + '-';
+const version = prefix + 'SHELL_VERSION';
+const legacy = 'bluegrass-songbook-' + self.registration.scope + '-';
+const files = ['./index.html', './style.css', './app.js', './presentation.js', './catalog.js',
+    './manifest.webmanifest', './icon.svg'];
+const assets = new Set(files.map(file => new URL(file, self.registration.scope).href));
+
+self.addEventListener('install', event => {
+    event.waitUntil(caches.open(version).then(cache => cache.addAll(
+        files.map(file => new Request(file, {cache: 'reload'}))
+    )));
+});
+
+self.addEventListener('activate', event => {
+    event.waitUntil((async () => {
+        for (const key of await caches.keys()) {
+            if ((key.startsWith(prefix) && key !== version) || key.startsWith(legacy)) await caches.delete(key);
+        }
+        await self.clients.claim();
+    })());
+});
+
+self.addEventListener('fetch', event => {
+    const {request} = event;
+    if (request.method !== 'GET') return;
+    const url = new URL(request.url);
+    const scope = self.registration.scope;
+    url.search = '';
+    url.hash = '';
+    const home = request.mode === 'navigate' && (url.href === scope || url.href === scope + 'index.html');
+    if (!home && !assets.has(url.href)) return;
+    const target = home ? scope + 'index.html' : url.href;
+    event.respondWith(caches.open(version).then(async cache => await cache.match(target) || fetch(request)));
+});

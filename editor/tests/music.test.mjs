@@ -1,0 +1,39 @@
+import assert from 'node:assert/strict';
+import test from 'node:test';
+import {readFileSync} from 'node:fs';
+import {convertMeasure, importChart} from '../static/music.js';
+import {updateLyrics} from '../static/lyrics.js';
+import {validCatalog} from '../../catalog.js';
+
+test('Roman and Nashville chart import, repeats, qualities and bass', () => {
+    assert.deepEqual(importChart('| IV | IV | I | I |\n| V | vi | I7 | % |', 'D', 'auto'),
+        [['4', '4', '1', '1'], ['5', '6m', '1⁷', '%']]);
+    assert.equal(convertMeasure('b3dim 5aug 4sus2 1/3 #4m7', 'G'),
+        '♭3dim 5aug 4sus2 1/3 ♯4m⁷');
+    assert.equal(convertMeasure('i iv vii° V7/II', 'Dm'), '1m 4m 7° 5⁷/2');
+    assert.throws(() => importChart('| I | | V |', 'G', 'auto'), /Row 1, measure 2/);
+    assert.throws(() => convertMeasure('bogus', 'G'));
+});
+
+test('absolute chords use the tonic and preserve diatonic spelling', () => {
+    assert.equal(convertMeasure('D D/F# Bm G A7', 'D'), '1 1/3 6m 4 5⁷');
+    assert.equal(convertMeasure('Dm F Bb C A7', 'Dm'), '1m ♭3 ♭6 ♭7 5⁷');
+    assert.equal(convertMeasure('Gb Abm Db7/F', 'Gb'), '1 2m 5⁷/7');
+    assert.equal(convertMeasure('C#m E G#7', 'C#m'), '1m ♭3 5⁷');
+    assert.throws(() => convertMeasure('G', 'Unspecified'), /Set a performance key/);
+});
+
+test('lyric edits preserve phrase chords and old extensions', () => {
+    const rows = [{lyrics: 'First', chords: '1 4', extra: true}, {lyrics: 'Last', chords: '5 1'}];
+    assert.deepEqual(updateLyrics(rows, 'First\nInserted\nLast'),
+        [rows[0], {lyrics: 'Inserted'}, rows[1]]);
+    assert.deepEqual(updateLyrics(rows, ''), rows.map(row => ({...row, lyrics: ''})));
+});
+
+test('offline validator rejects malformed or duplicate records', () => {
+    const songs = JSON.parse(readFileSync(new URL('../../songs.json', import.meta.url)));
+    assert.equal(validCatalog(songs), true);
+    assert.equal(validCatalog([...songs, songs[0]]), false);
+    assert.equal(validCatalog([{...songs[0], sections: null}]), false);
+    assert.equal(validCatalog([{...songs[0], chord_charts: [{type: 'verse', measures: [['']]}]}]), false);
+});

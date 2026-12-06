@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf-token" content="{{ csrf }}">
+  <title>Bluegrass Songbook Editor</title>
+  <link rel="stylesheet" href="{{ url_for('presentation', asset='style.css') }}">
+  <link rel="stylesheet" href="{{ url_for('static', filename='editor.css') }}">
+</head>
+<body class="workspace">
+  <header class="top">
+    <div><h1>Bluegrass Songbook</h1><p id="publication-state">Loading saved songs…</p></div>
+    <div class="top-actions">
+      <a class="button" href="{{ site }}" target="_blank" rel="noopener">Public songbook ↗</a>
+      <button id="publish" class="primary" disabled>Publish</button>
+      <form method="post" action="{{ url_for('logout') }}">
+        <input type="hidden" name="csrf" value="{{ csrf }}">
+        <button type="submit">Sign out</button>
+      </form>
+    </div>
+  </header>
+  <div class="workspace-grid">
+    <aside class="library-panel" aria-label="Song library">
+      <div class="section-title"><h2>Library</h2><button id="new-song" disabled>New song</button></div>
+      <label class="visually-hidden" for="library-search">Search songs</label>
+      <input id="library-search" type="search" placeholder="Search songs or artists">
+      <nav id="song-list" aria-label="Songs"></nav>
+      <details class="maintenance">
+        <summary>Catalog maintenance</summary>
+        <button id="sync" disabled>Sync from GitHub</button>
+        <a class="button" href="api/backup">Download database backup</a>
+        <form id="restore">
+          <label>Restore saved songs<input name="backup" type="file" accept=".sqlite3,.db" required></label>
+          <button id="restore-button" type="submit" disabled>Restore backup</button>
+        </form>
+      </details>
+    </aside>
+    <main class="work-area">
+      <div id="message" role="status" aria-live="polite"></div>
+      <div id="empty"><h2>Select a song</h2></div>
+      <div id="song-editor" hidden>
+        <div class="editor-heading">
+          <div><h2 id="editor-title">New song</h2><span id="draft-state"></span></div>
+          <div class="actions">
+            <button id="discard" hidden>Discard draft</button>
+            <button id="save" class="primary">Save song</button>
+            <button id="delete-song" class="danger">Delete song</button>
+          </div>
+        </div>
+        <nav class="tabs" aria-label="Song editor sections">
+          <button data-tab="details" aria-pressed="true">Details</button>
+          <button data-tab="lyrics" aria-pressed="false">Lyrics</button>
+          <button data-tab="charts" aria-pressed="false">Chord charts</button>
+          <button data-tab="preview" aria-pressed="false">Preview</button>
+        </nav>
+        <section id="details" class="panel" aria-label="Song details">
+          <div class="metadata">
+            <label>Title<input data-field="title" required></label>
+            <label>Artist<input data-field="artist"></label>
+            <label>Songwriter<input data-field="songwriter"></label>
+            <label>Default performance key<input data-field="key" list="performance-keys" required><datalist id="performance-keys"></datalist></label>
+            <label>Time signature<input data-field="time_signature" placeholder="4/4"></label>
+            <label>Lyrics source URL<input data-field="source_url" type="url"></label>
+            <label>Chord source URL<input data-field="chord_source_url" type="url"></label>
+            <label class="wide">Notes<textarea data-field="notes" rows="3"></textarea></label>
+          </div>
+        </section>
+        <section id="lyrics" class="panel" aria-label="Lyric sections" hidden>
+          <div class="section-title"><h3>Lyric sections</h3><button id="add-section">Add section</button></div>
+          <div id="section-list"></div>
+        </section>
+        <section id="charts" class="panel" aria-label="Chord charts" hidden>
+          <div class="section-title"><h3>Chord charts</h3><button id="add-chart">Add chart</button></div>
+          <p id="phrase-help" hidden>Existing phrase charts remain in Preview until you add a measured chart of the same type.</p>
+          <div id="chart-list" class="chart-list"></div>
+          <div id="chart-editor" hidden>
+            <div class="metadata chart-metadata">
+              <label>Chart name<input id="chart-name" placeholder="Instrumental"></label>
+              <label>Chart type<input id="chart-type" list="section-types" required></label>
+            </div>
+            <div class="actions chart-actions">
+              <button id="chart-left" aria-label="Move chart earlier">↑ Chart</button>
+              <button id="chart-right" aria-label="Move chart later">↓ Chart</button>
+              <button id="chart-copy">Duplicate chart</button>
+              <button id="chart-delete" class="danger">Delete chart</button>
+              <button id="undo">Undo</button>
+              <button id="redo">Redo</button>
+            </div>
+            <div id="measure-grid" class="measure-chart" aria-label="Select a measure"></div>
+            <label for="measure">Measure <span id="measure-number"></span></label>
+            <form id="enter-measure" class="measure-entry">
+              <input id="measure" aria-label="Selected measure chords" autocomplete="off" spellcheck="false" placeholder="1 5/7">
+              <button class="primary" type="submit">Enter ↵</button>
+            </form>
+            <div class="keypad" id="keypad" aria-label="Chord keypad"></div>
+            <div class="actions measures-actions">
+              <button id="measure-insert">Insert before</button><button id="measure-add">Insert after</button>
+              <button id="measure-copy">Duplicate</button><button id="measure-delete" class="danger">Delete measure</button>
+              <button id="measure-left" aria-label="Move measure earlier">← Move</button>
+              <button id="measure-right" aria-label="Move measure later">Move →</button>
+            </div>
+            <p class="hint">Enter advances. Use Tab or the arrow keys on the grid. Separate chords with spaces.</p>
+          </div>
+          <details id="import-details">
+            <summary>Import a plain-text chart</summary>
+            <label>Chart text<textarea id="chart-text" rows="5" placeholder="| IV | I | V7 | I |"></textarea></label>
+            <div class="actions">
+              <label>Notation
+                <select id="import-mode">
+                  <option value="auto">Detect automatically</option>
+                  <option value="roman">Roman numerals</option>
+                  <option value="number">Nashville numbers</option>
+                  <option value="absolute">Chord names</option>
+                </select>
+              </label>
+              <button id="convert">Review conversion</button>
+              <button id="import-new" disabled>Add as chart</button>
+              <button id="import-replace" disabled>Replace selected chart</button>
+            </div>
+            <div id="import-result" aria-live="polite"></div>
+          </details>
+          <section id="live-chart" class="preview-surface" aria-label="Live chord chart preview"></section>
+        </section>
+        <section id="preview" class="panel preview-surface" aria-label="Song preview" hidden></section>
+      </div>
+    </main>
+  </div>
+  <datalist id="section-types">
+    <option>verse</option><option>chorus</option><option>bridge</option><option>instrumental</option>
+    <option>intro</option><option>outro</option><option>other</option>
+  </datalist>
+  <script type="module" src="{{ url_for('static', filename='editor.js') }}"></script>
+</body>
+</html>

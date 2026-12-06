@@ -1,0 +1,25 @@
+[Unit]
+Description=Bluegrass Songbook Editor
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=songbook
+Group=songbook
+WorkingDirectory=/opt/songbook-editor/current/editor
+EnvironmentFile=/etc/songbook-editor/environment
+StateDirectory=songbook-editor
+StateDirectoryMode=0700
+LogsDirectory=songbook-editor
+LogsDirectoryMode=0750
+UMask=0077
+ExecStart=/opt/songbook-editor/venv/bin/gunicorn --bind 127.0.0.1:8083 --workers 1 --threads 2 --timeout 90 --error-logfile /var/log/songbook-editor/error.log 'app:create_app()'
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

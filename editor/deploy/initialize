@@ -1,0 +1,9 @@
+#!/bin/sh
+# Run as root after creating /etc/songbook-editor/environment.
+set -eu
+test "$(id -u)" = 0
+cd /opt/songbook-editor/current/editor
+set -a
+. /etc/songbook-editor/environment
+set +a
+exec runuser --preserve-environment -u songbook -- /opt/songbook-editor/venv/bin/flask --app app initialize
