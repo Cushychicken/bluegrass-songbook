@@ -1376,6 +1376,21 @@
   },
   {
     "artist": "The Dillards",
+    "chord_charts": [
+      {
+        "label": "Verse",
+        "lyric_section_id": "c29f52b6-9fa6-4b5f-870c-a749ec352231",
+        "measures": [
+          [
+            "6m",
+            "%",
+            "%",
+            "%"
+          ]
+        ],
+        "type": "instrumental"
+      }
+    ],
     "chord_source_url": "https://www.songsterr.com/a/wsa/dillards-there-is-a-time-chords-s378257",
     "id": "there-is-a-time",
     "key": "G",
@@ -1400,6 +1415,7 @@
             "lyrics": "But there is love and love is warm"
           }
         ],
+        "lyric_section_id": "c29f52b6-9fa6-4b5f-870c-a749ec352231",
         "type": "verse"
       },
       {
