@@ -570,42 +570,19 @@
       {
         "lines": [
           {
-            "chords": "1",
             "lyrics": "There seems in a heaven a father"
           },
           {
             "lyrics": "Once more and again"
           },
           {
-            "chords": "4",
             "lyrics": "I'll be your handmaid servant"
           },
           {
-            "chords": "5⁷  1",
             "lyrics": "Bowed down before thee"
           }
         ],
         "type": "verse"
-      },
-      {
-        "label": "Chorus",
-        "lines": [
-          {
-            "lyrics": "Put your loving arms all around me"
-          },
-          {
-            "lyrics": "Prop every leanin' side"
-          },
-          {
-            "chords": "5⁷  1",
-            "lyrics": "Every humble knee"
-          },
-          {
-            "chords": "4  1  5⁷",
-            "lyrics": "surely must bow."
-          }
-        ],
-        "type": "chorus"
       },
       {
         "lines": [
@@ -623,6 +600,24 @@
           }
         ],
         "type": "verse"
+      },
+      {
+        "label": "Chorus",
+        "lines": [
+          {
+            "lyrics": "Put your loving arms all around me"
+          },
+          {
+            "lyrics": "Prop every leanin' side"
+          },
+          {
+            "lyrics": "Every humble knee"
+          },
+          {
+            "lyrics": "surely must bow."
+          }
+        ],
+        "type": "chorus"
       },
       {
         "lines": [
@@ -663,6 +658,47 @@
           }
         ],
         "type": "verse"
+      },
+      {
+        "label": "Verse 1",
+        "lines": [
+          {
+            "chords": "1",
+            "lyrics": ""
+          },
+          {
+            "lyrics": ""
+          },
+          {
+            "chords": "4",
+            "lyrics": ""
+          },
+          {
+            "chords": "5⁷  1",
+            "lyrics": ""
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "Chorus",
+        "lines": [
+          {
+            "lyrics": ""
+          },
+          {
+            "lyrics": ""
+          },
+          {
+            "chords": "5⁷  1",
+            "lyrics": ""
+          },
+          {
+            "chords": "4  1  5⁷",
+            "lyrics": ""
+          }
+        ],
+        "type": "chorus"
       }
     ],
     "title": "Every Humble Knee Must Bow"
