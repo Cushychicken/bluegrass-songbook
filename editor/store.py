@@ -42,9 +42,13 @@ def validate(songs):
         require(song_id not in seen and not any(ord(char) < 32 for char in song_id),
                 f"Duplicate or invalid song ID: {song_id}")
         seen.add(song_id)
-        require(strings(song, ("artist", "songwriter", "time_signature", "notes",
+        require(strings(song, ("artist", "album", "songwriter", "time_signature", "notes",
                                "source_url", "chord_source_url")),
                 f"{song_id}: Metadata must be text.")
+        if "album_track" in song:
+            track = song["album_track"]
+            require(type(track) is int and 0 < track <= (2**53 - 1),
+                    f"{song_id}: Album track must be a positive integer.")
         require(isinstance(song.get("sections"), list), f"{song_id}: Sections must be an array.")
         section_ids = set()
         for section in song["sections"]:

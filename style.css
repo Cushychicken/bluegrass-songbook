@@ -15,3 +15,9 @@
 .measure:last-child{border-right:1px solid currentColor}
 .chorus-cue{font-size:calc(var(--lyric-size)*.74);padding-inline-start:2rem;margin:0 0 1rem;color:#456441}
 .measure-notes{white-space:pre-wrap;overflow-wrap:anywhere;font-size:.85em;margin:.5rem 0 0;color:#626e62}
+
+.library-filters{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:12px;margin:10px 0 20px}
+.library-filters #search{margin:0;min-width:0}
+.album-filter{display:flex;align-items:center;gap:8px;min-width:0}
+.album-filter select{width:100%;min-width:0;border:1px solid #b8bdb5;border-radius:8px;padding:14px 10px;background:white;color:inherit;text-overflow:ellipsis}
+@media(max-width:600px){.library-filters{grid-template-columns:minmax(0,1fr)}}

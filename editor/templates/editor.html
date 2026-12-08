@@ -25,7 +25,7 @@
     <aside class="library-panel" aria-label="Song library">
       <div class="section-title"><h2>Library</h2><button id="new-song" disabled>New song</button></div>
       <label class="visually-hidden" for="library-search">Search songs</label>
-      <input id="library-search" type="search" placeholder="Search songs or artists">
+      <input id="library-search" type="search" placeholder="Search songs, artists or albums">
       <nav id="song-list" aria-label="Songs"></nav>
       <details class="maintenance">
         <summary>Catalog maintenance</summary>
@@ -62,6 +62,8 @@
           <div class="metadata">
             <label>Title<input data-field="title" required></label>
             <label>Artist<input data-field="artist"></label>
+            <label>Album<input data-field="album"></label>
+            <label>Album track<input data-field="album_track" type="number" min="1" step="1"></label>
             <label>Songwriter<input data-field="songwriter"></label>
             <label>Default performance key<input data-field="key" list="performance-keys" required><datalist id="performance-keys"></datalist></label>
             <label>Time signature<input data-field="time_signature" placeholder="4/4"></label>

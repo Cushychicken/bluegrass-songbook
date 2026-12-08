@@ -1729,6 +1729,8 @@
     "title": "The Humble Shepherd"
   },
   {
+    "album": "The Mountain",
+    "album_track": 1,
     "artist": "Steve Earle",
     "chord_charts": [
       {
@@ -1952,6 +1954,8 @@
     "title": "Texas Eagle"
   },
   {
+    "album": "The Mountain",
+    "album_track": 2,
     "artist": "Steve Earle",
     "chord_charts": [
       {
@@ -2117,6 +2121,8 @@
     "title": "Yours Forever and Blue"
   },
   {
+    "album": "The Mountain",
+    "album_track": 3,
     "artist": "Steve Earle",
     "chord_charts": [
       {
@@ -2375,6 +2381,8 @@
     "title": "Carrie Brown"
   },
   {
+    "album": "The Mountain",
+    "album_track": 4,
     "artist": "Steve Earle",
     "chord_charts": [
       {
@@ -2558,6 +2566,8 @@
     "title": "I'm Still In Love With You"
   },
   {
+    "album": "The Mountain",
+    "album_track": 5,
     "artist": "Steve Earle",
     "chord_charts": [
       {
@@ -2725,6 +2735,8 @@
     "title": "The Graveyard Shift"
   },
   {
+    "album": "The Mountain",
+    "album_track": 6,
     "artist": "Steve Earle",
     "chord_charts": [
       {
@@ -2873,6 +2885,8 @@
     "title": "Harlan Man"
   },
   {
+    "album": "The Mountain",
+    "album_track": 7,
     "artist": "Steve Earle",
     "chord_charts": [
       {
@@ -3057,9 +3071,12 @@
         "type": "verse"
       }
     ],
+    "time_signature": "3/4",
     "title": "The Mountain"
   },
   {
+    "album": "The Mountain",
+    "album_track": 8,
     "artist": "Steve Earle",
     "chord_charts": [
       {
@@ -3162,6 +3179,8 @@
     "title": "Outlaw’s Honeymoon"
   },
   {
+    "album": "The Mountain",
+    "album_track": 9,
     "artist": "Steve Earle",
     "chord_charts": [
       {
@@ -3227,6 +3246,8 @@
     "title": "Connemara Breakdown"
   },
   {
+    "album": "The Mountain",
+    "album_track": 10,
     "artist": "Steve Earle",
     "chord_charts": [
       {
@@ -3421,6 +3442,8 @@
     "title": "Leroy’s Dustbowl Blues"
   },
   {
+    "album": "The Mountain",
+    "album_track": 11,
     "artist": "Steve Earle",
     "chord_charts": [
       {
@@ -3599,6 +3622,8 @@
     "title": "Dixieland"
   },
   {
+    "album": "The Mountain",
+    "album_track": 12,
     "artist": "Steve Earle",
     "chord_charts": [
       {
@@ -3666,6 +3691,8 @@
     "title": "Paddy on the Beat"
   },
   {
+    "album": "The Mountain",
+    "album_track": 13,
     "artist": "Steve Earle",
     "chord_charts": [
       {
@@ -3734,6 +3761,7 @@
         "type": "verse"
       },
       {
+        "label": "B part",
         "lines": [
           {
             "lyrics": "I want to start all over new"
@@ -3748,7 +3776,7 @@
             "lyrics": "As far as I can go till I outrun your memory"
           }
         ],
-        "type": "verse"
+        "type": "chorus"
       },
       {
         "label": "fiddle break - AA",
@@ -3773,6 +3801,7 @@
         "type": "verse"
       },
       {
+        "label": "B part",
         "lines": [
           {
             "lyrics": "A thousand miles between us now"
@@ -3787,7 +3816,7 @@
             "lyrics": "As far as I can go till I outrun your memory"
           }
         ],
-        "type": "verse"
+        "type": "chorus"
       },
       {
         "label": "mandolin break - A",
@@ -3822,6 +3851,7 @@
         "type": "verse"
       },
       {
+        "label": "B part",
         "lines": [
           {
             "lyrics": "I wish I had you back again"
@@ -3836,12 +3866,14 @@
             "lyrics": "As far as I can go till I outrun your memory"
           }
         ],
-        "type": "verse"
+        "type": "chorus"
       }
     ],
     "title": "Long Lonesome Highway Blues"
   },
   {
+    "album": "The Mountain",
+    "album_track": 14,
     "artist": "Steve Earle",
     "chord_charts": [
       {
@@ -4077,6 +4109,8 @@
     "title": "Pilgrim"
   },
   {
+    "album": "The Bluegrass Album, Volume 3: California Connection",
+    "album_track": 1,
     "artist": "The Bluegrass Album Band",
     "chord_charts": [
       {
@@ -4276,6 +4310,8 @@
     "title": "Devil in Disguise"
   },
   {
+    "album": "The Bluegrass Album, Volume 3: California Connection",
+    "album_track": 2,
     "artist": "The Bluegrass Album Band",
     "chord_charts": [
       {
@@ -4412,6 +4448,8 @@
     "title": "Letter from My Darlin’"
   },
   {
+    "album": "The Bluegrass Album, Volume 3: California Connection",
+    "album_track": 3,
     "artist": "The Bluegrass Album Band",
     "chord_charts": [
       {
@@ -4536,6 +4574,8 @@
     "title": "A Hundred Years from Now"
   },
   {
+    "album": "The Bluegrass Album, Volume 3: California Connection",
+    "album_track": 4,
     "artist": "The Bluegrass Album Band",
     "chord_charts": [
       {
@@ -4665,6 +4705,8 @@
     "title": "Unfaithful One"
   },
   {
+    "album": "The Bluegrass Album, Volume 3: California Connection",
+    "album_track": 5,
     "artist": "The Bluegrass Album Band",
     "chord_charts": [
       {
@@ -4807,6 +4849,8 @@
     "title": "Down the Road"
   },
   {
+    "album": "The Bluegrass Album, Volume 3: California Connection",
+    "album_track": 6,
     "artist": "The Bluegrass Album Band",
     "chord_charts": [
       {
@@ -4984,6 +5028,8 @@
     "title": "I’d Rather Be Alone"
   },
   {
+    "album": "The Bluegrass Album, Volume 3: California Connection",
+    "album_track": 7,
     "artist": "The Bluegrass Album Band",
     "chord_charts": [
       {
@@ -5167,6 +5213,8 @@
     "title": "Big Spike Hammer"
   },
   {
+    "album": "The Bluegrass Album, Volume 3: California Connection",
+    "album_track": 8,
     "artist": "The Bluegrass Album Band",
     "chord_charts": [
       {
@@ -5296,6 +5344,8 @@
     "title": "Please Search Your Heart"
   },
   {
+    "album": "The Bluegrass Album, Volume 3: California Connection",
+    "album_track": 9,
     "artist": "The Bluegrass Album Band",
     "chord_charts": [
       {
@@ -5475,6 +5525,8 @@
     "title": "Hey Lonesome"
   },
   {
+    "album": "The Bluegrass Album, Volume 3: California Connection",
+    "album_track": 10,
     "artist": "The Bluegrass Album Band",
     "chord_charts": [
       {
@@ -5594,6 +5646,8 @@
     "title": "I’m Waiting To Hear You Call Me Darlin’"
   },
   {
+    "album": "The Bluegrass Album, Volume 3: California Connection",
+    "album_track": 11,
     "artist": "The Bluegrass Album Band",
     "chord_charts": [
       {
@@ -5717,6 +5771,8 @@
     "title": "Wall Around Your Heart"
   },
   {
+    "album": "The Bluegrass Album, Volume 3: California Connection",
+    "album_track": 12,
     "artist": "The Bluegrass Album Band",
     "chord_charts": [
       {

@@ -22,7 +22,7 @@ The endpoint publishes the selected drafts in one commit. Already published IDs 
 
 ## Song payload
 
-Supply `id`, `title`, `key`, and `sections`. Each section has a `type` and a `lines` array. An empty array is allowed for a song with chords only. Other metadata includes `artist`, `songwriter`, `time_signature`, `notes`, `source_url`, and `chord_source_url`.
+Supply `id`, `title`, `key`, and `sections`. Each section has a `type` and a `lines` array. An empty array is allowed for a song with chords only. Other metadata includes `artist`, `album`, `album_track`, `songwriter`, `time_signature`, `notes`, `source_url`, and `chord_source_url`. Use a positive integer for `album_track`.
 
 Each measured chart has a `type` and a `measures` array. Each inner array is a row of Nashville measures. Use spaces for multiple chords in a measure and `%` for a repeat. Attach a chart to a specific lyric section by using the same `lyric_section_id` on both. A chorus placeholder is a chorus section with `"chorus_placeholder": true` and an empty `lines` array. Use `notes` on a chart for footnotes and `★` on marked measures. Supply a source reference when known and include lyrics only when authorized.
 

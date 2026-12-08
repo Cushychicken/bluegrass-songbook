@@ -40,7 +40,7 @@ export function renderSong(target, song, {keyValue = song.key, onKey, back = fal
         target.append(link);
     }
     target.append(element('h1', '', song.title));
-    const meta = element('div', 'meta', (song.artist ? song.artist + ' · ' : '') + 'Key ');
+    const meta = element('div', 'meta', [song.artist, song.album, 'Key '].filter(Boolean).join(' · '));
     if (onKey) {
         const key = element('select');
         key.setAttribute('aria-label', 'Performance key');

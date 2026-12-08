@@ -111,7 +111,7 @@ function dashboard() {
 function library() {
     if (!catalog) return;
     const query = $('library-search').value.toLowerCase().trim();
-    const songs = catalog.songs.filter(entry => [entry.title, entry.artist, entry.songwriter]
+    const songs = catalog.songs.filter(entry => [entry.title, entry.artist, entry.songwriter, entry.album]
         .join(' ').toLowerCase().includes(query)).sort((a, b) => a.title.localeCompare(b.title));
     const list = $('song-list');
     list.replaceChildren();
@@ -122,7 +122,7 @@ function library() {
         const item = element('button', '', entry.title);
         item.type = 'button';
         item.setAttribute('aria-current', record === current);
-        item.append(element('small', '', [entry.artist, entry.key, drafts[record] && 'Draft'].filter(Boolean).join(' · ')));
+        item.append(element('small', '', [entry.artist, entry.album, entry.key, drafts[record] && 'Draft'].filter(Boolean).join(' · ')));
         item.onclick = () => {
             if (!busy && current !== record) open(record);
         };
@@ -633,8 +633,14 @@ function useConversion(replace) {
 for (const key of [...keys, 'Unspecified']) $('performance-keys').append(element('option', '', key));
 for (const input of fields) {
     input.oninput = () => {
-        song[input.dataset.field] = input.value;
-        if (input.dataset.field === 'key') clearConversion();
+        const field = input.dataset.field;
+        if (field === 'album_track') {
+            if (input.value) song[field] = input.valueAsNumber;
+            else delete song[field];
+        } else {
+            song[field] = input.value;
+        }
+        if (field === 'key') clearConversion();
         modified();
     };
 }
@@ -819,6 +825,7 @@ function songChanged(draft) {
 
 function readyToSave(entry) {
     return entry.title.trim() && entry.key.trim() && entry.sections.every(section => section.type.trim()) &&
+        (entry.album_track === undefined || (Number.isSafeInteger(entry.album_track) && entry.album_track > 0)) &&
         (entry.chord_charts || []).every(chart => chart.type.trim() &&
             chart.measures.every(row => row.every(bar => bar.trim())));
 }

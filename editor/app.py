@@ -153,7 +153,8 @@ def create_app(config=None):
         published = set(snapshot["published_ids"])
         return jsonify(songs=[
             {"id": song["id"], "title": song["title"], "artist": song.get("artist", ""),
-             "key": song["key"], "published": song["id"] in published}
+             "key": song["key"], "published": song["id"] in published,
+             **{field: song[field] for field in ("album", "album_track") if field in song}}
             for song in snapshot["songs"]
         ])
 

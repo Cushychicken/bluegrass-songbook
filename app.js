@@ -78,13 +78,35 @@ function selected() {
 function library() {
     if (!songs) return;
     const query = $('search').value.toLowerCase().trim();
+    const albumPicker = $('album');
+    const albums = [...new Set(songs.map(song => song.album).filter(Boolean))]
+        .sort((a, b) => a.localeCompare(b));
+    const album = albums.includes(albumPicker.value) ? albumPicker.value : '';
+    const options = Array.from(albumPicker.options, option => option.value);
+    if (options.length !== albums.length + 1 || albums.some((name, i) => name !== options[i + 1])) {
+        albumPicker.replaceChildren(new Option('All songs', ''), ...albums.map(name => new Option(name, name)));
+        albumPicker.value = album;
+    }
+    albumPicker.disabled = albums.length === 0;
     const list = $('songs');
     list.replaceChildren();
-    const matches = songs.filter(song => [song.title, song.artist, song.songwriter].join(' ').toLowerCase().includes(query));
-    for (const song of matches.sort((a, b) => a.title.localeCompare(b.title))) {
+    const matches = songs.filter(song => (!album || song.album === album) &&
+        [song.title, song.artist, song.songwriter, song.album].join(' ').toLowerCase().includes(query));
+    matches.sort((a, b) => {
+        if (album) {
+            const aTrack = a.album_track ?? Infinity;
+            const bTrack = b.album_track ?? Infinity;
+            if (aTrack !== bTrack) return aTrack - bTrack;
+        }
+        return a.title.localeCompare(b.title);
+    });
+    for (const song of matches) {
         const link = element('a', '', song.title);
         link.href = '#' + encodeURIComponent(song.id);
-        link.append(element('small', '', [song.artist, 'Key ' + get('key:' + song.id, song.key),
+        const release = album ? (song.album_track ? 'Track ' + song.album_track : '') : song.album;
+        link.append(element('small', '', [
+            song.artist, release,
+            'Key ' + get('key:' + song.id, song.key),
             song.time_signature || 'Meter unspecified'].filter(Boolean).join(' · ')));
         list.append(link);
     }
@@ -173,6 +195,7 @@ async function check() {
 }
 
 $('search').oninput = library;
+$('album').onchange = library;
 $('smaller').onclick = () => font(-2);
 $('larger').onclick = () => font(2);
 $('apply-update').onclick = applyUpdate;
