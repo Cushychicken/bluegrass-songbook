@@ -1729,6 +1729,2689 @@
     "title": "The Humble Shepherd"
   },
   {
+    "artist": "Steve Earle",
+    "chord_charts": [
+      {
+        "label": "Lyrics",
+        "measures": [
+          [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "5",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "5",
+            "1"
+          ],
+          [
+            "4",
+            "4",
+            "4",
+            "4"
+          ],
+          [
+            "1",
+            "1",
+            "5",
+            "1"
+          ]
+        ],
+        "notes": "Repeat the opening eight bars for the sung verse. Arrangement cues in source order: Fiddle Kick → Mandolin break → Banjo Break → Mandolin Break → Instr Outro - Banjo / Fiddle / Mandolin.",
+        "type": "verse"
+      },
+      {
+        "label": "Break",
+        "measures": [
+          [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "5",
+            "1"
+          ],
+          [
+            "4",
+            "4",
+            "4",
+            "4"
+          ],
+          [
+            "1",
+            "1",
+            "5",
+            "1"
+          ]
+        ],
+        "notes": "The chart specifies no repeats during breaks.",
+        "type": "instrumental"
+      },
+      {
+        "label": "Instrumental outro",
+        "measures": [
+          [
+            "4",
+            "4",
+            "4",
+            "4"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "4",
+            "4",
+            "4",
+            "4"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "5",
+            "5",
+            "5",
+            "5"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "1"
+          ]
+        ],
+        "notes": "Repeat the opening eight bars of the outro.",
+        "type": "outro"
+      }
+    ],
+    "chord_source_url": "https://www.chordsheet.com/song/131357",
+    "id": "texas-eagle",
+    "key": "E",
+    "notes": "Album: The Mountain. Lyrics and arrangement source: The Mountain - Steve Earle - Arr_Lyrics_Chords.pdf, PDF pages 2. Chart source: compilation-the-mountain-steve-earle-ALL1-toc.pdf, PDF page 2. Arrangement cues in source order: Fiddle Kick → Mandolin break → Banjo Break → Mandolin Break → Instr Outro - Banjo / Fiddle / Mandolin.",
+    "sections": [
+      {
+        "label": "Fiddle Kick",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "My grandaddy was a railroad man"
+          },
+          {
+            "lyrics": "When I was young he took me by the hand"
+          },
+          {
+            "lyrics": "Dragged me to the station at the break of dawn"
+          },
+          {
+            "lyrics": "Said \"Boy, I got to show you somethin' 'fore it's gone\""
+          },
+          {
+            "lyrics": "She was blue and silver, she was right on time"
+          },
+          {
+            "lyrics": "We rode that Texas Eagle on the MoPac line"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "Mandolin break",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "We had some sandwiches that Grandma packed"
+          },
+          {
+            "lyrics": "We rode to Palestine and hitchhiked back"
+          },
+          {
+            "lyrics": "Home in time for supper with a tale to tell"
+          },
+          {
+            "lyrics": "That night I dreamed I heard that lonesome whistle wail"
+          },
+          {
+            "lyrics": "When I got old enough to take the train alone"
+          },
+          {
+            "lyrics": "I'd ride the Texas Eagle up to San Antone"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "Banjo Break",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Nowadays they don't make no trains"
+          },
+          {
+            "lyrics": "Just the piggyback freighters and them Amtrak things"
+          },
+          {
+            "lyrics": "They shut the Eagle down awhile ago"
+          },
+          {
+            "lyrics": "Sold it to the railroad down in Mexico"
+          },
+          {
+            "lyrics": "But every now and then, that whistle's on my mind"
+          },
+          {
+            "lyrics": "I ride the Texas Eagle across the borderline"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "Mandolin Break",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "label": "Instr Outro - Banjo / Fiddle / Mandolin",
+        "lines": [],
+        "type": "instrumental"
+      }
+    ],
+    "title": "Texas Eagle"
+  },
+  {
+    "artist": "Steve Earle",
+    "chord_charts": [
+      {
+        "label": "Vocal form",
+        "measures": [
+          [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "4",
+            "4",
+            "4"
+          ],
+          [
+            "5",
+            "5",
+            "1",
+            "1"
+          ]
+        ],
+        "notes": "The vocal form has three bars of IV. Arrangement cues in source order: fiddle kick → banjo break → Mandolin break.",
+        "type": "verse"
+      },
+      {
+        "label": "12-bar break",
+        "measures": [
+          [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "4",
+            "4"
+          ],
+          [
+            "5",
+            "5",
+            "1",
+            "1"
+          ]
+        ],
+        "notes": "Use two bars of IV for breaks to square the form to 12 bars, per the source.",
+        "type": "instrumental"
+      }
+    ],
+    "chord_source_url": "https://www.chordsheet.com/song/131358",
+    "id": "yours-forever-and-blue",
+    "key": "A",
+    "notes": "Album: The Mountain. Lyrics and arrangement source: The Mountain - Steve Earle - Arr_Lyrics_Chords.pdf, PDF pages 3. Chart source: compilation-the-mountain-steve-earle-ALL1-toc.pdf, PDF page 3. Arrangement cues in source order: fiddle kick → banjo break → Mandolin break.",
+    "sections": [
+      {
+        "label": "fiddle kick",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Since you left me, baby, I've been true to you"
+          },
+          {
+            "lyrics": "I don't run around every gal in town the way I used to do"
+          },
+          {
+            "lyrics": "Startin' over new, yours forever blue"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I wrote you a letter and every word was true"
+          },
+          {
+            "lyrics": "I apologized for all my lies and the way I treated you"
+          },
+          {
+            "lyrics": "Signed it \"lonely fool,\" yours forever blue"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "banjo break",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Lately I've been hurtin' deep inside of me"
+          },
+          {
+            "lyrics": "My poor heart's broke and every ragged stroke brings back your memory"
+          },
+          {
+            "lyrics": "Keeps me wantin' you, yours forever blue"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I don't need no doctor to tell me what to do"
+          },
+          {
+            "lyrics": "Aout this spell of yours 'cause there ain't no cure"
+          },
+          {
+            "lyrics": "Even if I wanted to, can't get over you, yours forever blue"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "Mandolin break",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "If you ever want me, you know what to do"
+          },
+          {
+            "lyrics": "Just call my name 'cause I ain't ashamed to crawl on home to you"
+          },
+          {
+            "lyrics": "If you want me to, yours forever blue"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I'm gonna buy myself a guitar, any kind will do"
+          },
+          {
+            "lyrics": "The only song I know, play it soft and low"
+          },
+          {
+            "lyrics": "While I moan the blues for you the whole night through"
+          },
+          {
+            "lyrics": "Yours forever blue"
+          }
+        ],
+        "type": "verse"
+      }
+    ],
+    "title": "Yours Forever and Blue"
+  },
+  {
+    "artist": "Steve Earle",
+    "chord_charts": [
+      {
+        "label": "Verse",
+        "measures": [
+          [
+            "1",
+            "1",
+            "1",
+            "4"
+          ],
+          [
+            "4",
+            "1",
+            "6m",
+            "5"
+          ],
+          [
+            "5"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "4"
+          ],
+          [
+            "4",
+            "1",
+            "5",
+            "1"
+          ],
+          [
+            "1"
+          ]
+        ],
+        "notes": "Repeat the opening six bars. Ending 1 is Em – D – D. Ending 2 is D – G – G. Arrangement cues in source order: acapella chorus → banjo kick - second half of verse → fiddle break - whole verse → mandolin break - whole verse → stop - banjo roll/pickup into Chorus → Banjo Break - whole verse → Fiddle / Banjo solo outro on Verse → Fiddle / Banjo w/ rhythm on Verse.",
+        "type": "verse"
+      },
+      {
+        "label": "Chorus",
+        "measures": [
+          [
+            "1",
+            "1",
+            "1",
+            "4"
+          ],
+          [
+            "4",
+            "1",
+            "6m",
+            "5"
+          ],
+          [
+            "5",
+            "1",
+            "4",
+            "1 5"
+          ],
+          [
+            "1"
+          ]
+        ],
+        "type": "chorus"
+      }
+    ],
+    "chord_source_url": "https://www.chordsheet.com/song/131246",
+    "id": "carrie-brown",
+    "key": "G",
+    "notes": "Album: The Mountain. Lyrics and arrangement source: The Mountain - Steve Earle - Arr_Lyrics_Chords.pdf, PDF pages 4, 5. Chart source: compilation-the-mountain-steve-earle-ALL1-toc.pdf, PDF page 4. Arrangement cues in source order: acapella chorus → banjo kick - second half of verse → fiddle break - whole verse → mandolin break - whole verse → stop - banjo roll/pickup into Chorus → Banjo Break - whole verse → Fiddle / Banjo solo outro on Verse → Fiddle / Banjo w/ rhythm on Verse.",
+    "sections": [
+      {
+        "label": "acapella chorus",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "chorus_placeholder": true,
+        "label": "A cappella opening",
+        "lines": [],
+        "type": "chorus"
+      },
+      {
+        "label": "banjo kick - second half of verse",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "The first time I saw Carrie Brown"
+          },
+          {
+            "lyrics": "She was so young and fair"
+          },
+          {
+            "lyrics": "A voice like spring rain fallin' down"
+          },
+          {
+            "lyrics": "and sunlight in her hair"
+          },
+          {
+            "lyrics": "I'd never seen her face before"
+          },
+          {
+            "lyrics": "so I asked all around"
+          },
+          {
+            "lyrics": "Her daddy owns a grocery store"
+          },
+          {
+            "lyrics": "and she lives in Bristol town"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Carrie darlin' Carrie"
+          },
+          {
+            "lyrics": "Carrie Brown I cry"
+          },
+          {
+            "lyrics": "If I can't marry Carrie Brown,"
+          },
+          {
+            "lyrics": "believe I'd rather die"
+          },
+          {
+            "lyrics": "Believe I’d rather die, boys"
+          },
+          {
+            "lyrics": "Believe I’d rather die"
+          }
+        ],
+        "type": "chorus"
+      },
+      {
+        "label": "fiddle break - whole verse",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I laid my last ten dollars down"
+          },
+          {
+            "lyrics": "Though I didn't need a thing"
+          },
+          {
+            "lyrics": "Just to touch sweet Carrie Brown"
+          },
+          {
+            "lyrics": "When she handed me my change"
+          },
+          {
+            "lyrics": "I hung around 'til closin' time"
+          },
+          {
+            "lyrics": "I scarce believed my eyes"
+          },
+          {
+            "lyrics": "My darlin' walkin' arm in arm"
+          },
+          {
+            "lyrics": "With a boy named Billy Wise"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "mandolin break - whole verse",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I walked around in Bristol town"
+          },
+          {
+            "lyrics": "a bitter broken man"
+          },
+          {
+            "lyrics": "A heart that pined for Carrie Brown"
+          },
+          {
+            "lyrics": "and a pistol in my hand"
+          },
+          {
+            "lyrics": "We met again on State Street"
+          },
+          {
+            "lyrics": "poor Billy Wise and me"
+          },
+          {
+            "lyrics": "I shot him in Virginia"
+          },
+          {
+            "lyrics": "and he died in Tennessee"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "stop - banjo roll/pickup into Chorus",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "label": "Banjo Break - whole verse",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Now I'm down in the Bristol jail"
+          },
+          {
+            "lyrics": "and all I do is cry"
+          },
+          {
+            "lyrics": "Cause the jury found me guilty"
+          },
+          {
+            "lyrics": "and the judge says I must die"
+          },
+          {
+            "lyrics": "I'm just a poor young mountain boy"
+          },
+          {
+            "lyrics": "Ain't never been to town"
+          },
+          {
+            "lyrics": "And I've come to ruination for the love of Carrie Brown"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "Fiddle / Banjo solo outro on Verse",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "label": "Fiddle / Banjo w/ rhythm on Verse",
+        "lines": [],
+        "type": "instrumental"
+      }
+    ],
+    "title": "Carrie Brown"
+  },
+  {
+    "artist": "Steve Earle",
+    "chord_charts": [
+      {
+        "label": "Verse",
+        "measures": [
+          [
+            "1",
+            "1⁷",
+            "4",
+            "4"
+          ],
+          [
+            "1",
+            "1",
+            "5",
+            "5"
+          ],
+          [
+            "1",
+            "1⁷",
+            "4",
+            "4"
+          ],
+          [
+            "1",
+            "5",
+            "1",
+            "1"
+          ]
+        ],
+        "notes": "Repeat the opening five bars. Ending 1 is B – F♯ – F♯. Ending 2 is F♯ – B – B. Arrangement cues in source order: twin fiddle kick → Mandolin break - second half → Dobro break - chorus → Twin fiddle break - second half.",
+        "type": "verse"
+      },
+      {
+        "label": "Chorus",
+        "measures": [
+          [
+            "5",
+            "5",
+            "2",
+            "5"
+          ],
+          [
+            "5",
+            "5",
+            "2",
+            "5 5⁷"
+          ]
+        ],
+        "type": "chorus"
+      }
+    ],
+    "chord_source_url": "https://www.chordsheet.com/song/131360",
+    "id": "im-still-in-love-with-you",
+    "key": "B",
+    "notes": "Album: The Mountain. Lyrics and arrangement source: The Mountain - Steve Earle - Arr_Lyrics_Chords.pdf, PDF pages 6. Chart source: compilation-the-mountain-steve-earle-ALL1-toc.pdf, PDF page 5. Arrangement cues in source order: twin fiddle kick → Mandolin break - second half → Dobro break - chorus → Twin fiddle break - second half.",
+    "sections": [
+      {
+        "label": "twin fiddle kick",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I didn't know you'd be in this place tonight"
+          },
+          {
+            "lyrics": "Then again, I thought you might"
+          },
+          {
+            "lyrics": "Now I don't know what to do"
+          },
+          {
+            "lyrics": "Does it show when my poor heart skips a beat?"
+          },
+          {
+            "lyrics": "Each and every time we meet"
+          },
+          {
+            "lyrics": "'Cause I'm still in love with you"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "There you are right across the room from me"
+          },
+          {
+            "lyrics": "Just the way I knew you'd be"
+          },
+          {
+            "lyrics": "Lookin' lonesome wild and blue"
+          },
+          {
+            "lyrics": "I'm alright so far, just as long as you don't speak"
+          },
+          {
+            "lyrics": "That's what makes my knees go weak"
+          },
+          {
+            "lyrics": "'Cause I'm still in love with you"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I've done everything I know to get you off my mind"
+          },
+          {
+            "lyrics": "But sometimes I can't help, but hope"
+          },
+          {
+            "lyrics": "That you won't walk away this time"
+          }
+        ],
+        "type": "chorus"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Then I wouldn't have to watch you go"
+          },
+          {
+            "lyrics": "I wouldn't have to miss you so"
+          },
+          {
+            "lyrics": "'Cause I'm still in love with you"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "Mandolin break - second half",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "label": "Dobro break - chorus",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "label": "Twin fiddle break - second half",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "If I knew what I know now, I'd never let you leave"
+          },
+          {
+            "lyrics": "I'd make it up to you somehow"
+          },
+          {
+            "lyrics": "And darlin', you'd come back to me"
+          }
+        ],
+        "type": "chorus"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Then I wouldn't have to watch you go"
+          },
+          {
+            "lyrics": "Wouldn't have to miss you so"
+          },
+          {
+            "lyrics": "'Cause I'm still in love with you"
+          }
+        ],
+        "type": "verse"
+      }
+    ],
+    "title": "I'm Still In Love With You"
+  },
+  {
+    "artist": "Steve Earle",
+    "chord_charts": [
+      {
+        "label": "Chorus · first chart",
+        "measures": [
+          [
+            "1",
+            "1",
+            "1",
+            "1⁷"
+          ],
+          [
+            "4",
+            "4",
+            "1",
+            "1"
+          ],
+          [
+            "5",
+            "5",
+            "1",
+            "1"
+          ]
+        ],
+        "notes": "Arrangement cues in source order: Mandolin kick → Fiddle break → banjo break.",
+        "type": "chorus"
+      },
+      {
+        "label": "Chorus · diamond-marked chart",
+        "measures": [
+          [
+            "1★",
+            "1★",
+            "1★",
+            "1★"
+          ],
+          [
+            "4",
+            "4",
+            "1",
+            "1"
+          ],
+          [
+            "5",
+            "5",
+            "1",
+            "1"
+          ]
+        ],
+        "notes": "Stars represent the diamonds printed over the first four bars.",
+        "type": "chorus"
+      }
+    ],
+    "chord_source_url": "https://www.chordsheet.com/song/131361",
+    "id": "the-graveyard-shift",
+    "key": "G",
+    "notes": "Album: The Mountain. Lyrics and arrangement source: The Mountain - Steve Earle - Arr_Lyrics_Chords.pdf, PDF pages 7. Chart source: compilation-the-mountain-steve-earle-ALL1-toc.pdf, PDF page 6. Arrangement cues in source order: Mandolin kick → Fiddle break → banjo break.",
+    "sections": [
+      {
+        "label": "Mandolin kick",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Work the graveyard shift, stay up all night long"
+          },
+          {
+            "lyrics": "Work the graveyard shift, stay up all night long"
+          },
+          {
+            "lyrics": "Wake up someday, find your good gal gone"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Said if you don't treat your baby right"
+          },
+          {
+            "lyrics": "Said if you don't treat your baby right"
+          },
+          {
+            "lyrics": "She'll come see me, some lonely night"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "When the sun goes down and the moon is gone"
+          },
+          {
+            "lyrics": "That's when I come around, don't you think I won't"
+          },
+          {
+            "lyrics": "On the graveyard shift, stay up all night long"
+          },
+          {
+            "lyrics": "Wake up someday and find your good gal gone"
+          }
+        ],
+        "type": "chorus"
+      },
+      {
+        "label": "Fiddle break",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I drive a Cadillac, it rides just like a dream"
+          },
+          {
+            "lyrics": "Drive a Cadillac, it rides just like a dream"
+          },
+          {
+            "lyrics": "All the pretty gals, they want to ride with me"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "'Cause I got what all the women want"
+          },
+          {
+            "lyrics": "Said I got what all the women want"
+          },
+          {
+            "lyrics": "I never say I do when I really don't"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "banjo break",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "When the sun goes down and the moon is gone"
+          },
+          {
+            "lyrics": "That's when I come around, don't you think I won't"
+          },
+          {
+            "lyrics": "On the graveyard shift, stay up all night long"
+          },
+          {
+            "lyrics": "Wake up someday and find your good gal gone"
+          }
+        ],
+        "type": "chorus"
+      }
+    ],
+    "title": "The Graveyard Shift"
+  },
+  {
+    "artist": "Steve Earle",
+    "chord_charts": [
+      {
+        "label": "Vocal chart",
+        "measures": [
+          [
+            "1",
+            "1",
+            "4",
+            "1",
+            "1 ♭7/6"
+          ],
+          [
+            "1",
+            "1",
+            "1 5",
+            "1 ♭7/6"
+          ],
+          [
+            "1",
+            "1",
+            "4",
+            "1",
+            "1 ♭7/6"
+          ],
+          [
+            "1",
+            "1",
+            "1 5",
+            "1",
+            "1 ♭7/6"
+          ]
+        ],
+        "notes": "C/B denotes a quick quarter-note walkdown. In Nashville numbers that figure is ♭7/6. Arrangement cues in source order: fiddle kick → twin fiddlin → twin fiddlin.",
+        "type": "verse"
+      }
+    ],
+    "chord_source_url": "https://www.chordsheet.com/song/131362",
+    "id": "harlan-man",
+    "key": "D",
+    "notes": "Album: The Mountain. Lyrics and arrangement source: The Mountain - Steve Earle - Arr_Lyrics_Chords.pdf, PDF pages 8. Chart source: compilation-the-mountain-steve-earle-ALL1-toc.pdf, PDF page 7. Arrangement cues in source order: fiddle kick → twin fiddlin → twin fiddlin.",
+    "sections": [
+      {
+        "label": "fiddle kick",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I'm a Harlan man"
+          },
+          {
+            "lyrics": "I went down in the mine when I was barely grown"
+          },
+          {
+            "lyrics": "It was easy then"
+          },
+          {
+            "lyrics": "‘Cause I didn't know what I know now"
+          },
+          {
+            "lyrics": "But I'm a family man"
+          },
+          {
+            "lyrics": "And it's the only life that I've ever known"
+          },
+          {
+            "lyrics": "But I'm a Harlan man"
+          },
+          {
+            "lyrics": "Just as long as my luck and lungs hold out"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "twin fiddlin",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I'm a mountain man"
+          },
+          {
+            "lyrics": "Born in East Kentucky and here I'll stay"
+          },
+          {
+            "lyrics": "And if it's the good Lord's plan"
+          },
+          {
+            "lyrics": "I'll wake up in the mornin'"
+          },
+          {
+            "lyrics": "And find I'm lookin' at the end of another long week"
+          },
+          {
+            "lyrics": "And I can draw my pay"
+          },
+          {
+            "lyrics": "‘Cause I'm a Harlan man"
+          },
+          {
+            "lyrics": "And you never catch me whinin', I ain't that kind"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "twin fiddlin",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I'm a union man"
+          },
+          {
+            "lyrics": "Just like my daddy and all my kin"
+          },
+          {
+            "lyrics": "I took a union stand"
+          },
+          {
+            "lyrics": "No matter what the company said"
+          },
+          {
+            "lyrics": "I got me two good hands"
+          },
+          {
+            "lyrics": "Just as long as I'm able, I won't give in"
+          },
+          {
+            "lyrics": "‘Cause I'm a Harlan man"
+          },
+          {
+            "lyrics": "Be a coal mining mother till the day I'm dead"
+          }
+        ],
+        "type": "verse"
+      }
+    ],
+    "title": "Harlan Man"
+  },
+  {
+    "artist": "Steve Earle",
+    "chord_charts": [
+      {
+        "label": "Verse",
+        "measures": [
+          [
+            "1",
+            "1",
+            "1",
+            "6m"
+          ],
+          [
+            "6m",
+            "6m",
+            "6m",
+            "1"
+          ],
+          [
+            "2m",
+            "4",
+            "6m",
+            "6m"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "6m"
+          ],
+          [
+            "6m",
+            "6m",
+            "6m",
+            "1"
+          ],
+          [
+            "2m",
+            "4",
+            "6m",
+            "6m"
+          ]
+        ],
+        "notes": "The source marks the 12-bar verse to repeat. Arrangement cues in source order: mandolin kick → fiddle break - first half of chorus → dobro break - second half of chorus.",
+        "type": "verse"
+      },
+      {
+        "label": "Pre-chorus",
+        "measures": [
+          [
+            "5",
+            "5"
+          ]
+        ],
+        "type": "pre-chorus"
+      },
+      {
+        "label": "Chorus",
+        "measures": [
+          [
+            "1",
+            "1",
+            "1",
+            "6m"
+          ],
+          [
+            "6m",
+            "1",
+            "2m",
+            "4"
+          ],
+          [
+            "5",
+            "5"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "6m"
+          ],
+          [
+            "6m",
+            "1",
+            "2m",
+            "4"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ],
+        "notes": "Repeat the opening eight bars. Ending 1 is A – A. Ending 2 is D – D.",
+        "type": "chorus"
+      }
+    ],
+    "chord_source_url": "https://www.chordsheet.com/song/131365",
+    "id": "the-mountain",
+    "key": "D",
+    "notes": "Album: The Mountain. Lyrics and arrangement source: The Mountain - Steve Earle - Arr_Lyrics_Chords.pdf, PDF pages 9. Chart source: compilation-the-mountain-steve-earle-ALL1-toc.pdf, PDF page 8. Arrangement cues in source order: mandolin kick → fiddle break - first half of chorus → dobro break - second half of chorus.",
+    "sections": [
+      {
+        "label": "mandolin kick",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I was born on this mountain a long time ago"
+          },
+          {
+            "lyrics": "Before they knocked down the timber and strip-mined the coal"
+          },
+          {
+            "lyrics": "When you rose in the mornin' before it was light"
+          },
+          {
+            "lyrics": "To go down in that dark hole and come back up at night"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I was born on this mountain, this mountain's my home"
+          },
+          {
+            "lyrics": "She holds me and keeps me from worry and woe"
+          },
+          {
+            "lyrics": "Well, they took everything that she gave, now they're gone"
+          },
+          {
+            "lyrics": "But I'll die on this mountain, this mountain's my home"
+          }
+        ],
+        "type": "chorus"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I was young on this mountain but now I am old"
+          },
+          {
+            "lyrics": "And I knew every holler, every cool swimmin' hole"
+          },
+          {
+            "lyrics": "‘Til one night I lay down and woke up to find"
+          },
+          {
+            "lyrics": "That my childhood was over and I went down in the mine"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "fiddle break - first half of chorus",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "label": "dobro break - second half of chorus",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "There's a hole in this mountain and it's dark and it's deep"
+          },
+          {
+            "lyrics": "And God only knows all the secrets it keeps"
+          },
+          {
+            "lyrics": "There's a chill in the air only miners can feel"
+          },
+          {
+            "lyrics": "There're ghosts in the tunnels that the company sealed"
+          }
+        ],
+        "type": "verse"
+      }
+    ],
+    "title": "The Mountain"
+  },
+  {
+    "artist": "Steve Earle",
+    "chord_charts": [
+      {
+        "label": "Vocal chart",
+        "measures": [
+          [
+            "5",
+            "5",
+            "1",
+            "1"
+          ],
+          [
+            "5",
+            "5",
+            "1",
+            "1"
+          ],
+          [
+            "4",
+            "1",
+            "5",
+            "1"
+          ],
+          [
+            "5",
+            "5",
+            "1 4",
+            "1"
+          ]
+        ],
+        "type": "verse"
+      }
+    ],
+    "chord_source_url": "https://www.chordsheet.com/song/131366",
+    "id": "outlaws-honeymoon",
+    "key": "F",
+    "notes": "Album: The Mountain. Lyrics and arrangement source: The Mountain - Steve Earle - Arr_Lyrics_Chords.pdf, PDF pages 10. Chart source: compilation-the-mountain-steve-earle-ALL1-toc.pdf, PDF page 9.",
+    "sections": [
+      {
+        "lines": [
+          {
+            "lyrics": "Come on, pretty baby, won't you take me by the hand?"
+          },
+          {
+            "lyrics": "I thought maybe that I could be your man"
+          },
+          {
+            "lyrics": "And for awhile, we could go in style"
+          },
+          {
+            "lyrics": "Come on, we're goin' on an outlaw's honeymoon"
+          },
+          {
+            "lyrics": "Come on"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I gotta keep movin' 'cause, baby, I'm a travelin' man"
+          },
+          {
+            "lyrics": "And there ain't a lotta women out there that understand"
+          },
+          {
+            "lyrics": "But if you do, I'll be good to you"
+          },
+          {
+            "lyrics": "Come on, we're goin' on an outlaw's honeymoon"
+          },
+          {
+            "lyrics": "Come on"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I'm goin' up the country, honey, don't you wanna go?"
+          },
+          {
+            "lyrics": "I got a little money, all you gotta do is let me know"
+          },
+          {
+            "lyrics": "I know a place we could disappear without a trace"
+          },
+          {
+            "lyrics": "Come on, we're goin' on an outlaw's honeymoon"
+          },
+          {
+            "lyrics": "Come on"
+          }
+        ],
+        "type": "verse"
+      }
+    ],
+    "title": "Outlaw’s Honeymoon"
+  },
+  {
+    "artist": "Steve Earle",
+    "chord_charts": [
+      {
+        "label": "A part",
+        "measures": [
+          [
+            "1",
+            "1",
+            "5",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "5",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "4",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "5",
+            "1"
+          ]
+        ],
+        "notes": "Arrangement cues in source order: mandolin kick → banjo break → twin fiddle break → mandoiln + fiddle break.",
+        "type": "instrumental"
+      },
+      {
+        "label": "B part",
+        "measures": [
+          [
+            "4",
+            "4",
+            "♭7",
+            "4"
+          ],
+          [
+            "4 ♭7",
+            "4 1",
+            "1",
+            "1"
+          ],
+          [
+            "5 1",
+            "1"
+          ]
+        ],
+        "notes": "The chart points to the album recording for the G–C / G–D timing and hits.",
+        "type": "instrumental"
+      }
+    ],
+    "chord_source_url": "https://www.chordsheet.com/song/149730",
+    "id": "connemara-breakdown",
+    "key": "D",
+    "notes": "Album: The Mountain. Lyrics and arrangement source: The Mountain - Steve Earle - Arr_Lyrics_Chords.pdf, PDF pages 11. Chart source: compilation-the-mountain-steve-earle-ALL1-toc.pdf, PDF page 10. Arrangement cues in source order: mandolin kick → banjo break → twin fiddle break → mandoiln + fiddle break.",
+    "sections": [],
+    "title": "Connemara Breakdown"
+  },
+  {
+    "artist": "Steve Earle",
+    "chord_charts": [
+      {
+        "label": "Intro / instrumental",
+        "measures": [
+          [
+            "1",
+            "♭7 4",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "♭7 4",
+            "5",
+            "5"
+          ],
+          [
+            "1",
+            "♭7 4",
+            "1",
+            "4"
+          ],
+          [
+            "1",
+            "5",
+            "1",
+            "1"
+          ]
+        ],
+        "notes": "Arrangement cues in source order: dobro kick → banjo break - first half → fiddle break - second half → mandolin break - first half → dobro break - second half → dobro outro.",
+        "type": "instrumental"
+      },
+      {
+        "label": "Verse",
+        "measures": [
+          [
+            "1",
+            "♭7",
+            "4",
+            "1"
+          ],
+          [
+            "1",
+            "♭7",
+            "5",
+            "5"
+          ],
+          [
+            "1",
+            "♭7",
+            "4",
+            "1"
+          ],
+          [
+            "1",
+            "5",
+            "1",
+            "1"
+          ]
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "Chorus",
+        "measures": [
+          [
+            "4",
+            "4",
+            "4",
+            "5"
+          ],
+          [
+            "5",
+            "1",
+            "♭7",
+            "4"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ],
+        "type": "chorus"
+      }
+    ],
+    "chord_source_url": "https://www.chordsheet.com/song/133062",
+    "id": "leroys-dustbowl-blues",
+    "key": "G",
+    "notes": "Album: The Mountain. Lyrics and arrangement source: The Mountain - Steve Earle - Arr_Lyrics_Chords.pdf, PDF pages 12. Chart source: compilation-the-mountain-steve-earle-ALL1-toc.pdf, PDF page 11. Arrangement cues in source order: dobro kick → banjo break - first half → fiddle break - second half → mandolin break - first half → dobro break - second half → dobro outro.",
+    "sections": [
+      {
+        "label": "dobro kick",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Leroy was a farmer and an honest man"
+          },
+          {
+            "lyrics": "Would have lived in Oklahoma all his days"
+          },
+          {
+            "lyrics": "He just wanted left alone to work a piece of land"
+          },
+          {
+            "lyrics": "But a hard wind come and blew his dreams away"
+          },
+          {
+            "lyrics": "So he headed for the West Coast, thought he could not lose"
+          },
+          {
+            "lyrics": "Rollin' down the highway with the dustbowl blues"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "banjo break - first half",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "label": "fiddle break - second half",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "It's a thousand miles from broken Bow to Bakersfield"
+          },
+          {
+            "lyrics": "And the highway's paved with heartaches all the way"
+          },
+          {
+            "lyrics": "Leroy drove on, lookin' for a better deal"
+          },
+          {
+            "lyrics": "A place a man could settle down and stay"
+          },
+          {
+            "lyrics": "But the police at the state line beat him black and blue"
+          },
+          {
+            "lyrics": "Left him lying by the roadside with the dustbowl blues"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "mandolin break - first half",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "label": "dobro break - second half",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "They say California is a paradise"
+          },
+          {
+            "lyrics": "Hollywood turns nighttime into day"
+          },
+          {
+            "lyrics": "But up along the San Joaquin"
+          },
+          {
+            "lyrics": "Those city lights might as well be a million miles away"
+          },
+          {
+            "lyrics": "When your kids are cold and hungry wearin' worn-out shoes"
+          },
+          {
+            "lyrics": "Standin' in the gutter with the dustbowl blues"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "dobro outro",
+        "lines": [],
+        "type": "instrumental"
+      }
+    ],
+    "title": "Leroy’s Dustbowl Blues"
+  },
+  {
+    "artist": "Steve Earle",
+    "chord_charts": [
+      {
+        "label": "Vocal chart",
+        "measures": [
+          [
+            "1",
+            "1",
+            "1",
+            "4"
+          ],
+          [
+            "4",
+            "1",
+            "1",
+            "6m"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "4"
+          ],
+          [
+            "4",
+            "1",
+            "1",
+            "6m"
+          ],
+          [
+            "5",
+            "5",
+            "4",
+            "5"
+          ],
+          [
+            "1 2m",
+            "3 4",
+            "5",
+            "1"
+          ]
+        ],
+        "notes": "Repeat the opening eight bars before continuing to the final eight.",
+        "type": "verse"
+      }
+    ],
+    "chord_source_url": "https://www.chordsheet.com/song/131369",
+    "id": "dixieland",
+    "key": "D",
+    "notes": "Album: The Mountain. Lyrics and arrangement source: The Mountain - Steve Earle - Arr_Lyrics_Chords.pdf, PDF pages 13. Chart source: compilation-the-mountain-steve-earle-ALL1-toc.pdf, PDF page 12.",
+    "sections": [
+      {
+        "lines": [
+          {
+            "lyrics": "I am Kilrain, and I'm a fightin' man"
+          },
+          {
+            "lyrics": "And I come from County Clare"
+          },
+          {
+            "lyrics": "And the Brits would hang me for a Fenian"
+          },
+          {
+            "lyrics": "So I took my leave of there"
+          },
+          {
+            "lyrics": "And I crossed the ocean in the Arrianne"
+          },
+          {
+            "lyrics": "The vilest tub afloat"
+          },
+          {
+            "lyrics": "And the captain's brother was a railroad man"
+          },
+          {
+            "lyrics": "And he met us at the boat"
+          },
+          {
+            "lyrics": "So I joined up with the 20th Maine"
+          },
+          {
+            "lyrics": "Like I said, my friend, I'm a fighting man"
+          },
+          {
+            "lyrics": "Marchin' south in the pouring rain"
+          },
+          {
+            "lyrics": "We're all goin' down to Dixieland"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I am Kilrain of the 20th Maine"
+          },
+          {
+            "lyrics": "And we fight for Chamberlain"
+          },
+          {
+            "lyrics": "'Cause he stood right with us"
+          },
+          {
+            "lyrics": "When the Johnnies came like a banshee on the wind"
+          },
+          {
+            "lyrics": "When the smoke cleared out of Gettysburg"
+          },
+          {
+            "lyrics": "Many a mother wept"
+          },
+          {
+            "lyrics": "For many a good boy died there, sure"
+          },
+          {
+            "lyrics": "And the air smelled just like death"
+          },
+          {
+            "lyrics": "I am Kilrain of the 20th Maine"
+          },
+          {
+            "lyrics": "And I'd march to hell and back again"
+          },
+          {
+            "lyrics": "For Colonel Joshua Chamberlain"
+          },
+          {
+            "lyrics": "We're all goin' down to Dixieland"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I am the Kilrain of the 20th Maine"
+          },
+          {
+            "lyrics": "And I damn all gentlemen"
+          },
+          {
+            "lyrics": "Whose only worth is their father's name"
+          },
+          {
+            "lyrics": "And the sweat of a workin' man"
+          },
+          {
+            "lyrics": "Well, we come from the farms and the city streets"
+          },
+          {
+            "lyrics": "A hundred foreign lands"
+          },
+          {
+            "lyrics": "And we spilled our blood in the battle's heat"
+          },
+          {
+            "lyrics": "Now we're all Americans"
+          },
+          {
+            "lyrics": "I am the Kilrain of the 20th Maine"
+          },
+          {
+            "lyrics": "And did I tell you, friend, I'm a fightin' man"
+          },
+          {
+            "lyrics": "And I'll not be back this way again"
+          },
+          {
+            "lyrics": "'Cause we're all goin' down to Dixieland"
+          }
+        ],
+        "type": "verse"
+      }
+    ],
+    "title": "Dixieland"
+  },
+  {
+    "artist": "Steve Earle",
+    "chord_charts": [
+      {
+        "label": "A part",
+        "measures": [
+          [
+            "1",
+            "1",
+            "5",
+            "5"
+          ],
+          [
+            "1",
+            "1",
+            "5",
+            "5 1"
+          ]
+        ],
+        "notes": "Form per chart: mandolin AAB, twin fiddle AAB, mandolin bridge, mandolin/fiddle AAB.",
+        "type": "instrumental"
+      },
+      {
+        "label": "B part",
+        "measures": [
+          [
+            "1",
+            "4",
+            "1",
+            "5"
+          ],
+          [
+            "1",
+            "1",
+            "5",
+            "5 1"
+          ]
+        ],
+        "type": "instrumental"
+      },
+      {
+        "label": "Bridge",
+        "measures": [
+          [
+            "5",
+            "5",
+            "2",
+            "5"
+          ],
+          [
+            "5",
+            "5",
+            "2",
+            "5 5⁷"
+          ]
+        ],
+        "notes": "Bridge centers on D. The numbers use G, the inferred overall tonic.",
+        "type": "bridge"
+      }
+    ],
+    "chord_source_url": "https://www.chordsheet.com/song/149732",
+    "id": "paddy-on-the-beat",
+    "key": "G",
+    "notes": "Album: The Mountain. Lyrics and arrangement source: The Mountain - Steve Earle - Arr_Lyrics_Chords.pdf, PDF pages 14. Chart source: compilation-the-mountain-steve-earle-ALL1-toc.pdf, PDF page 13. G is inferred from the A and B parts. The bridge centers on D.",
+    "sections": [],
+    "title": "Paddy on the Beat"
+  },
+  {
+    "artist": "Steve Earle",
+    "chord_charts": [
+      {
+        "label": "A part",
+        "measures": [
+          [
+            "1",
+            "♭7",
+            "1",
+            "1"
+          ],
+          [
+            "5",
+            "5",
+            "1",
+            "1"
+          ]
+        ],
+        "notes": "Vocal form: AABA. Arrangement cues in source order: banjo kick - A → fiddle break - AA → mandolin break - A → fiddle break - B → banjo break - A.",
+        "type": "a"
+      },
+      {
+        "label": "B part",
+        "measures": [
+          [
+            "4",
+            "4",
+            "1",
+            "1"
+          ],
+          [
+            "4",
+            "4",
+            "5",
+            "5"
+          ]
+        ],
+        "type": "b"
+      }
+    ],
+    "chord_source_url": "https://www.chordsheet.com/song/131370",
+    "id": "long-lonesome-highway-blues",
+    "key": "G",
+    "notes": "Album: The Mountain. Lyrics and arrangement source: The Mountain - Steve Earle - Arr_Lyrics_Chords.pdf, PDF pages 15. Chart source: compilation-the-mountain-steve-earle-ALL1-toc.pdf, PDF page 14. Arrangement cues in source order: banjo kick - A → fiddle break - AA → mandolin break - A → fiddle break - B → banjo break - A.",
+    "sections": [
+      {
+        "label": "banjo kick - A",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Been down that long, lonesome highway"
+          },
+          {
+            "lyrics": "As far as I could go till I outrun your memory"
+          },
+          {
+            "lyrics": "I can't go home 'cause I can't face another day alone"
+          },
+          {
+            "lyrics": "Now that you're gone, this ain't no place for me"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I want to start all over new"
+          },
+          {
+            "lyrics": "But I can't lose these lonesome highway blues"
+          },
+          {
+            "lyrics": "Been down that long, lonesome highway"
+          },
+          {
+            "lyrics": "As far as I can go till I outrun your memory"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "fiddle break - AA",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Been down that long, lonesome highway"
+          },
+          {
+            "lyrics": "As fast as I can fly, just wanna go to someplace you won't be"
+          },
+          {
+            "lyrics": "And I'm movin' on to a new place and hold my head up high"
+          },
+          {
+            "lyrics": "Where no one knows what you done to me"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "A thousand miles between us now"
+          },
+          {
+            "lyrics": "And still somehow these blues will track me down"
+          },
+          {
+            "lyrics": "That long, lonesome highway"
+          },
+          {
+            "lyrics": "As far as I can go till I outrun your memory"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "mandolin break - A",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "label": "fiddle break - B",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "label": "banjo break - A",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Been down that long, lonesome highway"
+          },
+          {
+            "lyrics": "'Cause it's the only place I know, ain't no clouds hanging over me"
+          },
+          {
+            "lyrics": "Leave me alone 'cause it's a long way"
+          },
+          {
+            "lyrics": "No matter where I go, the blues as far as I can see"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I wish I had you back again"
+          },
+          {
+            "lyrics": "But I know I can't, so I here I go again"
+          },
+          {
+            "lyrics": "Been down that long, lonesome highway"
+          },
+          {
+            "lyrics": "As far as I can go till I outrun your memory"
+          }
+        ],
+        "type": "verse"
+      }
+    ],
+    "title": "Long Lonesome Highway Blues"
+  },
+  {
+    "artist": "Steve Earle",
+    "chord_charts": [
+      {
+        "label": "Verse",
+        "measures": [
+          [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "4",
+            "4",
+            "1",
+            "1"
+          ],
+          [
+            "4",
+            "4",
+            "1",
+            "1"
+          ],
+          [
+            "5",
+            "5",
+            "1",
+            "1"
+          ]
+        ],
+        "notes": "Arrangement cues in source order: dobro kick → fiddle break - verse → mandolin break - chorus - first half → dobro break - chorus - second half.",
+        "type": "verse"
+      },
+      {
+        "label": "Chorus",
+        "measures": [
+          [
+            "5",
+            "5",
+            "1",
+            "1"
+          ],
+          [
+            "4",
+            "1",
+            "5",
+            "5"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "5",
+            "5",
+            "1",
+            "1"
+          ]
+        ],
+        "type": "chorus"
+      }
+    ],
+    "chord_source_url": "https://www.chordsheet.com/song/131372",
+    "id": "pilgrim",
+    "key": "G",
+    "notes": "Album: The Mountain. Lyrics and arrangement source: The Mountain - Steve Earle - Arr_Lyrics_Chords.pdf, PDF pages 16, 17. Chart source: compilation-the-mountain-steve-earle-ALL1-toc.pdf, PDF page 15. Arrangement cues in source order: dobro kick → fiddle break - verse → mandolin break - chorus - first half → dobro break - chorus - second half.",
+    "sections": [
+      {
+        "label": "dobro kick",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I am just a pilgrim on this road, boys"
+          },
+          {
+            "lyrics": "I am just a pilgrim on this road, boys"
+          },
+          {
+            "lyrics": "I am just a pilgrim on this road, boys"
+          },
+          {
+            "lyrics": "This ain’t never been my home"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Sometimes the road was rocky long the way, boys"
+          },
+          {
+            "lyrics": "Sometimes the road was rocky long the way, boys"
+          },
+          {
+            "lyrics": "Sometimes the road was rocky long the way, boys"
+          },
+          {
+            "lyrics": "But I was never travelin alone"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "We’ll meet again on some bright highway"
+          },
+          {
+            "lyrics": "Songs to sing and tales to tell"
+          },
+          {
+            "lyrics": "But I am just a pilgrim on this road, boys"
+          },
+          {
+            "lyrics": "Until I see you fare thee well"
+          }
+        ],
+        "type": "chorus"
+      },
+      {
+        "label": "fiddle break - verse",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "label": "mandolin break - chorus - first half",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "label": "dobro break - chorus - second half",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Ain’t no need to cry for me, boys"
+          },
+          {
+            "lyrics": "Ain’t no need to cry for me, boys"
+          },
+          {
+            "lyrics": "Ain’t no need to cry for me, boys"
+          },
+          {
+            "lyrics": "Somewhere down the road you’ll understand"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Cause I expect to touch his hand, boys"
+          },
+          {
+            "lyrics": "I expect to touch his hand, boys"
+          },
+          {
+            "lyrics": "I expect to touch his hand, boys"
+          },
+          {
+            "lyrics": "I'll put a word in for you if I can"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "We’ll meet again on some bright highway"
+          },
+          {
+            "lyrics": "Songs to sing and tales to tell"
+          },
+          {
+            "lyrics": "But I am just a pilgrim on this road, boys"
+          },
+          {
+            "lyrics": "I am just a pilgrim on this road, boys"
+          },
+          {
+            "lyrics": "I am just a pilgrim on this road, boys"
+          },
+          {
+            "lyrics": "Until I see you fare thee well"
+          }
+        ],
+        "type": "chorus"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I am just a pilgrim on this road, boys"
+          },
+          {
+            "lyrics": "I am just a pilgrim on this road, boys"
+          },
+          {
+            "lyrics": "I am just a pilgrim on this road, boys"
+          },
+          {
+            "lyrics": "Until I see you fare thee well"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I am just a pilgrim on this road, boys"
+          },
+          {
+            "lyrics": "I am just a pilgrim on this road, boys"
+          },
+          {
+            "lyrics": "I am just a pilgrim on this road, boys"
+          },
+          {
+            "lyrics": "Until I see you fare thee well"
+          }
+        ],
+        "type": "verse"
+      }
+    ],
+    "title": "Pilgrim"
+  },
+  {
+    "artist": "The Bluegrass Album Band",
+    "chord_charts": [
+      {
+        "label": "Intro",
+        "measures": [
+          [
+            "1",
+            "♭7 4",
+            "1",
+            "♭7 4"
+          ],
+          [
+            "1",
+            "♭7 4",
+            "1",
+            "1"
+          ]
+        ],
+        "notes": "Arrangement cues in source order: Banjo Kick → Dobro Break → Fiddle Break → Guitar Break.",
+        "type": "intro"
+      },
+      {
+        "label": "Chorus",
+        "measures": [
+          [
+            "♭7",
+            "1",
+            "1",
+            "♭7"
+          ],
+          [
+            "4",
+            "4",
+            "4",
+            "1"
+          ],
+          [
+            "1",
+            "♭7",
+            "4",
+            "4"
+          ],
+          [
+            "1",
+            "♭7 4",
+            "1",
+            "♭7 4"
+          ]
+        ],
+        "type": "chorus"
+      },
+      {
+        "label": "Verse",
+        "measures": [
+          [
+            "1",
+            "4",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "4",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "4",
+            "1",
+            "1"
+          ],
+          [
+            "4",
+            "4",
+            "1",
+            "1"
+          ]
+        ],
+        "type": "verse"
+      }
+    ],
+    "chord_source_url": "https://www.chordsheet.com/song/160843",
+    "id": "devil-in-disguise",
+    "key": "Bb",
+    "notes": "Album: Vol. 3: California Connection. Lyrics and arrangement source: California Connection - Keys _ Arrangements.pdf, PDF pages 2. Chart source: compilation-vol-3-california-connection-ALL1-toc.pdf, PDF page 2. Spotify album: https://open.spotify.com/album/5cMQA1GEBU5bBZmsMF8HR8?si=qwJhCMqkSCiBdzDTSf-idw YouTube album: https://youtu.be/6wSvpGvSbhc?si=rjuLiNscIvmj9dcU Arrangement cues in source order: Banjo Kick → Dobro Break → Fiddle Break → Guitar Break.",
+    "sections": [
+      {
+        "label": "Banjo Kick",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "She’s a devil in disguise"
+          },
+          {
+            "lyrics": "You can see it in her eyes"
+          },
+          {
+            "lyrics": "She’s telling dirty lies"
+          },
+          {
+            "lyrics": "She’s a devil in disguise… in disguise."
+          }
+        ],
+        "type": "chorus"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Now a woman like that all she does is hate you"
+          },
+          {
+            "lyrics": "She doesn’t know what makes a man a man"
+          },
+          {
+            "lyrics": "She’ll talk about the times that she’s been with you"
+          },
+          {
+            "lyrics": "She’ll speak your name with everyone she can."
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "chorus_placeholder": true,
+        "lines": [],
+        "type": "chorus"
+      },
+      {
+        "label": "Dobro Break",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Unhappiness has been her close companion"
+          },
+          {
+            "lyrics": "Her soul is full of jealousy and doubt"
+          },
+          {
+            "lyrics": "It gets her up to see a person crying"
+          },
+          {
+            "lyrics": "She’s just the kind that you can live without"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "chorus_placeholder": true,
+        "lines": [],
+        "type": "chorus"
+      },
+      {
+        "label": "Fiddle Break",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Her number always turns up in your pocket"
+          },
+          {
+            "lyrics": "Whenever you are looking for a dime"
+          },
+          {
+            "lyrics": "Well it’s all right to call her but I’ll bet you"
+          },
+          {
+            "lyrics": "The moon is full and you’re just wasting time."
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "chorus_placeholder": true,
+        "lines": [],
+        "type": "chorus"
+      },
+      {
+        "label": "Guitar Break",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "chorus_placeholder": true,
+        "lines": [],
+        "type": "chorus"
+      }
+    ],
+    "title": "Devil in Disguise"
+  },
+  {
+    "artist": "The Bluegrass Album Band",
+    "chord_charts": [
+      {
+        "label": "Verse / chorus form",
+        "measures": [
+          [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "5",
+            "5"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "5",
+            "1",
+            "1"
+          ]
+        ],
+        "notes": "Arrangement cues in source order: Mandolin Kick → Fiddle Break → Banjo Break.",
+        "type": "verse"
+      }
+    ],
+    "chord_source_url": "https://www.chordsheet.com/song/160844",
+    "id": "letter-from-my-darlin",
+    "key": "G",
+    "notes": "Album: Vol. 3: California Connection. Lyrics and arrangement source: California Connection - Keys _ Arrangements.pdf, PDF pages 3. Chart source: compilation-vol-3-california-connection-ALL1-toc.pdf, PDF page 3. Spotify album: https://open.spotify.com/album/5cMQA1GEBU5bBZmsMF8HR8?si=qwJhCMqkSCiBdzDTSf-idw YouTube album: https://youtu.be/6wSvpGvSbhc?si=rjuLiNscIvmj9dcU Arrangement cues in source order: Mandolin Kick → Fiddle Break → Banjo Break.",
+    "sections": [
+      {
+        "label": "Mandolin Kick",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I got a letter from my darling"
+          },
+          {
+            "lyrics": "She said she hated to go"
+          },
+          {
+            "lyrics": "It broke my heart the words she wrote me"
+          },
+          {
+            "lyrics": "She closed by saying I love you so"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I can’t answer her letter"
+          },
+          {
+            "lyrics": "For she left me no address"
+          },
+          {
+            "lyrics": "You should know my little darling"
+          },
+          {
+            "lyrics": "You left my poor heart in distress"
+          }
+        ],
+        "type": "chorus"
+      },
+      {
+        "label": "Fiddle Break",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "She wrote the words she knew would hurt me"
+          },
+          {
+            "lyrics": "She said I never could be true"
+          },
+          {
+            "lyrics": "I’ve tried I’ve tried my little darling"
+          },
+          {
+            "lyrics": "To prove my love was just for you"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "chorus_placeholder": true,
+        "lines": [],
+        "type": "chorus"
+      },
+      {
+        "label": "Banjo Break",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "This letter meant goodbye forever"
+          },
+          {
+            "lyrics": "Though we’ll have each other’s hearts"
+          },
+          {
+            "lyrics": "Our love will fade away in sadness"
+          },
+          {
+            "lyrics": "Precious one why did we have to part"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "chorus_placeholder": true,
+        "lines": [],
+        "type": "chorus"
+      }
+    ],
+    "title": "Letter from My Darlin’"
+  },
+  {
     "artist": "The Bluegrass Album Band",
     "chord_charts": [
       {
@@ -1851,6 +4534,454 @@
       }
     ],
     "title": "A Hundred Years from Now"
+  },
+  {
+    "artist": "The Bluegrass Album Band",
+    "chord_charts": [
+      {
+        "label": "Verse / chorus form",
+        "measures": [
+          [
+            "1",
+            "1",
+            "4",
+            "4"
+          ],
+          [
+            "5",
+            "5",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "4",
+            "4"
+          ],
+          [
+            "5",
+            "5",
+            "1",
+            "1"
+          ]
+        ],
+        "notes": "The source marks the eight-bar form to repeat. Arrangement cues in source order: Banjo Kick → Fiddle Break → Mando / Dobro (Split) → Fiddle outro on V.",
+        "type": "verse"
+      }
+    ],
+    "chord_source_url": "https://www.chordsheet.com/song/183065",
+    "id": "unfaithful-one",
+    "key": "G",
+    "notes": "Album: Vol. 3: California Connection. Lyrics and arrangement source: California Connection - Keys _ Arrangements.pdf, PDF pages 5. Chart source: compilation-vol-3-california-connection-ALL1-toc.pdf, PDF page 5. Spotify album: https://open.spotify.com/album/5cMQA1GEBU5bBZmsMF8HR8?si=qwJhCMqkSCiBdzDTSf-idw YouTube album: https://youtu.be/6wSvpGvSbhc?si=rjuLiNscIvmj9dcU Arrangement cues in source order: Banjo Kick → Fiddle Break → Mando / Dobro (Split) → Fiddle outro on V.",
+    "sections": [
+      {
+        "label": "Banjo Kick",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Unfaithful one you’ll have to suffer"
+          },
+          {
+            "lyrics": "You’re doomed to go through life alone"
+          },
+          {
+            "lyrics": "For no one else will ever trust you"
+          },
+          {
+            "lyrics": "They’ll know your heart is made of stone"
+          }
+        ],
+        "type": "chorus"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I still recall our happy years dear"
+          },
+          {
+            "lyrics": "Our love was fresh as flowers of spring"
+          },
+          {
+            "lyrics": "But now you’ve left me for a stranger"
+          },
+          {
+            "lyrics": "You’ve lost the right to wear my ring"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "chorus_placeholder": true,
+        "lines": [],
+        "type": "chorus"
+      },
+      {
+        "label": "Fiddle Break",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "So blue was I the day you left me"
+          },
+          {
+            "lyrics": "My heart was sad and lonely too"
+          },
+          {
+            "lyrics": "My place was taken by this stranger"
+          },
+          {
+            "lyrics": "You traded an old love for a new"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "chorus_placeholder": true,
+        "lines": [],
+        "type": "chorus"
+      },
+      {
+        "label": "Mando / Dobro (Split)",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "chorus_placeholder": true,
+        "lines": [],
+        "type": "chorus"
+      },
+      {
+        "label": "Fiddle outro on V",
+        "lines": [],
+        "type": "instrumental"
+      }
+    ],
+    "title": "Unfaithful One"
+  },
+  {
+    "artist": "The Bluegrass Album Band",
+    "chord_charts": [
+      {
+        "label": "Vocal chart",
+        "measures": [
+          [
+            "1",
+            "1 6m",
+            "1",
+            "5 1"
+          ],
+          [
+            "1",
+            "1 6m",
+            "1",
+            "5 1"
+          ]
+        ],
+        "notes": "The lyric PDF supplies a fifth verse beyond the four verses listed in its arrangement. Arrangement cues in source order: Banjo Kick → Fiddle Break → Banjo Break → Fiddle Break → Fiddle outro on V.",
+        "type": "verse"
+      }
+    ],
+    "chord_source_url": "https://www.chordsheet.com/song/183067",
+    "id": "down-the-road",
+    "key": "B",
+    "notes": "Album: Vol. 3: California Connection. Lyrics and arrangement source: California Connection - Keys _ Arrangements.pdf, PDF pages 6. Chart source: compilation-vol-3-california-connection-ALL1-toc.pdf, PDF page 6. Spotify album: https://open.spotify.com/album/5cMQA1GEBU5bBZmsMF8HR8?si=qwJhCMqkSCiBdzDTSf-idw YouTube album: https://youtu.be/6wSvpGvSbhc?si=rjuLiNscIvmj9dcU The lyric PDF supplies a fifth verse beyond the four verses listed in its arrangement. Arrangement cues in source order: Banjo Kick → Fiddle Break → Banjo Break → Fiddle Break → Fiddle outro on V.",
+    "sections": [
+      {
+        "label": "Banjo Kick",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Now down the road just a mile or two"
+          },
+          {
+            "lyrics": "Lives a little girl named Pearly Blue"
+          },
+          {
+            "lyrics": "About so high and her hair is brown"
+          },
+          {
+            "lyrics": "The Prettiest thing boys in this town"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "Fiddle Break",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Now anytime you want to know"
+          },
+          {
+            "lyrics": "Where I’m going, down the road"
+          },
+          {
+            "lyrics": "Get my girl on the line"
+          },
+          {
+            "lyrics": "You’ll find me there most any old time"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "Banjo Break",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Now everyday and Sunday too"
+          },
+          {
+            "lyrics": "I go to see my Pearly Blue"
+          },
+          {
+            "lyrics": "Before you hear that rooster crow"
+          },
+          {
+            "lyrics": "You’ll see me headed down the road"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "Fiddle Break",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Now old man Hicks he owned the farm"
+          },
+          {
+            "lyrics": "From the hog lot to the barn"
+          },
+          {
+            "lyrics": "From the barn to the rail"
+          },
+          {
+            "lyrics": "He made his living by carrying the mail"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "Fiddle outro on V",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "label": "Additional verse in the lyric PDF",
+        "lines": [
+          {
+            "lyrics": "Now every time I get the blues"
+          },
+          {
+            "lyrics": "I walk the soles right off my shoes"
+          },
+          {
+            "lyrics": "I don’t know why I love her so"
+          },
+          {
+            "lyrics": "That gal of mine lives down the road"
+          }
+        ],
+        "type": "verse"
+      }
+    ],
+    "title": "Down the Road"
+  },
+  {
+    "artist": "The Bluegrass Album Band",
+    "chord_charts": [
+      {
+        "label": "Intro",
+        "measures": [
+          [
+            "5",
+            "5",
+            "5",
+            "1"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ],
+        "notes": "The chord PDF provides this intro. The arrangement PDF calls for a mandolin kick on the verse. Arrangement cues in source order: Mando kick on V → Fiddle Break → Dobro Break.",
+        "type": "intro"
+      },
+      {
+        "label": "Verse",
+        "measures": [
+          [
+            "1",
+            "1",
+            "4",
+            "4"
+          ],
+          [
+            "5",
+            "5",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "4",
+            "4"
+          ],
+          [
+            "5",
+            "5",
+            "1",
+            "1"
+          ]
+        ],
+        "notes": "The source marks the eight-bar verse to repeat.",
+        "type": "verse"
+      },
+      {
+        "label": "Chorus",
+        "measures": [
+          [
+            "1",
+            "1",
+            "1",
+            "5"
+          ],
+          [
+            "5",
+            "5",
+            "5",
+            "5"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "5",
+            "5",
+            "5"
+          ],
+          [
+            "5",
+            "5",
+            "1",
+            "1"
+          ]
+        ],
+        "type": "chorus"
+      }
+    ],
+    "chord_source_url": "https://www.chordsheet.com/song/160846",
+    "id": "id-rather-be-alone",
+    "key": "F",
+    "notes": "Album: Vol. 3: California Connection. Lyrics and arrangement source: California Connection - Keys _ Arrangements.pdf, PDF pages 7. Chart source: compilation-vol-3-california-connection-ALL1-toc.pdf, PDF page 7. Spotify album: https://open.spotify.com/album/5cMQA1GEBU5bBZmsMF8HR8?si=qwJhCMqkSCiBdzDTSf-idw YouTube album: https://youtu.be/6wSvpGvSbhc?si=rjuLiNscIvmj9dcU Arrangement cues in source order: Mando kick on V → Fiddle Break → Dobro Break.",
+    "sections": [
+      {
+        "label": "Mando kick on V",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I’d rather be alone and have you dream of me only"
+          },
+          {
+            "lyrics": "Than have you say you’re sorry that we are apart"
+          },
+          {
+            "lyrics": "I’d rather be alone and have you dream of me only"
+          },
+          {
+            "lyrics": "Than to be in your arms but never in your heart"
+          }
+        ],
+        "type": "chorus"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Well I’ve just received your letter you asked me to come home"
+          },
+          {
+            "lyrics": "You say you’re sorry that you went away"
+          },
+          {
+            "lyrics": "This is an old old story and I’ve heard it all before"
+          },
+          {
+            "lyrics": "So darlin’ this is all that I can say"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "chorus_placeholder": true,
+        "lines": [],
+        "type": "chorus"
+      },
+      {
+        "label": "Fiddle Break",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I tried so hard my darlin’ to make you love me then"
+          },
+          {
+            "lyrics": "‘Cause you would always leave me here alone"
+          },
+          {
+            "lyrics": "And although I could forgive you things would be the same"
+          },
+          {
+            "lyrics": "Nothing could ever change your heart of stone"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "chorus_placeholder": true,
+        "lines": [],
+        "type": "chorus"
+      },
+      {
+        "label": "Dobro Break",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "chorus_placeholder": true,
+        "lines": [],
+        "type": "chorus"
+      }
+    ],
+    "title": "I’d Rather Be Alone"
   },
   {
     "artist": "The Bluegrass Album Band",
@@ -2034,5 +5165,701 @@
       }
     ],
     "title": "Big Spike Hammer"
+  },
+  {
+    "artist": "The Bluegrass Album Band",
+    "chord_charts": [
+      {
+        "label": "Chorus",
+        "measures": [
+          [
+            "1",
+            "5",
+            "1",
+            "4"
+          ],
+          [
+            "4",
+            "1",
+            "1",
+            "5"
+          ],
+          [
+            "5",
+            "1",
+            "5",
+            "1"
+          ],
+          [
+            "4",
+            "4",
+            "1",
+            "5"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ],
+        "notes": "Arrangement cues in source order: Fiddle Kick → Fiddle Lick.",
+        "type": "chorus"
+      },
+      {
+        "label": "Verse",
+        "measures": [
+          [
+            "5",
+            "5",
+            "4",
+            "1"
+          ],
+          [
+            "5",
+            "5",
+            "4",
+            "1"
+          ],
+          [
+            "5"
+          ]
+        ],
+        "notes": "Arrangement calls for a fiddle lick, then a repeat of the verse.",
+        "type": "verse"
+      }
+    ],
+    "chord_source_url": "https://www.chordsheet.com/song/183078",
+    "id": "please-search-your-heart",
+    "key": "Bb",
+    "notes": "Album: Vol. 3: California Connection. Lyrics and arrangement source: California Connection - Keys _ Arrangements.pdf, PDF pages 9. Chart source: compilation-vol-3-california-connection-ALL1-toc.pdf, PDF page 9. Spotify album: https://open.spotify.com/album/5cMQA1GEBU5bBZmsMF8HR8?si=qwJhCMqkSCiBdzDTSf-idw YouTube album: https://youtu.be/6wSvpGvSbhc?si=rjuLiNscIvmj9dcU Arrangement cues in source order: Fiddle Kick → Fiddle Lick.",
+    "sections": [
+      {
+        "label": "Fiddle Kick",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Please search your heart and maybe you’ll find"
+          },
+          {
+            "lyrics": "A reason to stay I’m begging this time"
+          },
+          {
+            "lyrics": "I know I was wrong but darlin’ I’ve paid"
+          },
+          {
+            "lyrics": "Please search your heart before it’s too late."
+          }
+        ],
+        "type": "chorus"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "When you left me I said that I’d never be blue"
+          },
+          {
+            "lyrics": "That I wouldn’t cry if you found someone new"
+          },
+          {
+            "lyrics": "But this is my plea, give me one more try"
+          },
+          {
+            "lyrics": "Please search your heart, don’t tell me goodbye."
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "label": "Fiddle Lick",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "label": "Repeat verse",
+        "lines": [],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Please search your heart, don’t tell me goodbye"
+          },
+          {
+            "lyrics": "Please search your heart, don’t tell me goodbye"
+          }
+        ],
+        "type": "tag"
+      }
+    ],
+    "title": "Please Search Your Heart"
+  },
+  {
+    "artist": "The Bluegrass Album Band",
+    "chord_charts": [
+      {
+        "label": "Chorus",
+        "measures": [
+          [
+            "1",
+            "1",
+            "1",
+            "4⁷"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "5",
+            "1",
+            "1"
+          ]
+        ],
+        "notes": "Arrangement cues in source order: Guitar pickup → Banjo (1st half V) → Mandolin (2nd half V) → Dobro (1st half V) → Fiddle (2nd half V).",
+        "type": "chorus"
+      },
+      {
+        "label": "Verse",
+        "measures": [
+          [
+            "4⁷",
+            "4⁷",
+            "1",
+            "1"
+          ],
+          [
+            "4⁷",
+            "4⁷",
+            "1★",
+            "5"
+          ],
+          [
+            "5"
+          ]
+        ],
+        "notes": "Add one beat during vocals on the last D bar of the verse, marked ★.",
+        "type": "verse"
+      }
+    ],
+    "chord_source_url": "https://www.chordsheet.com/song/183069",
+    "id": "hey-lonesome",
+    "key": "D",
+    "notes": "Album: Vol. 3: California Connection. Lyrics and arrangement source: California Connection - Keys _ Arrangements.pdf, PDF pages 10. Chart source: compilation-vol-3-california-connection-ALL1-toc.pdf, PDF page 10. Spotify album: https://open.spotify.com/album/5cMQA1GEBU5bBZmsMF8HR8?si=qwJhCMqkSCiBdzDTSf-idw YouTube album: https://youtu.be/6wSvpGvSbhc?si=rjuLiNscIvmj9dcU Arrangement cues in source order: Guitar pickup → Banjo (1st half V) → Mandolin (2nd half V) → Dobro (1st half V) → Fiddle (2nd half V).",
+    "sections": [
+      {
+        "label": "Guitar pickup",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Hey lonesome who broke your heart in two"
+          },
+          {
+            "lyrics": "Hey lonesome who left you with the blues"
+          }
+        ],
+        "type": "chorus"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I never will forget the day"
+          },
+          {
+            "lyrics": "That you threw my dreams away"
+          },
+          {
+            "lyrics": "When I told you there'd come a day"
+          },
+          {
+            "lyrics": "For all your wrongs to end you'd pay"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Hey lonesome who does it feel to lose"
+          },
+          {
+            "lyrics": "Hey lonesome who left you with the blues"
+          }
+        ],
+        "type": "chorus"
+      },
+      {
+        "label": "Banjo (1st half V)",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "label": "Mandolin (2nd half V)",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "You didn't care what I went through"
+          },
+          {
+            "lyrics": "you left me here to cry"
+          },
+          {
+            "lyrics": "you knew my love for you was true"
+          },
+          {
+            "lyrics": "But still you said good bye"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Hey lonesome you're gonna wear out your shoes"
+          },
+          {
+            "lyrics": "Hey lonesome who left you with the blues"
+          }
+        ],
+        "type": "chorus"
+      },
+      {
+        "label": "Dobro (1st half V)",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "label": "Fiddle (2nd half V)",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I tried to tell you when you left"
+          },
+          {
+            "lyrics": "That you'd be back someday"
+          },
+          {
+            "lyrics": "But I've done found me some one else"
+          },
+          {
+            "lyrics": "And here is all I've got to say"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Hey lonesome who broke your heart into"
+          },
+          {
+            "lyrics": "Hey lonesome who left you with the blues"
+          }
+        ],
+        "type": "chorus"
+      }
+    ],
+    "title": "Hey Lonesome"
+  },
+  {
+    "artist": "The Bluegrass Album Band",
+    "chord_charts": [
+      {
+        "label": "Verse / chorus form",
+        "measures": [
+          [
+            "1",
+            "1",
+            "4",
+            "4"
+          ],
+          [
+            "1",
+            "1",
+            "5",
+            "5"
+          ],
+          [
+            "1",
+            "1",
+            "4",
+            "4"
+          ],
+          [
+            "1",
+            "5",
+            "1",
+            "1"
+          ]
+        ],
+        "notes": "Source chord names are in B♭. Nashville degrees were calculated in B♭ for use in the arrangement’s stated key of F. Arrangement cues in source order: Fiddle / Dobro (Split) → Dobro / Fiddle (Split) → Fiddle / Dobro (Split).",
+        "type": "verse"
+      }
+    ],
+    "chord_source_url": "https://www.chordsheet.com/song/183075",
+    "id": "im-waiting-to-hear-you-call-me-darlin",
+    "key": "F",
+    "notes": "Album: Vol. 3: California Connection. Lyrics and arrangement source: California Connection - Keys _ Arrangements.pdf, PDF pages 11. Chart source: compilation-vol-3-california-connection-ALL1-toc.pdf, PDF page 11. The arrangement PDF specifies F and the chord PDF is written in B♭. The Nashville chart keeps the same degrees and the draft uses F as its performance key. Spotify album: https://open.spotify.com/album/5cMQA1GEBU5bBZmsMF8HR8?si=qwJhCMqkSCiBdzDTSf-idw YouTube album: https://youtu.be/6wSvpGvSbhc?si=rjuLiNscIvmj9dcU Arrangement cues in source order: Fiddle / Dobro (Split) → Dobro / Fiddle (Split) → Fiddle / Dobro (Split).",
+    "sections": [
+      {
+        "label": "Fiddle / Dobro (Split)",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Two years ago when I first met you"
+          },
+          {
+            "lyrics": "You smiled at me and looked so sweet"
+          },
+          {
+            "lyrics": "You made me think you cared about me"
+          },
+          {
+            "lyrics": "But you never said that you loved me"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I’m waiting to hear you call me darling"
+          },
+          {
+            "lyrics": "I’m waiting to hear you call me dear"
+          },
+          {
+            "lyrics": "You know that I have always loved you"
+          },
+          {
+            "lyrics": "Don’t make me lonely all these years"
+          }
+        ],
+        "type": "chorus"
+      },
+      {
+        "label": "Dobro / Fiddle (Split)",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Oh maybe I took too much for granted"
+          },
+          {
+            "lyrics": "To think you’d ever love me"
+          },
+          {
+            "lyrics": "Please oh please don’t try to fool me"
+          },
+          {
+            "lyrics": "‘Cause all you’d cause is misery"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "chorus_placeholder": true,
+        "lines": [],
+        "type": "chorus"
+      },
+      {
+        "label": "Fiddle / Dobro (Split)",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "chorus_placeholder": true,
+        "lines": [],
+        "type": "chorus"
+      }
+    ],
+    "title": "I’m Waiting To Hear You Call Me Darlin’"
+  },
+  {
+    "artist": "The Bluegrass Album Band",
+    "chord_charts": [
+      {
+        "label": "Verse / chorus form",
+        "measures": [
+          [
+            "1",
+            "6m",
+            "4",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "2",
+            "5"
+          ],
+          [
+            "5",
+            "1",
+            "6m",
+            "4"
+          ],
+          [
+            "1",
+            "1",
+            "1 6m",
+            "5"
+          ],
+          [
+            "1",
+            "1"
+          ]
+        ],
+        "notes": "Arrangement cues in source order: Fiddle Kick (2nd half) → Dobro Break (1st half) → Fiddle Break (2nd half).",
+        "type": "verse"
+      }
+    ],
+    "chord_source_url": "https://www.chordsheet.com/song/183071",
+    "id": "wall-around-your-heart",
+    "key": "C",
+    "notes": "Album: Vol. 3: California Connection. Lyrics and arrangement source: California Connection - Keys _ Arrangements.pdf, PDF pages 12. Chart source: compilation-vol-3-california-connection-ALL1-toc.pdf, PDF page 12. Spotify album: https://open.spotify.com/album/5cMQA1GEBU5bBZmsMF8HR8?si=qwJhCMqkSCiBdzDTSf-idw YouTube album: https://youtu.be/6wSvpGvSbhc?si=rjuLiNscIvmj9dcU Arrangement cues in source order: Fiddle Kick (2nd half) → Dobro Break (1st half) → Fiddle Break (2nd half).",
+    "sections": [
+      {
+        "label": "Fiddle Kick (2nd half)",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Stone must be the wall built around your heart"
+          },
+          {
+            "lyrics": "I still love you darlin', but the time has come to part"
+          },
+          {
+            "lyrics": "No more sorrow, no more pain, can enter this heart of mine."
+          },
+          {
+            "lyrics": "Life isn't long in this old world let the past stay behind."
+          }
+        ],
+        "type": "chorus"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I once had a darling Sweetheart and I loved her so."
+          },
+          {
+            "lyrics": "I love her more than I never make my poor heart show."
+          },
+          {
+            "lyrics": "But she went away and left me she would find somebody else."
+          },
+          {
+            "lyrics": "Left me here in this old world to cry all to myself."
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "chorus_placeholder": true,
+        "lines": [],
+        "type": "chorus"
+      },
+      {
+        "label": "Dobro Break (1st half)",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "label": "Fiddle Break (2nd half)",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I know somewhere in this old world there is a girl for me"
+          },
+          {
+            "lyrics": "She don't long for wealth and fame just love and sympathy."
+          },
+          {
+            "lyrics": "I don't know where she lives maybe across the sea."
+          },
+          {
+            "lyrics": "But the walls of Jericho can't keep her away from me."
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "chorus_placeholder": true,
+        "lines": [],
+        "type": "chorus"
+      }
+    ],
+    "title": "Wall Around Your Heart"
+  },
+  {
+    "artist": "The Bluegrass Album Band",
+    "chord_charts": [
+      {
+        "label": "Verse / chorus form",
+        "measures": [
+          [
+            "1",
+            "1",
+            "4",
+            "4"
+          ],
+          [
+            "1",
+            "1",
+            "5",
+            "5"
+          ],
+          [
+            "1",
+            "1",
+            "4",
+            "4"
+          ],
+          [
+            "5",
+            "5",
+            "1",
+            "1"
+          ]
+        ],
+        "notes": "Arrangement cues in source order: Banjo Kick → Fiddle Break → Mandolin Break → Dobro Break.",
+        "type": "verse"
+      }
+    ],
+    "chord_source_url": "https://www.chordsheet.com/song/183070",
+    "id": "come-back-darlin",
+    "key": "G",
+    "notes": "Album: Vol. 3: California Connection. Lyrics and arrangement source: California Connection - Keys _ Arrangements.pdf, PDF pages 13. Chart source: compilation-vol-3-california-connection-ALL1-toc.pdf, PDF page 13. Spotify album: https://open.spotify.com/album/5cMQA1GEBU5bBZmsMF8HR8?si=qwJhCMqkSCiBdzDTSf-idw YouTube album: https://youtu.be/6wSvpGvSbhc?si=rjuLiNscIvmj9dcU Arrangement cues in source order: Banjo Kick → Fiddle Break → Mandolin Break → Dobro Break.",
+    "sections": [
+      {
+        "label": "Banjo Kick",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Tonight as I sit by my window"
+          },
+          {
+            "lyrics": "I’m reading your letter so true"
+          },
+          {
+            "lyrics": "I’m hoping to find it in your letter"
+          },
+          {
+            "lyrics": "Where you say I’ll come back to you."
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Oh come back to me little darlin’"
+          },
+          {
+            "lyrics": "I miss you each day and each night"
+          },
+          {
+            "lyrics": "Oh come back to me little darlin’"
+          },
+          {
+            "lyrics": "Don’t leave me alone all my life"
+          }
+        ],
+        "type": "chorus"
+      },
+      {
+        "label": "Fiddle Break",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I know I can never be happy"
+          },
+          {
+            "lyrics": "No matter whatever I do"
+          },
+          {
+            "lyrics": "I know it’s harsh and lonely without you"
+          },
+          {
+            "lyrics": "Oh won”t you come back and be true."
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "chorus_placeholder": true,
+        "lines": [],
+        "type": "chorus"
+      },
+      {
+        "label": "Mandolin Break",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Oh what will I do without you"
+          },
+          {
+            "lyrics": "My life is so lonely and blue"
+          },
+          {
+            "lyrics": "No matter what happens my darlin’"
+          },
+          {
+            "lyrics": "I just can’t forget loving you."
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "chorus_placeholder": true,
+        "lines": [],
+        "type": "chorus"
+      },
+      {
+        "label": "Dobro Break",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "chorus_placeholder": true,
+        "lines": [],
+        "type": "chorus"
+      }
+    ],
+    "title": "Come Back Darlin’"
   }
 ]
