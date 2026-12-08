@@ -1851,5 +1851,188 @@
       }
     ],
     "title": "A Hundred Years from Now"
+  },
+  {
+    "artist": "The Bluegrass Album Band",
+    "chord_charts": [
+      {
+        "label": "Verse",
+        "measures": [
+          [
+            "1",
+            "1",
+            "1 1/5",
+            "6m"
+          ],
+          [
+            "4",
+            "4",
+            "6m",
+            "6m"
+          ],
+          [
+            "1",
+            "1",
+            "1 1/5",
+            "6m"
+          ],
+          [
+            "4",
+            "4",
+            "6m",
+            "6m"
+          ],
+          [
+            "5",
+            "5"
+          ]
+        ],
+        "notes": "Repeat the first eight bars. Play the final two F♯ bars after the repeat. Arrangement cues in source order: Banjo Kick → Fiddle Break → Guitar Break.",
+        "type": "verse"
+      },
+      {
+        "label": "Chorus",
+        "measures": [
+          [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1",
+            "1",
+            "1"
+          ]
+        ],
+        "notes": "The source marks the eight-bar chorus to repeat.",
+        "type": "chorus"
+      },
+      {
+        "label": "End tag",
+        "measures": [
+          [
+            "6m",
+            "6m",
+            "5",
+            "5"
+          ]
+        ],
+        "type": "outro"
+      }
+    ],
+    "chord_source_url": "https://www.chordsheet.com/song/160845",
+    "id": "big-spike-hammer",
+    "key": "B",
+    "notes": "Album: Vol. 3: California Connection. Lyrics and arrangement source: California Connection - Keys _ Arrangements.pdf, PDF pages 8. Chart source: compilation-vol-3-california-connection-ALL1-toc.pdf, PDF page 8. Spotify album: https://open.spotify.com/album/5cMQA1GEBU5bBZmsMF8HR8?si=qwJhCMqkSCiBdzDTSf-idw YouTube album: https://youtu.be/6wSvpGvSbhc?si=rjuLiNscIvmj9dcU Arrangement cues in source order: Banjo Kick → Fiddle Break → Guitar Break.",
+    "sections": [
+      {
+        "label": "Banjo Kick",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Can’t you hear the whistle of my big spike hammer"
+          },
+          {
+            "lyrics": "Lord it’s busting my side"
+          },
+          {
+            "lyrics": "I’ve done all I can do to keep that woman happy"
+          },
+          {
+            "lyrics": "Still she’s not satisfied"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Hey hey Della Mae"
+          },
+          {
+            "lyrics": "Why do you treat me this way"
+          },
+          {
+            "lyrics": "Hey hey Della Mae"
+          },
+          {
+            "lyrics": "I’ll get even some day"
+          }
+        ],
+        "type": "chorus"
+      },
+      {
+        "label": "Fiddle Break",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "I’m the best hammer swinger on this big section gang"
+          },
+          {
+            "lyrics": "Big Bill Johnson is my name"
+          },
+          {
+            "lyrics": "Lord this hammer that I swing for a dollar and a half a day"
+          },
+          {
+            "lyrics": "I’ll all for my Della Mae"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "chorus_placeholder": true,
+        "lines": [],
+        "type": "chorus"
+      },
+      {
+        "label": "Guitar Break",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Now I’ve been lots of places, not much I ain’t done"
+          },
+          {
+            "lyrics": "There’s still alot of things I’d like to see"
+          },
+          {
+            "lyrics": "Lord this hammer that I swing or the woman that I love"
+          },
+          {
+            "lyrics": "Yes, one’s gonna be the death of me"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "chorus_placeholder": true,
+        "lines": [],
+        "type": "chorus"
+      }
+    ],
+    "title": "Big Spike Hammer"
   }
 ]
