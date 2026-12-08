@@ -2201,46 +2201,7 @@
         "type": "instrumental"
       },
       {
-        "chorus_placeholder": true,
         "label": "A cappella opening",
-        "lines": [],
-        "type": "chorus"
-      },
-      {
-        "label": "banjo kick - second half of verse",
-        "lines": [],
-        "type": "instrumental"
-      },
-      {
-        "lines": [
-          {
-            "lyrics": "The first time I saw Carrie Brown"
-          },
-          {
-            "lyrics": "She was so young and fair"
-          },
-          {
-            "lyrics": "A voice like spring rain fallin' down"
-          },
-          {
-            "lyrics": "and sunlight in her hair"
-          },
-          {
-            "lyrics": "I'd never seen her face before"
-          },
-          {
-            "lyrics": "so I asked all around"
-          },
-          {
-            "lyrics": "Her daddy owns a grocery store"
-          },
-          {
-            "lyrics": "and she lives in Bristol town"
-          }
-        ],
-        "type": "verse"
-      },
-      {
         "lines": [
           {
             "lyrics": "Carrie darlin' Carrie"
@@ -2264,6 +2225,33 @@
         "type": "chorus"
       },
       {
+        "label": "banjo kick - second half of verse",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "The first time I saw Carrie Brown She was so young and fair"
+          },
+          {
+            "lyrics": "A voice like spring rain fallin' down and sunlight in her hair"
+          },
+          {
+            "lyrics": "I'd never seen her face before so I asked all around"
+          },
+          {
+            "lyrics": "Her daddy owns a grocery store and she lives in Bristol town"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "chorus_placeholder": true,
+        "lines": [],
+        "type": "chorus"
+      },
+      {
         "label": "fiddle break - whole verse",
         "lines": [],
         "type": "instrumental"
@@ -2271,31 +2259,24 @@
       {
         "lines": [
           {
-            "lyrics": "I laid my last ten dollars down"
+            "lyrics": "I laid my last ten dollars down Though I didn't need a thing"
           },
           {
-            "lyrics": "Though I didn't need a thing"
+            "lyrics": "Just to touch sweet Carrie Brown When she handed me my change"
           },
           {
-            "lyrics": "Just to touch sweet Carrie Brown"
+            "lyrics": "I hung around 'til closin' time I scarce believed my eyes"
           },
           {
-            "lyrics": "When she handed me my change"
-          },
-          {
-            "lyrics": "I hung around 'til closin' time"
-          },
-          {
-            "lyrics": "I scarce believed my eyes"
-          },
-          {
-            "lyrics": "My darlin' walkin' arm in arm"
-          },
-          {
-            "lyrics": "With a boy named Billy Wise"
+            "lyrics": "My darlin' walkin' arm in arm With a boy named Billy Wise"
           }
         ],
         "type": "verse"
+      },
+      {
+        "chorus_placeholder": true,
+        "lines": [],
+        "type": "chorus"
       },
       {
         "label": "mandolin break - whole verse",
@@ -2305,31 +2286,24 @@
       {
         "lines": [
           {
-            "lyrics": "I walked around in Bristol town"
+            "lyrics": "I walked around in Bristol town a bitter broken man"
           },
           {
-            "lyrics": "a bitter broken man"
+            "lyrics": "A heart that pined for Carrie Brown and a pistol in my hand"
           },
           {
-            "lyrics": "A heart that pined for Carrie Brown"
+            "lyrics": "We met again on State Street poor Billy Wise and me"
           },
           {
-            "lyrics": "and a pistol in my hand"
-          },
-          {
-            "lyrics": "We met again on State Street"
-          },
-          {
-            "lyrics": "poor Billy Wise and me"
-          },
-          {
-            "lyrics": "I shot him in Virginia"
-          },
-          {
-            "lyrics": "and he died in Tennessee"
+            "lyrics": "I shot him in Virginia and he died in Tennessee"
           }
         ],
         "type": "verse"
+      },
+      {
+        "chorus_placeholder": true,
+        "lines": [],
+        "type": "chorus"
       },
       {
         "label": "stop - banjo roll/pickup into Chorus",
@@ -2344,28 +2318,24 @@
       {
         "lines": [
           {
-            "lyrics": "Now I'm down in the Bristol jail"
+            "lyrics": "Now I'm down in the Bristol jail and all I do is cry"
           },
           {
-            "lyrics": "and all I do is cry"
+            "lyrics": "Cause the jury found me guilty and the judge says I must die"
           },
           {
-            "lyrics": "Cause the jury found me guilty"
-          },
-          {
-            "lyrics": "and the judge says I must die"
-          },
-          {
-            "lyrics": "I'm just a poor young mountain boy"
-          },
-          {
-            "lyrics": "Ain't never been to town"
+            "lyrics": "I'm just a poor young mountain boy Ain't never been to town"
           },
           {
             "lyrics": "And I've come to ruination for the love of Carrie Brown"
           }
         ],
         "type": "verse"
+      },
+      {
+        "chorus_placeholder": true,
+        "lines": [],
+        "type": "chorus"
       },
       {
         "label": "Fiddle / Banjo solo outro on Verse",
