@@ -257,7 +257,8 @@ class Publisher:
             logging.warning("Git %s timed out", args[0])
         raise Upstream("GitHub could not complete the request. Local songs remain saved.")
 
-    def update(self, operation, version=None, discard=False, song_id=None, automatic=False):
+    def update(self, operation, version=None, discard=False, song_id=None, automatic=False,
+               draft_ids=None):
         with self.store.connect(write=True) as db, tempfile.TemporaryDirectory() as directory:
             state = self.store.state(db)
             if version is not None:
@@ -281,7 +282,21 @@ class Publisher:
                 if upstream_hash != state["upstream_hash"]:
                     return
             elif operation == "publish":
-                if song_id is not None:
+                if draft_ids is not None:
+                    missing = draft_ids.difference(song["id"] for song in local)
+                    if missing:
+                        raise Invalid("Unknown saved song IDs: " + ", ".join(sorted(missing)))
+                    public_songs = list(upstream)
+                    following = set()
+                    public_ids = {song["id"] for song in upstream}
+                    for draft in reversed(local):
+                        identifier = draft["id"]
+                        if identifier in draft_ids and identifier not in public_ids:
+                            position = next((i for i, entry in enumerate(public_songs)
+                                             if entry["id"] in following), len(public_songs))
+                            public_songs.insert(position, draft)
+                        following.add(identifier)
+                elif song_id is not None:
                     edited = next((song for song in local if song["id"] == song_id), None)
                     if edited is None:
                         raise Conflict("Save the song before publishing.")

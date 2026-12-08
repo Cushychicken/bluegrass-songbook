@@ -164,16 +164,31 @@ def create_app(config=None):
             return jsonify(error="Song not found."), 404
         return jsonify(song=song)
 
+    def valid_agent_song_id(song_id):
+        return (isinstance(song_id, str) and len(song_id) <= 120
+                and re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", song_id))
+
     @app.post("/api/v1/songs")
     def agent_create_song():
         if not request.is_json:
             return jsonify(error="Use Content-Type: application/json."), 415
         song = body()
         song_id = song.get("id")
-        if not isinstance(song_id, str) or len(song_id) > 120 or not re.fullmatch(r"[a-z0-9]+(?:-[a-z0-9]+)*", song_id):
+        if not valid_agent_song_id(song_id):
             raise Invalid("Song ID must be a lowercase hyphen-separated slug of at most 120 characters.")
         store.create(song)
         return jsonify(song=song, published=False), 201, {"Location": url_for("agent_song", song_id=song_id)}
+
+    @app.post("/api/v1/songs/publish")
+    def agent_publish_songs():
+        if not request.is_json:
+            return jsonify(error="Use Content-Type: application/json."), 415
+        song_ids = body().get("song_ids")
+        if (not isinstance(song_ids, list) or not song_ids
+                or not all(valid_agent_song_id(song_id) for song_id in song_ids)):
+            raise Invalid("Supply a nonempty song_ids array of lowercase song slugs.")
+        result = publisher.update("publish", draft_ids=set(song_ids))
+        return jsonify(published_ids=list(dict.fromkeys(song_ids)), result=result)
 
     @app.put("/api/song")
     def save_song():

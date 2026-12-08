@@ -2,7 +2,7 @@
 
 Base URL **https://www.nashreilly.com/songbook-editor/api/v1**.
 
-Send the dedicated key as `Authorization: Bearer <key>` over HTTPS. Store the key in the agent's secret manager. The key grants catalog reads and new-song uploads. Songs uploaded with it are saved privately for review. Open the editor and choose **Publish song** to make an uploaded song public.
+Send the dedicated key as `Authorization: Bearer <key>` over HTTPS. Store the key in the agent's secret manager. The key grants catalog reads, draft uploads, and publication of explicitly selected drafts. Uploads are saved privately for review.
 
 ## Endpoints
 
@@ -11,8 +11,14 @@ Send the dedicated key as `Authorization: Bearer <key>` over HTTPS. Store the ke
 | `GET /songs` | Song summaries with `id`, `title`, `artist`, `key`, and `published`. |
 | `GET /songs/{id}` | The full editable record in a `song` property. |
 | `POST /songs` | Creates one unpublished song. Returns HTTP 201 with the saved `song` and a `Location` header. |
+| `POST /songs/publish` | Publishes the saved drafts named in `song_ids`. Returns HTTP 200 with the requested `published_ids` and the publication `result`, including its Git revision. |
 
 Use HTTP 401 to detect a missing or invalid key, 404 for a missing song, 409 for an ID already in use, 400 for invalid song data, and 415 for a non-JSON upload. Use a stable lowercase slug for each song ID, up to 120 characters. Check the catalog for alternate recordings or confusing titles. If a POST times out, retrieve the song by its ID before retrying. A duplicate ID leaves the existing song intact.
+
+## Publish selected drafts
+
+Post JSON such as `{"song_ids":["example-song","another-song"]}` to `/songs/publish`.
+The endpoint publishes the selected drafts in one commit. Already published IDs are accepted without publishing private edits to those songs, so the same request can be retried. A missing draft rejects the entire request with HTTP 400. A conflicting change to the upstream catalog returns HTTP 409. Check `GET /songs` for publication status. The public site updates after its deployment finishes.
 
 ## Song payload
 

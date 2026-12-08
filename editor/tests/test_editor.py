@@ -200,6 +200,43 @@ class EditorTests(unittest.TestCase):
         self.assertNotIn(entry["id"], self.store.snapshot()["published_ids"])
         self.assertEqual(json.loads((self.remote / "songs.json").read_text()), self.original)
 
+    def test_agent_publishes_only_selected_drafts(self):
+        agent_key = "sbk_" + "x" * 43
+        app = create_app({"TESTING": True, "SECRET_KEY": "test-only", "DATA": self.data,
+                          "PASSWORD_HASH": generate_password_hash("test-pass"), "REMOTE": str(self.remote),
+                          "AGENT_KEY_HASH": hashlib.sha256(agent_key.encode()).hexdigest()})
+        client = app.test_client()
+        headers = {"Authorization": f"Bearer {agent_key}"}
+        path = "/api/v1/songs/publish"
+        drafts = [{"id": identifier, "title": identifier, "key": "G", "sections": []}
+                  for identifier in ("draft-one", "private-draft", "draft-two")]
+        for draft in drafts:
+            self.store.create(draft)
+        live = self.original[0]
+        self.store.save(dict(live, notes="Private edit"), self.store.snapshot()["version"], True)
+        baseline = git(self.remote, "rev-parse", "HEAD")
+        self.assertEqual(client.post(path, json={"song_ids": ["draft-one"]}).status_code, 401)
+        self.assertEqual(client.post(path, headers=headers, data="text").status_code, 415)
+        for song_ids in ([], "draft-one", [{"id": "draft-one"}], ["draft-one", "missing"]):
+            response = client.post(path, headers=headers, json={"song_ids": song_ids})
+            self.assertEqual(response.status_code, 400)
+        self.assertEqual(git(self.remote, "rev-parse", "HEAD"), baseline)
+
+        selected = ["draft-two", live["id"], "draft-one"]
+        response = client.post(path, headers=headers, json={"song_ids": selected})
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json["published_ids"], selected)
+        self.assertTrue(response.json["result"]["pushed"])
+        self.assertEqual(git(self.remote, "rev-list", "--count", f"{baseline}..HEAD"), "1")
+        self.assertEqual(json.loads((self.remote / "songs.json").read_text()),
+                         self.original + [drafts[0], drafts[2]])
+        self.assertNotIn("private-draft", self.store.snapshot()["published_ids"])
+
+        retry = client.post(path, headers=headers, json={"song_ids": selected})
+        self.assertEqual(retry.status_code, 200)
+        self.assertFalse(retry.json["result"]["pushed"])
+        self.assertEqual(retry.json["result"]["revision"], response.json["result"]["revision"])
+
     def test_invalid_catalog_is_never_published(self):
         song = dict(self.original[0], chord_charts=[{"type": "verse", "measures": [[""]]}])
         with self.assertRaises(Invalid):
