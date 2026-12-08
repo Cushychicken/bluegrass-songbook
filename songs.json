@@ -1727,5 +1727,129 @@
       }
     ],
     "title": "The Humble Shepherd"
+  },
+  {
+    "artist": "The Bluegrass Album Band",
+    "chord_charts": [
+      {
+        "label": "Verse / chorus form",
+        "measures": [
+          [
+            "1",
+            "1",
+            "5",
+            "5"
+          ],
+          [
+            "5",
+            "5",
+            "1",
+            "1"
+          ],
+          [
+            "1",
+            "1⁷",
+            "4",
+            "4"
+          ],
+          [
+            "5",
+            "5",
+            "1",
+            "1"
+          ]
+        ],
+        "notes": "Arrangement cues in source order: Fiddle / Dobro (Split) → Guitar / Banjo (Split) → Fiddle / Mando (Split) → All kicks and breaks are split.",
+        "type": "verse"
+      }
+    ],
+    "chord_source_url": "https://www.chordsheet.com/song/183064",
+    "id": "a-hundred-years-from-now",
+    "key": "G",
+    "notes": "Album: Vol. 3: California Connection. Lyrics and arrangement source: California Connection - Keys _ Arrangements.pdf, PDF pages 4. Chart source: compilation-vol-3-california-connection-ALL1-toc.pdf, PDF page 4. Spotify album: https://open.spotify.com/album/5cMQA1GEBU5bBZmsMF8HR8?si=qwJhCMqkSCiBdzDTSf-idw YouTube album: https://youtu.be/6wSvpGvSbhc?si=rjuLiNscIvmj9dcU Arrangement cues in source order: Fiddle / Dobro (Split) → Guitar / Banjo (Split) → Fiddle / Mando (Split) → All kicks and breaks are split.",
+    "sections": [
+      {
+        "label": "Fiddle / Dobro (Split)",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Well a hundred years from now I won’t be crying"
+          },
+          {
+            "lyrics": "A hundred years from now I won’t be blue"
+          },
+          {
+            "lyrics": "And my heart will have forgotten that she broke every vow"
+          },
+          {
+            "lyrics": "I won’t care a hundred years from now"
+          }
+        ],
+        "type": "chorus"
+      },
+      {
+        "label": "Guitar / Banjo (Split)",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Oh, it seems like only yesterday you told me"
+          },
+          {
+            "lyrics": "You couldn’t live without my love somehow"
+          },
+          {
+            "lyrics": "Now that you’re with another it breaks my heart somehow"
+          },
+          {
+            "lyrics": "I won’t care a hundred years from now"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "chorus_placeholder": true,
+        "lines": [],
+        "type": "chorus"
+      },
+      {
+        "label": "Fiddle / Mando (Split)",
+        "lines": [],
+        "type": "instrumental"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Now do you recall the night sweetheart you promised"
+          },
+          {
+            "lyrics": "Another’s kiss you never would allow"
+          },
+          {
+            "lyrics": "That’s all in the past dear it didn’t seem to last"
+          },
+          {
+            "lyrics": "I won’t care a hundred years from now"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "chorus_placeholder": true,
+        "lines": [],
+        "type": "chorus"
+      },
+      {
+        "label": "All kicks and breaks are split",
+        "lines": [],
+        "type": "instrumental"
+      }
+    ],
+    "title": "A Hundred Years from Now"
   }
 ]
