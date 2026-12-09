@@ -177,6 +177,18 @@ class Store:
             self.insert(db, song)
             db.execute("UPDATE catalog SET version = version + 1")
 
+    def update_draft(self, song):
+        """Replace an unpublished song in place. Returns False when the song does not exist."""
+        validate([song])
+        with self.connect(write=True) as db:
+            if not db.execute("SELECT 1 FROM songs WHERE id = ?", (song["id"],)).fetchone():
+                return False
+            if db.execute("SELECT 1 FROM publication WHERE id = ?", (song["id"],)).fetchone():
+                raise Conflict("This song is published. Edit it in the editor instead.")
+            db.execute("UPDATE songs SET data = ? WHERE id = ?", (encode(song), song["id"]))
+            db.execute("UPDATE catalog SET version = version + 1")
+            return True
+
     def save(self, song, version, existing):
         validate([song])
         with self.connect(write=True) as db:

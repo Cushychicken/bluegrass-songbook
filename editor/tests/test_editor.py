@@ -200,6 +200,36 @@ class EditorTests(unittest.TestCase):
         self.assertNotIn(entry["id"], self.store.snapshot()["published_ids"])
         self.assertEqual(json.loads((self.remote / "songs.json").read_text()), self.original)
 
+    def test_agent_updates_only_unpublished_drafts(self):
+        key = "sbk_" + "U" * 43
+        app = create_app({"TESTING": True, "SECRET_KEY": "browser-key", "DATA": self.data,
+                          "PASSWORD_HASH": generate_password_hash("test-pass"),
+                          "AGENT_KEY_HASH": hashlib.sha256(key.encode()).hexdigest(),
+                          "REMOTE": str(self.remote)})
+        client = app.test_client()
+        headers = {"Authorization": "Bearer " + key}
+        draft = {"id": "agent-draft", "title": "Agent draft", "key": "G", "sections": []}
+        self.store.create(draft)
+        path = "/api/v1/songs/agent-draft"
+        revised = dict(draft, title="Revised draft",
+                       chord_charts=[{"type": "verse", "measures": [["1", "4"]]}])
+        self.assertEqual(client.put(path, json=revised).status_code, 401)
+        self.assertEqual(client.put(path, headers=headers, data="song").status_code, 415)
+        self.assertEqual(client.put(path, headers=headers, json=dict(revised, id="other")).status_code, 400)
+        self.assertEqual(client.put(path, headers=headers, json=dict(revised, key="")).status_code, 400)
+        missing = dict(revised, id="missing-song")
+        self.assertEqual(client.put("/api/v1/songs/missing-song", headers=headers, json=missing).status_code, 404)
+        self.assertIsNone(self.store.get("missing-song"))
+        response = client.put(path, headers=headers, json=revised)
+        self.assertEqual(response.status_code, 200)
+        self.assertEqual(response.json, {"song": revised, "published": False})
+        self.assertEqual(self.store.get("agent-draft"), revised)
+        live = self.original[0]
+        self.assertIn(live["id"], self.store.snapshot()["published_ids"])
+        response = client.put(f"/api/v1/songs/{live['id']}", headers=headers, json=dict(live, title="Changed"))
+        self.assertEqual(response.status_code, 409)
+        self.assertEqual(self.store.get(live["id"]), live)
+
     def test_agent_publishes_only_selected_drafts(self):
         agent_key = "sbk_" + "x" * 43
         app = create_app({"TESTING": True, "SECRET_KEY": "test-only", "DATA": self.data,

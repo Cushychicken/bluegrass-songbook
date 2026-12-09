@@ -180,6 +180,17 @@ def create_app(config=None):
         store.create(song)
         return jsonify(song=song, published=False), 201, {"Location": url_for("agent_song", song_id=song_id)}
 
+    @app.put("/api/v1/songs/<song_id>")
+    def agent_update_song(song_id):
+        if not request.is_json:
+            return jsonify(error="Use Content-Type: application/json."), 415
+        song = body()
+        if not valid_agent_song_id(song_id) or song.get("id") != song_id:
+            raise Invalid("The song ID in the body must match the URL.")
+        if not store.update_draft(song):
+            return jsonify(error="Song not found."), 404
+        return jsonify(song=song, published=False)
+
     @app.post("/api/v1/songs/publish")
     def agent_publish_songs():
         if not request.is_json:

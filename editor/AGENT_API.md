@@ -2,7 +2,7 @@
 
 Base URL **https://www.nashreilly.com/songbook-editor/api/v1**.
 
-Send the dedicated key as `Authorization: Bearer <key>` over HTTPS. Store the key in the agent's secret manager. The key grants catalog reads, draft uploads, and publication of explicitly selected drafts. Uploads are saved privately for review.
+Send the dedicated key as `Authorization: Bearer <key>` over HTTPS. Store the key in the agent's secret manager. The key grants catalog reads, draft uploads and edits, and publication of explicitly selected drafts. Uploads are saved privately for review.
 
 ## Endpoints
 
@@ -11,9 +11,14 @@ Send the dedicated key as `Authorization: Bearer <key>` over HTTPS. Store the ke
 | `GET /songs` | Song summaries with `id`, `title`, `artist`, `key`, and `published`. |
 | `GET /songs/{id}` | The full editable record in a `song` property. |
 | `POST /songs` | Creates one unpublished song. Returns HTTP 201 with the saved `song` and a `Location` header. |
+| `PUT /songs/{id}` | Replaces an unpublished draft with the full record in the body. Returns HTTP 200 with the saved `song`. |
 | `POST /songs/publish` | Publishes the saved drafts named in `song_ids`. Returns HTTP 200 with the requested `published_ids` and the publication `result`, including its Git revision. |
 
 Use HTTP 401 to detect a missing or invalid key, 404 for a missing song, 409 for an ID already in use, 400 for invalid song data, and 415 for a non-JSON upload. Use a stable lowercase slug for each song ID, up to 120 characters. Check the catalog for alternate recordings or confusing titles. If a POST times out, retrieve the song by its ID before retrying. A duplicate ID leaves the existing song intact.
+
+## Update a draft
+
+Send the complete song record to `PUT /songs/{id}`; the body's `id` must match the URL. Read the current record with `GET /songs/{id}` first and change only what you mean to, because the body replaces the whole draft. Published songs return HTTP 409 and stay unchanged: edit those in the editor. A missing song returns 404.
 
 ## Publish selected drafts
 
