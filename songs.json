@@ -564,6 +564,7 @@
   },
   {
     "artist": "The Nashville Bluegrass Band",
+    "favorite": true,
     "id": "every-humble-knee-must-bow",
     "key": "E",
     "notes": "Lyrics and first-verse phrase chords supplied by user. Chords for subsequent verses and bar lengths not specified.",
