@@ -5970,7 +5970,7 @@
     "id": "dire-wolf",
     "key": "A",
     "lyrics_permission": "Lyrics transcribed from the user's chord-and-lyric sheet; uploaded at the user's request. Confirm lyric rights before publishing.",
-    "notes": "From source sheet 'Dire Wolf (l+c).pdf' (lyrics with chord cues), Grateful Dead.zip. Chords converted to Nashville numbers in A. The sheet shows the turnaround as E D A % (5 4 1 %). The sheet ends partway through the last verse. After verse 3 the sheet goes D E A C# F#m, then E D A %, then F#m into the solo.",
+    "notes": "From source sheet 'Dire Wolf (l+c).pdf' (lyrics with chord cues), Grateful Dead.zip. Chords converted to Nashville numbers in A. The sheet shows the turnaround as E D A % (5 4 1 %). The sheet ends partway through the last verse. After verse 3 the sheet goes D E A C# F#m, then E D A %, then F#m into the solo. Go to the solo after the last line of verse 4.",
     "sections": [
       {
         "lines": [
@@ -6067,7 +6067,7 @@
             "lyrics": "Don't murder me ..."
           },
           {
-            "chords": "5  4  1  %   6m (to solo)",
+            "chords": "5  4  1  %  6m",
             "lyrics": ""
           }
         ],
@@ -6186,7 +6186,7 @@
       {
         "lines": [
           {
-            "chords": "♭7 4 | 1  (4x)   5  5",
+            "chords": "♭7  4  1  5  5",
             "lyrics": ""
           }
         ],
@@ -6473,7 +6473,7 @@
             "%"
           ]
         ],
-        "notes": "Repeat.",
+        "notes": "Repeat. Reuse the verse progression for the headlight verse.",
         "type": "verse"
       },
       {
@@ -6498,7 +6498,7 @@
     "id": "i-know-you-rider",
     "key": "C",
     "lyrics_permission": "Lyrics transcribed from the user's chord-and-lyric sheet; uploaded at the user's request. Confirm lyric rights before publishing.",
-    "notes": "From source sheet 'I Know You Rider.pdf' (Nashville chart with lyrics), Grateful Dead.zip. Four-line verses use the repeated A section. The two-line 'sun will shine' stanza uses the B section (♭3 ♭7 ♭3 ♭7 | 1). The source page does not say which section the 'headlight' verse uses.",
+    "notes": "From source sheet 'I Know You Rider.pdf' (Nashville chart with lyrics), Grateful Dead.zip. Four-line verses use the repeated A section. The two-line 'sun will shine' stanza uses the B section (♭3 ♭7 ♭3 ♭7 | 1). The source page does not say which section the 'headlight' verse uses. Headlight verse reference: https://acousticguitar.com/i-know-you-rider-learn-the-grateful-dead-classic/",
     "sections": [
       {
         "lines": [
@@ -7445,7 +7445,7 @@
     "id": "black-peter",
     "key": "A",
     "lyrics_permission": "Lyrics from grateful.deadiverse.com; user confirmed rights on 2026-12-08.",
-    "notes": "From chart 'Black Peter.md' (Grateful Dead.zip, frank-songs) and lyrics from grateful.deadiverse.com. Chords converted to Nashville numbers. Each chart is linked to its first matching lyric section; section types were inferred from the lyrics and should be checked.",
+    "notes": "From chart 'Black Peter.md' (Grateful Dead.zip, frank-songs) and lyrics from grateful.deadiverse.com. Chords converted to Nashville numbers. Each chart is linked to its first matching lyric section; section types were inferred from the lyrics and should be checked. The A tonal center agrees with https://chordify.net/chords/grateful-dead-songs/black-peter-18-chords.",
     "sections": [
       {
         "lines": [
@@ -7556,11 +7556,12 @@
             "6m",
             "1",
             "4",
-            "4 /",
+            "4★",
             "1",
             "%"
           ]
         ],
+        "notes": "Play the chord and the following beat slash as written on the source chart.",
         "type": "intro"
       },
       {
@@ -7576,11 +7577,12 @@
             "6m",
             "1",
             "4",
-            "4 /",
+            "4★",
             "1",
             "%"
           ]
         ],
+        "notes": "Play the chord and the following beat slash as written on the source chart.",
         "type": "verse"
       },
       {
@@ -7596,12 +7598,12 @@
             "4",
             "1 6m",
             "2m",
-            "4 /",
+            "4★",
             "1",
             "%"
           ]
         ],
-        "notes": "Tag the 2m measure at the end with a ritardando.",
+        "notes": "Tag the 2m measure at the end with a ritardando. Play the chord and the following beat slash as written on the source chart.",
         "type": "chorus"
       },
       {
@@ -7617,11 +7619,12 @@
             "6m 5",
             "4 1",
             "2m",
-            "4 /",
+            "4★",
             "1",
             "%"
           ]
         ],
+        "notes": "Play the chord and the following beat slash as written on the source chart.",
         "type": "bridge"
       }
     ],
@@ -7855,14 +7858,14 @@
             "1",
             "4",
             "4",
-            "4 1"
+            "4 1★"
           ],
           [
             "1",
             "4 1"
           ]
         ],
-        "notes": "★ After the second row: 6, 2, 5, 1 (hold each). End with the riff.",
+        "notes": "After the second row: 6, 2, 5, 1 (hold each). End with the riff.",
         "type": "chorus"
       },
       {
@@ -8693,7 +8696,7 @@
           [
             "4",
             "%",
-            "♭7 (3/4)",
+            "♭7★",
             "♭7",
             "%"
           ],
@@ -8710,7 +8713,7 @@
             "%"
           ]
         ],
-        "notes": "The ♭7 marked 3/4 is a bar of three beats.",
+        "notes": "The ♭7 marked 3/4 is a bar of three beats. The marked measure is in 3/4.",
         "type": "chorus"
       },
       {
@@ -9160,11 +9163,12 @@
           [
             "5⁷ 4⁷",
             "3m 2m",
-            "5⁷ (2/4)",
+            "5⁷★",
             "1",
             "%"
           ]
         ],
+        "notes": "The marked measure is in 2/4.",
         "type": "chorus"
       },
       {
@@ -9179,19 +9183,19 @@
           [
             "5⁷",
             "%",
-            "5⁷ (2/4)",
+            "5⁷★",
             "1",
             "%"
           ]
         ],
-        "notes": "Repeat. Solos over the verse.",
+        "notes": "Repeat. Solos over the verse. The marked measure is in 2/4.",
         "type": "verse"
       }
     ],
     "id": "dont-ease-me-in",
     "key": "E",
     "lyrics_permission": "Lyrics from grateful.deadiverse.com; user confirmed rights on 2026-12-08.",
-    "notes": "From chart 'Don't Ease Me In.md' (Grateful Dead.zip, frank-songs) and lyrics from grateful.deadiverse.com. Chords converted to Nashville numbers. Each chart is linked to its first matching lyric section; section types were inferred from the lyrics and should be checked. The lyrics file appears incomplete: some verses have only 2–3 lines.",
+    "notes": "From chart 'Don't Ease Me In.md' (Grateful Dead.zip, frank-songs) and lyrics from grateful.deadiverse.com. Chords converted to Nashville numbers. Each chart is linked to its first matching lyric section; section types were inferred from the lyrics and should be checked. The missing opening line of the first verse and the verse break follow the 1980 studio version at https://www.dead.net/song/dont-ease-me.",
     "sections": [
       {
         "lines": [
@@ -9208,13 +9212,10 @@
       {
         "lines": [
           {
+            "lyrics": "I was standing at the corner, talking to Miss Brown."
+          },
+          {
             "lyrics": "When I turned around sweet mama, she was way across town"
-          },
-          {
-            "lyrics": "So I'm walkin' down the street with a dollar in my hand"
-          },
-          {
-            "lyrics": "I've been lookin' for a woman sweet mama, ain't got no man."
           }
         ],
         "lyric_section_id": "dont-ease-me-in-v",
@@ -9223,10 +9224,21 @@
       {
         "lines": [
           {
+            "lyrics": "So I'm walkin' down the street with a dollar in my hand"
+          },
+          {
+            "lyrics": "I've been lookin' for a woman sweet mama, ain't got no man."
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
             "lyrics": "The girl I love, she's sweet and true,"
           },
           {
-            "lyrics": "You the dress she wears, sweet mama, it's pink and blue,"
+            "lyrics": "You know the dress she wears, sweet mama, it's pink and blue,"
           },
           {
             "lyrics": "She brings me coffee, she brings me tea,"
@@ -9250,7 +9262,7 @@
         "label": "Intro",
         "measures": [
           [
-            "1maj7 4 1"
+            "1maj⁷ 4 1"
           ]
         ],
         "notes": "Vamp.",
@@ -9316,7 +9328,7 @@
         "label": "Solo",
         "measures": [
           [
-            "1maj7",
+            "1maj⁷",
             "%",
             "5m",
             "4"
@@ -9502,7 +9514,7 @@
             "%"
           ],
           [
-            "4",
+            "4★",
             "%",
             "5",
             "%"
@@ -9515,7 +9527,7 @@
             "%"
           ]
         ],
-        "notes": "★ Tag the fourth row last time, then vamp on the intro.",
+        "notes": "Tag the fourth row last time, then vamp on the intro.",
         "type": "chorus"
       },
       {
@@ -9550,12 +9562,12 @@
             "♭7",
             "4 ♭3",
             "♭7 ♭7m",
-            "4 (2/4)",
+            "4★",
             "5",
             "%"
           ]
         ],
-        "notes": "Repeat the first row. Then verse.",
+        "notes": "Repeat the first row. Then verse. The marked measure is in 2/4.",
         "type": "bridge"
       }
     ],
@@ -9903,7 +9915,7 @@
         "label": "Intro",
         "measures": [
           [
-            "6m 6m(maj7)",
+            "6m 6m(maj⁷)",
             "6m⁷ 6m6",
             "2⁷",
             "5⁷"
@@ -10327,7 +10339,7 @@
     "id": "operator",
     "key": "F",
     "lyrics_permission": "Lyrics from grateful.deadiverse.com; user confirmed rights on 2026-12-08.",
-    "notes": "From chart 'Operator (Num).md' (Grateful Dead.zip, frank-songs) and lyrics from grateful.deadiverse.com. Chords converted to Nashville numbers. Each chart is linked to its first matching lyric section; section types were inferred from the lyrics and should be checked. The lyrics source has no stanza breaks; verse breaks are inferred.",
+    "notes": "From chart 'Operator (Num).md' (Grateful Dead.zip, frank-songs) and lyrics from grateful.deadiverse.com. Chords converted to Nashville numbers. Each chart is linked to its first matching lyric section; section types were inferred from the lyrics and should be checked. The lyrics source has no stanza breaks; verse breaks are inferred. The four musical stanzas are retained within the two larger blocks printed at https://www.dead.net/song/operator.",
     "sections": [
       {
         "lines": [
@@ -10370,7 +10382,7 @@
             "lyrics": "Tryin' to check out a number, tryin' to run down a line"
           },
           {
-            "lyrics": "Operator said that's privelaged information"
+            "lyrics": "Operator said that's privileged information"
           },
           {
             "lyrics": "And it ain't no business of mine"
@@ -10459,7 +10471,7 @@
     "id": "peggy-o",
     "key": "A",
     "lyrics_permission": "Lyrics from grateful.deadiverse.com; user confirmed rights on 2026-12-08.",
-    "notes": "From chart 'Peggy O.md' (Grateful Dead.zip, frank-songs) and lyrics from grateful.deadiverse.com. Chords converted to Nashville numbers. Each chart is linked to its first matching lyric section; section types were inferred from the lyrics and should be checked. A garbled line in the lyrics source ('In the hand??, William-O.') was replaced with 'Bid a last farewell to your William-O.', from the later verse.",
+    "notes": "From chart 'Peggy O.md' (Grateful Dead.zip, frank-songs) and lyrics from grateful.deadiverse.com. Chords converted to Nashville numbers. Each chart is linked to its first matching lyric section; section types were inferred from the lyrics and should be checked. A garbled line in the lyrics source ('In the hand??, William-O.') was replaced with 'Bid a last farewell to your William-O.', from the later verse. The farewell wording matches the later verse and the chart at https://grateful.deadiverse.com/songs/peggy-o/.",
     "sections": [
       {
         "lines": [
@@ -10724,7 +10736,7 @@
     "id": "ramble-on-rose",
     "key": "B♭",
     "lyrics_permission": "Lyrics from grateful.deadiverse.com; user confirmed rights on 2026-12-08.",
-    "notes": "From chart 'Ramble One Rose.md' (Grateful Dead.zip, frank-songs) and lyrics from grateful.deadiverse.com. Chords converted to Nashville numbers. Each chart is linked to its first matching lyric section; section types were inferred from the lyrics and should be checked. The chart sheet is in B♭; the original recording is in D. The 'hundred verses in ragtime' refrain is labelled but not linked to a chart.",
+    "notes": "From chart 'Ramble One Rose.md' (Grateful Dead.zip, frank-songs) and lyrics from grateful.deadiverse.com. Chords converted to Nashville numbers. Each chart is linked to its first matching lyric section; section types were inferred from the lyrics and should be checked. The chart sheet is in B♭; the original recording is in D. The 'hundred verses in ragtime' refrain is labelled but not linked to a chart. The chart retains its printed B♭. The Europe ’72 performance is in D, as analyzed at https://deadstudies.org/wp-content/uploads/2023/08/Proceedings_v2_ODonnell.pdf.",
     "sections": [
       {
         "lines": [
@@ -11104,17 +11116,17 @@
         "measures": [
           [
             "1",
-            "% (2/4)",
+            "%★",
             "♭7",
             "4",
-            "1 (2/4)"
+            "1★"
           ],
           [
             "2m 1",
-            "♭7 (2/4)",
+            "♭7★",
             "4",
             "%",
-            "% (2/4)"
+            "%★"
           ],
           [
             "4",
@@ -11125,7 +11137,7 @@
             "1 5 1"
           ]
         ],
-        "notes": "Repeat. Last row is the first-time ending; later times play 4 | 1 | 5 | 4 | %. Solos over the first two rows, with 1 in the last measure.",
+        "notes": "Repeat. Last row is the first-time ending; later times play 4 | 1 | 5 | 4 | %. Solos over the first two rows, with 1 in the last measure. The marked measures are in 2/4.",
         "type": "verse"
       },
       {
@@ -11406,12 +11418,19 @@
             "%",
             "%",
             "%"
-          ],
+          ]
+        ],
+        "notes": "Repeat the first row. The sheet gives B or A.",
+        "type": "verse"
+      },
+      {
+        "lyric_section_id": "scarlet-begonias-c",
+        "measures": [
           [
             "5",
             "%",
             "1",
-            "♭7 (2/4)"
+            "♭7★"
           ],
           [
             "4",
@@ -11423,8 +11442,14 @@
             "5",
             "%",
             "1",
-            "♭7 (2/4)"
-          ],
+            "♭7★"
+          ]
+        ],
+        "notes": "The marked measures are in 2/4.",
+        "type": "chorus"
+      },
+      {
+        "measures": [
           [
             "4",
             "%",
@@ -11440,14 +11465,14 @@
             "%"
           ]
         ],
-        "notes": "Repeat the first row. Vamp on 1 at the end. Sheet says key B or A.",
-        "type": "verse"
+        "notes": "Vamp on 1 at the end.",
+        "type": "outro"
       }
     ],
     "id": "scarlet-begonias",
     "key": "B",
     "lyrics_permission": "Lyrics from grateful.deadiverse.com; user confirmed rights on 2026-12-08.",
-    "notes": "From chart 'Scarlet Begonias.md' (Grateful Dead.zip, frank-songs) and lyrics from grateful.deadiverse.com. Chords converted to Nashville numbers. Each chart is linked to its first matching lyric section; section types were inferred from the lyrics and should be checked. The chart sheet does not label sections; the full form is attached to the first verse.",
+    "notes": "From chart 'Scarlet Begonias.md' (Grateful Dead.zip, frank-songs) and lyrics from grateful.deadiverse.com. Chords converted to Nashville numbers. Each chart is linked to its first matching lyric section; section types were inferred from the lyrics and should be checked. The chorus enters on 5, as shown at https://www.bigchords.com/grateful_dead_chords/scarlet_begonias_chords.html. The verse and outro boundaries are inferred from the unlabeled source sheet.",
     "sections": [
       {
         "lines": [
@@ -11516,7 +11541,8 @@
             "lyrics": "In the strangest of places if you look at it right"
           }
         ],
-        "type": "verse"
+        "lyric_section_id": "scarlet-begonias-c",
+        "type": "chorus"
       },
       {
         "lines": [
@@ -11594,7 +11620,7 @@
         "measures": [
           [
             "4",
-            "♭3 ♭7⁹",
+            "♭3 ♭7(9)",
             "1m",
             "%"
           ]
@@ -11607,13 +11633,13 @@
         "lyric_section_id": "shakedown-street-c",
         "measures": [
           [
-            "♭3maj7",
+            "♭3maj⁷",
             "%",
             "2m⁷",
             "%"
           ],
           [
-            "♭3maj7",
+            "♭3maj⁷",
             "%",
             "2m⁷",
             "♭2m"
@@ -12257,14 +12283,14 @@
           ],
           [
             "1 5",
-            "♭7 (2/4)",
+            "♭7★",
             "4",
             "%",
             "1",
             "5 1"
           ]
         ],
-        "notes": "Play the first row 3x. Then B, then D.",
+        "notes": "Play the first row 3x. Then B, then D. The marked measure is in 2/4.",
         "type": "bridge"
       },
       {
@@ -12281,7 +12307,7 @@
             "2",
             "2 5 2",
             "2",
-            "6 (2/4)"
+            "6★"
           ],
           [
             "5 4",
@@ -12296,14 +12322,14 @@
             "6 5"
           ]
         ],
-        "notes": "Repeat the last row and fade.",
+        "notes": "Repeat the last row and fade. The marked measure is in 2/4.",
         "type": "outro"
       }
     ],
     "id": "sugar-magnolia",
     "key": "A",
     "lyrics_permission": "Lyrics from grateful.deadiverse.com; user confirmed rights on 2026-12-08.",
-    "notes": "From chart 'Sugar Magnolia.md' (Grateful Dead.zip, frank-songs) and lyrics from grateful.deadiverse.com. Chords converted to Nashville numbers. Each chart is linked to its first matching lyric section; section types were inferred from the lyrics and should be checked.",
+    "notes": "From chart 'Sugar Magnolia.md' (Grateful Dead.zip, frank-songs) and lyrics from grateful.deadiverse.com. Chords converted to Nashville numbers. Each chart is linked to its first matching lyric section; section types were inferred from the lyrics and should be checked. Opening chords for the bluebell stanza checked against https://www.proguitarchords.com/sugar-magnolia-chords-and-lyrics-grateful-dead/.",
     "sections": [
       {
         "lines": [
@@ -12395,9 +12421,11 @@
       {
         "lines": [
           {
+            "chords": "1  ♭7  4",
             "lyrics": "Sugar magnolia,"
           },
           {
+            "chords": "1  ♭7  4  1",
             "lyrics": "ringing that bluebell,"
           },
           {
@@ -12752,6 +12780,7 @@
         "type": "chorus"
       },
       {
+        "lyric_section_id": "they-love-each-other-bridge",
         "measures": [
           [
             "3m",
@@ -12761,14 +12790,14 @@
             "2 5"
           ]
         ],
-        "notes": "Repeat the 2 5 measures. The bridge is not linked to a lyric section.",
+        "notes": "Repeat the 2 5 measures. Bridge from the 1973 arrangement.",
         "type": "bridge"
       }
     ],
     "id": "they-love-each-other",
     "key": "G",
     "lyrics_permission": "Lyrics from grateful.deadiverse.com; user confirmed rights on 2026-12-08.",
-    "notes": "From chart 'They Love Each Other.md' (Grateful Dead.zip, frank-songs) and lyrics from grateful.deadiverse.com. Chords converted to Nashville numbers. Each chart is linked to its first matching lyric section; section types were inferred from the lyrics and should be checked.",
+    "notes": "From chart 'They Love Each Other.md' (Grateful Dead.zip, frank-songs) and lyrics from grateful.deadiverse.com. Chords converted to Nashville numbers. Each chart is linked to its first matching lyric section; section types were inferred from the lyrics and should be checked. The first four lines of the final stanza are the 1973 bridge described at https://www.dead.net/features/greatest-stories-ever-told/greatest-stories-ever-told-they-love-each-other.",
     "sections": [
       {
         "lines": [
@@ -12891,7 +12920,13 @@
           },
           {
             "lyrics": "Pretty soon won't trust you for the weather"
-          },
+          }
+        ],
+        "lyric_section_id": "they-love-each-other-bridge",
+        "type": "bridge"
+      },
+      {
+        "lines": [
           {
             "lyrics": "When that ship comes in, you won't know where it's been"
           },
@@ -12946,7 +12981,7 @@
         "lyric_section_id": "till-the-morning-comes-b",
         "measures": [
           [
-            "1 5 4 (6/4)",
+            "1 5 4★",
             "1",
             "%"
           ],
@@ -12966,11 +13001,11 @@
             "4m",
             "%",
             "♭3",
-            "5",
+            "5★",
             "5"
           ]
         ],
-        "notes": "★ Ending: 5 | % then repeat 2m 1 | 5.",
+        "notes": "At row 4, bar 4: Ending: 5 | % then repeat 2m 1 | 5. The marked measure is in 6/4.",
         "type": "chorus"
       }
     ],
@@ -13459,19 +13494,19 @@
         "measures": [
           [
             "4",
-            "4 /",
+            "4★",
             "4 ♭3",
             "♭7 4"
           ],
           [
             "4",
-            "♭7 /",
+            "♭7★",
             "4 ♭3",
             "♭7 4"
           ],
           [
             "♭7",
-            "5 /",
+            "5★",
             "2",
             "%"
           ],
@@ -13482,6 +13517,7 @@
             "%"
           ]
         ],
+        "notes": "Play the chord and the following beat slash as written on the source chart.",
         "type": "bridge"
       }
     ],
