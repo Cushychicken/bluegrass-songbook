@@ -45,6 +45,8 @@ def validate(songs):
         require(strings(song, ("artist", "album", "songwriter", "time_signature", "notes",
                                "source_url", "chord_source_url")),
                 f"{song_id}: Metadata must be text.")
+        require("favorite" not in song or isinstance(song["favorite"], bool),
+                f"{song_id}: Favorite must be true or false.")
         if "album_track" in song:
             track = song["album_track"]
             require(type(track) is int and 0 < track <= (2**53 - 1),

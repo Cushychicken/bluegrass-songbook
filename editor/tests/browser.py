@@ -232,10 +232,14 @@ def autosave_workflow(browser):
             assert json.loads((remote / "songs.json").read_text()) == []
             page.get_by_role("button", name="Publish song", exact=True).click()
             expect(page.get_by_text("Song published to GitHub.", exact=False)).to_be_visible()
+            favorite = page.locator("#favorite")
+            favorite.click()
+            expect(favorite).to_have_attribute("aria-pressed", "true")
             page.get_by_label("Notes", exact=True).fill("Automatically published edit")
             expect(page.get_by_text("Autosaved and published", exact=False)).to_be_visible(timeout=10000)
             published = json.loads((remote / "songs.json").read_text())
             assert published[0]["notes"] == "Automatically published edit"
+            assert published[0]["favorite"] is True
             assert agent_song not in published
 
             song_id = published[0]["id"]
@@ -271,6 +275,11 @@ def autosave_workflow(browser):
             expect(page.get_by_text("Song published to GitHub.", exact=False)).to_be_visible()
             published = json.loads((remote / "songs.json").read_text())
             assert published[0]["notes"] == "Local notes"
+            expect(favorite).to_have_attribute("aria-pressed", "true")
+            favorite.click()
+            expect(favorite).to_have_attribute("aria-pressed", "false")
+            expect(page.get_by_text("Autosaved and published", exact=False)).to_be_visible(timeout=10000)
+            assert "favorite" not in json.loads((remote / "songs.json").read_text())[0]
             assert agent_song not in published
 
             page.get_by_role("button", name="Lyrics", exact=True).click()

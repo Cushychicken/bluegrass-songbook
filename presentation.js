@@ -128,6 +128,7 @@ export function renderSong(target, song, {keyValue = song.key, onKey, back = fal
         }
     }
     if (!patterns.size && !measured.length) chart.append(element('p', 'meta', 'No chord chart available.'));
+    if (!lyrics.children.length) lyrics.append(element('p', 'meta', 'No lyrics available.'));
     layout.append(lyrics, chart);
     target.append(layout);
     if (song.songwriter) target.append(element('p', 'meta', 'Written by ' + song.songwriter));

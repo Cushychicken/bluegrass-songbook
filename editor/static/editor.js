@@ -181,6 +181,9 @@ function heading() {
     $('delete-song').hidden = current === 'new';
     $('save').hidden = false;
     $('save').disabled = busy;
+    $('favorite').disabled = busy;
+    $('favorite').setAttribute('aria-pressed', song.favorite === true);
+    $('favorite').textContent = song.favorite ? '★ Favorite' : '☆ Favorite';
     $('publish').textContent = needsSave(draft) ? 'Publish selected song' : 'Publish catalog';
     $('publish-song').disabled = busy;
 }
@@ -629,6 +632,12 @@ function useConversion(replace) {
         addChart(result);
     }
 }
+
+$('favorite').onclick = () => {
+    if (song.favorite) delete song.favorite;
+    else song.favorite = true;
+    modified();
+};
 
 for (const key of [...keys, 'Unspecified']) $('performance-keys').append(element('option', '', key));
 for (const input of fields) {

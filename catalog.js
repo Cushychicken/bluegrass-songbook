@@ -22,6 +22,7 @@ export function validCatalog(songs) {
     return Array.isArray(songs) && songs.every(song => object(song) &&
         filled(song.id) && !/[\u0000-\u001f]/.test(song.id) && filled(song.title) && filled(song.key) &&
         fields(song, ['artist', 'album', 'songwriter', 'notes', 'time_signature', 'source_url', 'chord_source_url']) &&
+        (!('favorite' in song) || typeof song.favorite === 'boolean') &&
         (!('album_track' in song) || (Number.isSafeInteger(song.album_track) && song.album_track > 0)) &&
         Array.isArray(song.sections) && song.sections.every(section) &&
         (!('chord_charts' in song) || (Array.isArray(song.chord_charts) && song.chord_charts.every(chart))) && links(song)) &&
