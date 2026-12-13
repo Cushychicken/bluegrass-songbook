@@ -10,6 +10,11 @@ let checkAgain = false;
 let pending = null;
 let lastSync = null;
 let shellReady = false;
+let shellUpdate = false;
+const workers = navigator.serviceWorker;
+let controller = workers?.controller;
+let registration;
+
 let dataReady = false;
 let wakeLock = null;
 let requestingWake = false;
@@ -26,6 +31,17 @@ function get(key, fallback) {
 
 function put(key, value) {
     try { localStorage.setItem(key, value); } catch { /* Storage can be disabled. */ }
+}
+
+const viewButtons = [...$('song-view-control').querySelectorAll('button')];
+const preferredView = get('songView', 'both');
+setView(viewButtons.some(button => button.dataset.view === preferredView) ? preferredView : 'both');
+
+function setView(view) {
+    $('song').dataset.view = view;
+    for (const button of viewButtons) {
+        button.setAttribute('aria-pressed', button.dataset.view === view);
+    }
 }
 
 let size = Number(get('fontSize', 26)) || 26;
@@ -176,7 +192,6 @@ function render() {
     $('library').hidden = Boolean(song);
     $('song').hidden = !song;
     $('song-view-control').hidden = !song;
-    if (song) $('song').dataset.view = $('song-view').value;
     if (song) {
         renderSong($('song'), song, {
             back: true, keyValue: get('key:' + song.id, song.key),
@@ -267,10 +282,10 @@ $('repertoire').onchange = () => {
     put('repertoire', $('repertoire').value);
     library();
 };
-$('song-view').value = get('songView', 'both');
-$('song-view').onchange = () => {
-    $('song').dataset.view = $('song-view').value;
-    put('songView', $('song-view').value);
+for (const button of viewButtons) button.onclick = () => {
+    const view = button.dataset.view;
+    setView(view);
+    put('songView', view);
 };
 const alphabet = $('alphabet');
 for (const letter of letters) {
@@ -313,30 +328,53 @@ if ('ResizeObserver' in window) {
     )).observe(header);
 }
 window.addEventListener('hashchange', () => {
-    if (pending && !selected()) applyUpdate();
+    if (shellUpdate && !location.hash) location.reload();
+    else if (pending && !selected()) applyUpdate();
     else render();
 });
 window.addEventListener('offline', status);
 
-window.addEventListener('online', () => { status(); check(); });
+function checkShell() {
+    if (navigator.onLine) registration?.update().catch(() => {});
+}
+
+window.addEventListener('online', () => { status(); check(); checkShell(); });
 document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') {
         wake();
         check();
+        checkShell();
     }
 });
 // Start listening before any cache reads so the first interaction can retry.
-window.addEventListener('pageshow', wake);
+window.addEventListener('pageshow', () => { wake(); checkShell(); });
 window.addEventListener('focus', wake);
 for (const type of ['pointerup', 'keydown', 'click']) window.addEventListener(type, wake);
 wake();
-await readCached();
-check();
-if ('serviceWorker' in navigator) {
+
+async function connectShell() {
+    if (!workers) return;
+    $('update-app').onclick = () => location.reload();
+    workers.addEventListener('controllerchange', () => {
+        const next = workers.controller;
+        if (controller && next && next !== controller) {
+            if (location.hash) {
+                shellUpdate = true;
+                $('update-app').hidden = false;
+            } else {
+                location.reload();
+            }
+        }
+        controller = next;
+    });
     try {
-        await navigator.serviceWorker.register('./sw.js', {updateViaCache: 'none'});
-        await navigator.serviceWorker.ready;
+        registration = await workers.register('./sw.js', {updateViaCache: 'none'});
+        await workers.ready;
         shellReady = true;
         status();
     } catch { /* The status continues to show that offline access is unconfirmed. */ }
 }
+
+connectShell();
+await readCached();
+check();

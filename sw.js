@@ -8,7 +8,7 @@ const assets = new Set(files.map(file => new URL(file, self.registration.scope).
 self.addEventListener('install', event => {
     event.waitUntil(caches.open(version).then(cache => cache.addAll(
         files.map(file => new Request(file, {cache: 'reload'}))
-    )));
+    )).then(() => self.skipWaiting()));
 });
 
 self.addEventListener('activate', event => {

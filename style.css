@@ -29,7 +29,11 @@
 #song[data-view="chords"] .chart-column{position:static;max-height:none}
 .measure{font-size:calc(var(--lyric-size)*.78)}
 .measure-notes{font-size:calc(var(--lyric-size)*.62)}
-#song-view{max-width:100%;padding:4px}
+#song-view-control:not([hidden]){display:flex}
+#song-view-control{flex:1 0 100%;gap:6px}
+#song-view-control button{flex:1;min-height:44px;padding:6px}
+#song-view-control button[aria-pressed="true"]{background:#f1e6c9;color:#202b24;border-color:#f1e6c9;font-weight:700}
+#update-app{font-size:13px;padding:6px 8px}
 #songs a{scroll-margin-top:var(--library-header, 140px)}
 #songs .favorites{background:#f1e6c9;border-radius:8px;padding:12px 16px;margin-bottom:16px}
 .favorites h2{margin:0;font-size:17px}
@@ -39,3 +43,6 @@
 #alphabet{position:fixed;z-index:1;right:max(2px,env(safe-area-inset-right));top:clamp(0px,var(--library-header, 120px),35dvh);bottom:max(6px,env(safe-area-inset-bottom));width:24px;justify-content:center;touch-action:none;user-select:none}
 #alphabet button{padding:0;border:0;border-radius:3px;width:100%;flex:0 1 21px;min-height:0;font-size:clamp(9px,2vh,13px);line-height:1;color:#456441;font-weight:700}
 #alphabet button:disabled{opacity:.35;pointer-events:none}
+@media (min-width:601px) and (min-height:450px){
+    #song[data-view="both"] .chart-column{top:var(--library-header, 145px);max-height:calc(100dvh - var(--library-header, 145px) - 12px)}
+}
