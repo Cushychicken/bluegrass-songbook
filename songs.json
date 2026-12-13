@@ -907,6 +907,7 @@
   },
   {
     "artist": "Flatt and Scruggs",
+    "favorite": true,
     "id": "i-hung-my-head-and-cried",
     "key": "G",
     "notes": "Lyrics and key supplied by user. Repeat chorus after each verse. Chords and meter not specified.",
