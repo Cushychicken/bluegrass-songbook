@@ -13947,5 +13947,158 @@
     "source_url": "https://grateful.deadiverse.com/songs/u-s-blues/",
     "time_signature": "4/4",
     "title": "U.S. Blues"
+  },
+  {
+    "artist": "The Marshall Family",
+    "id": "when-i-wake-up-to-sleep-no-more",
+    "key": "Unspecified",
+    "sections": [
+      {
+        "lines": [
+          {
+            "lyrics": "What a glad thought, some wonderful morning"
+          },
+          {
+            "lyrics": "Just to hear Gabriel's trumpet sound"
+          },
+          {
+            "lyrics": "When I wake up (when I wake up)"
+          },
+          {
+            "lyrics": "To sleep no more"
+          },
+          {
+            "lyrics": "Rising to meet our blessed Redeemer"
+          },
+          {
+            "lyrics": "With a glad shout, I'll leave the ground"
+          },
+          {
+            "lyrics": "When I wake up (when I wake up)"
+          },
+          {
+            "lyrics": "To sleep no more"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "When I wake up (on some glad morning)"
+          },
+          {
+            "lyrics": "To sleep no more (jewels adorning)"
+          },
+          {
+            "lyrics": "Happy I'll be (over in glory)"
+          },
+          {
+            "lyrics": "On Heaven's bright shore (telling the story)"
+          },
+          {
+            "lyrics": "With the redeemed of all the ages"
+          },
+          {
+            "lyrics": "Praising the One whom I adore"
+          },
+          {
+            "lyrics": "When I wake up (when I wake up)"
+          },
+          {
+            "lyrics": "To sleep no more"
+          }
+        ],
+        "type": "chorus"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "Glory to God, I'll have a new body"
+          },
+          {
+            "lyrics": "Changed in the twinkling of an eye"
+          },
+          {
+            "lyrics": "When I wake up (when I wake up)"
+          },
+          {
+            "lyrics": "To sleep no more"
+          },
+          {
+            "lyrics": "Leaving behind all trouble and sorrow"
+          },
+          {
+            "lyrics": "Bound for that city up on high"
+          },
+          {
+            "lyrics": "When I wake up (when I wake up)"
+          },
+          {
+            "lyrics": "To sleep no more"
+          }
+        ],
+        "type": "verse"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "When I wake up (on some glad morning)"
+          },
+          {
+            "lyrics": "To sleep no more (jewels adorning)"
+          },
+          {
+            "lyrics": "Happy I'll be (over in glory)"
+          },
+          {
+            "lyrics": "On Heaven's bright shore (telling the story)"
+          },
+          {
+            "lyrics": "With the redeemed of all the ages"
+          },
+          {
+            "lyrics": "Praising the One whom I adore"
+          },
+          {
+            "lyrics": "When I wake up (when I wake up)"
+          },
+          {
+            "lyrics": "To sleep no more"
+          }
+        ],
+        "type": "chorus"
+      },
+      {
+        "lines": [
+          {
+            "lyrics": "When I wake up (on some glad morning)"
+          },
+          {
+            "lyrics": "To sleep no more (jewels adorning)"
+          },
+          {
+            "lyrics": "Happy I'll be (over in glory)"
+          },
+          {
+            "lyrics": "On Heaven's bright shore (telling the story)"
+          },
+          {
+            "lyrics": "With the redeemed of all the ages"
+          },
+          {
+            "lyrics": "Praising the One whom I adore"
+          },
+          {
+            "lyrics": "When I wake up (when I wake up)"
+          },
+          {
+            "lyrics": "To sleep no more (to sleep no more)"
+          }
+        ],
+        "type": "chorus"
+      }
+    ],
+    "title": "When I Wake Up to Sleep No More"
   }
 ]
